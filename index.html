@@ -25,13 +25,13 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
 #app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:16px 12px calc(18px + env(safe-area-inset-bottom));text-align:center}
 .hero{width:56px;height:56px;margin:8px auto 0;border-radius:50%;background:#fff;border:3px solid #10243a;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #c9d4de;font-size:28px;line-height:1}
 h1{font-size:26px;margin:8px 0 4px;letter-spacing:.02em;line-height:1.25}
-.lead{margin:0 0 18px;font-size:13px;font-weight:700;color:#3d5167;line-height:1.5}
+.lead{margin:0 0 18px;font-size:13px;font-weight:700;color:#3d5167;line-height:1.5;line-break:strict;word-break:keep-all}
 .card{display:flex;align-items:center;gap:12px;width:100%;min-height:92px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 #b9c7d4;padding:12px 14px;text-align:left;text-decoration:none;color:var(--ink);margin:0 0 12px;font:inherit}
 .card:active{transform:translateY(2px);box-shadow:none}
 .card .lk{flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
 .card.rules .lk{background:#2fa26a}
 .card b{display:block;font-size:20px;line-height:1.25}
-.card small{display:block;font-size:13px;font-weight:700;color:#52667a;line-height:1.4;margin-top:3px}
+.card small{display:block;font-size:13px;font-weight:700;color:#52667a;line-height:1.4;margin-top:3px;line-break:strict;word-break:keep-all}
 .card .go{flex:none;font-size:22px;font-weight:800;color:var(--blue)}
 .card.rules .go{color:#2fa26a}
 .rec{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;background:var(--accent);color:#5a4700;border-radius:99px;padding:2px 10px}
@@ -47,7 +47,7 @@ h1{font-size:26px;margin:8px 0 4px;letter-spacing:.02em;line-height:1.25}
 <div id="app">
   <div class="hero" aria-hidden="true">⚾</div>
   <h1>野球脳トレーニング</h1>
-  <p class="lead">しょうがく1ねんせいから、おうちの人と いっしょに<br>試合で つかう 判断を 楽しく おぼえよう</p>
+  <p class="lead">しょうがく1ねんせいから、おうちの人と いっしょに<br>試合で どうするかを 楽しく おぼえよう</p>
 
   <a class="card rules" href="rules/">
     <span class="lk">📘</span>
@@ -63,7 +63,7 @@ h1{font-size:26px;margin:8px 0 4px;letter-spacing:.02em;line-height:1.25}
     <span class="lk">⚾</span>
     <span style="flex:1">
       <b>守備編</b>
-      <small id="defNote">どう動く？を タップで かんがえるよ。各ポジション 1-1・1-2 まで 無料</small>
+      <small id="defNote">どう動く？を タップで かんがえるよ。それぞれの ばしょは 1-1・1-2 まで ただで あそべるよ</small>
     </span>
     <span class="go">▶</span>
   </a>
