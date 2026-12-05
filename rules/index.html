@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>野球脳トレーニング ルール編（少年野球）</title>
+<style>
+:root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:8px 10px calc(14px + env(safe-area-inset-bottom))}
+.screen{display:none;flex-direction:column;flex:1;min-height:0}
+.screen.on{display:flex}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:2px 0 8px;min-height:44px}
+.bar .icon{width:44px;height:44px;border:0;border-radius:12px;background:#fff;font-size:20px;font-weight:800;box-shadow:0 2px 0 #b9c7d4;flex:none}
+.bar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+.big{min-height:60px;border:0;border-radius:16px;font-size:19px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;background:#fff;width:100%}
+.big:active{transform:translateY(2px);box-shadow:none}
+.big.yellow{background:var(--accent);box-shadow:0 4px 0 #c49a00}
+.big.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 #123a9c}
+#sc-title{text-align:center}
+.hero{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #10243a;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #c9d4de;font-size:28px;line-height:1;touch-action:none}
+#sc-title h1{font-size:26px;margin:4px 0 0;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+#sc-title .edition{display:inline-block;margin-top:5px;font-size:15px;font-weight:800;background:var(--blue);color:#fff;border-radius:99px;padding:3px 16px;letter-spacing:.14em}
+#sc-title .soon{margin:5px 0 0;font-size:13px;font-weight:700;color:#3d5167;letter-spacing:.02em;line-height:1.45}
+.lab{font-size:15px;font-weight:800;margin:10px 0 6px;text-align:left}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row2 button{min-height:50px;border:0;border-radius:14px;background:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 0 #b9c7d4}
+.lvCard{display:flex;align-items:center;gap:10px;width:100%;min-height:72px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #b9c7d4;padding:8px 12px;text-align:left;position:relative}
+.lvCard:active{transform:translateY(2px);box-shadow:none}
+.lvCard .lk{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.lvCard b{display:block;font-size:17px;line-height:1.25}
+.lvCard small{display:block;font-size:12px;font-weight:700;color:#52667a;line-height:1.35}
+.lvCard .stars{flex:none;font-size:17px;letter-spacing:1px;color:#e0a800;font-weight:800}
+.lvCard .local{position:absolute;top:-7px;right:10px;background:#c45a00;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px}
+#lvList{display:flex;flex-direction:column;gap:10px}
+#lvInfo{font-size:14px;font-weight:700;line-height:1.5}
+#lvInfo b{font-size:17px}
+#progress,#scoreChip{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+#fieldWrap{position:relative;background:#2f7d3c;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0003;line-height:0;touch-action:manipulation;display:none}
+#fieldWrap.on{display:block}
+#svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#sitTag{position:absolute;left:8px;top:8px;background:#ffffffdd;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;line-height:1.3;max-width:70%}
+#replayPath{position:absolute;right:8px;top:8px;border:0;background:#ffffffee;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 0 #0002;display:none;min-height:36px;z-index:2}
+#replayPath.on{display:block}
+#prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:80px}
+#pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line}
+#pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px}
+#pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px}
+#pNote.on{display:block}
+#pNote .lb{display:block;font-size:11px;font-weight:800;color:#c45a00;margin-bottom:2px}
+#localBan{display:none;margin-top:8px;background:#fff3e0;border:2px solid #e09a40;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;color:#7a3e00;line-height:1.45}
+#localBan.on{display:block}
+#choices{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.choice{min-height:62px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;text-align:left;padding:10px 14px;line-height:1.35}
+.choice:active{transform:translateY(2px);box-shadow:none}
+.choice.fair{background:#e7f8ec;box-shadow:0 3px 0 #8bc9a0}
+.choice.foul{background:#fff0ec;box-shadow:0 3px 0 #e0a090}
+.choice.on{border:3px solid var(--blue);background:#e6eeff;box-shadow:0 3px 0 #9bb0d8;padding:7px 11px}
+.choice.ok{background:var(--good);color:#fff;box-shadow:0 3px 0 #0b5c38}
+.choice.ng{background:#fff;color:var(--bad);box-shadow:0 3px 0 #e0a0a0;outline:3px solid var(--bad);outline-offset:-3px}
+.choice:disabled{cursor:default}
+.choice.dim{opacity:.45}
+#ffRow{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#ffRow.on{display:grid}
+#ffRow .choice{text-align:center;font-size:22px}
+#actSheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:18}
+#actSheet.on{display:block}
+#actSheet .inner{max-width:520px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0003}
+#actProg{text-align:center;font-weight:800;font-size:15px;color:#3d5167;margin:0 0 8px}
+#bSheetNext{min-height:58px;border:0;border-radius:16px;background:var(--accent);color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 4px 0 #c49a00;width:100%}
+#bSheetNext:active{transform:translateY(2px);box-shadow:none}
+#bSheetRetry{min-height:58px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;margin-top:8px}
+#bSheetRetry:active{transform:translateY(2px);box-shadow:none}
+#bSheetSit{min-height:52px;border:0;border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:#3d5167;width:100%;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+#sc-play.sheetOn{padding-bottom:230px}
+#scoreStars{font-size:28px;letter-spacing:2px;color:#e0a800;font-weight:800;line-height:1.2;min-height:34px}
+#bToTitle.tertiary{background:transparent;box-shadow:none;min-height:52px;text-decoration:underline;text-underline-offset:3px;color:#3d5167;font-size:16px}
+.plabel{font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;font-size:13px;pointer-events:none}
+.flabel{font-weight:800;fill:#10243a;text-anchor:middle;dominant-baseline:central;font-size:11px;pointer-events:none}
+#sc-score{text-align:center;padding-top:8px;overflow:auto}
+#scoreActions{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(#eef3f700,#eef3f7 18px,#eef3f7);padding:18px 10px calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+#sc-score.screen.on{padding-bottom:200px}
+#sc-score .sit{font-size:14px;font-weight:700;color:#3d5167;margin:0 0 10px}
+#board{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+#board .cell{background:#fff;border-radius:14px;padding:8px 2px;box-shadow:0 2px 0 #b9c7d4}
+#board .lb{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px}
+#board .mark{font-size:24px;font-weight:800;line-height:1.1;margin:2px 0}
+#rank{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0002;margin-bottom:12px}
+#rankName{font-size:32px;font-weight:800;line-height:1.15;margin:2px 0}
+#rankPts{font-size:20px;font-weight:800}
+#rankMsg{font-size:15px;color:#3d5167;margin-top:4px}
+#bestLine{font-size:14px;font-weight:800;color:#8a5a00;margin-top:4px}
+.stack{display:grid;grid-template-columns:1fr;gap:8px}
+.panel{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 4px #0002;margin-bottom:10px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:5px 4px;border-bottom:1px solid #e3eaf0;text-align:left}
+.tbl td.r{text-align:right;font-weight:800}
+.fine{font-size:12px;color:#52667a;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10243aee;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;display:none;z-index:30;max-width:88vw;text-align:center}
+#toast.on{display:block}
+#titleStars{margin:8px auto 0;font-size:14px;font-weight:800;color:#8a5a00}
+.homeLink{display:block;margin:8px auto 0;border:0;background:none;color:#3d5167;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;min-height:44px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="sc-title" class="screen on">
+  <div class="hero" id="hero" aria-hidden="true">📘</div>
+  <h1>野球脳トレーニング</h1>
+  <div><span class="edition">ルール編</span></div>
+  <p class="soon">しょうがく1ねんせいから、おうちの人と いっしょに<br>学童軟式の きほんルールを おぼえよう</p>
+  <div id="titleStars"></div>
+  <button id="bStart" class="big yellow" type="button" style="margin-top:16px">レベルを えらぶ</button>
+  <div class="row2"><button id="bHist" type="button">📋 きろく</button><button id="bMute" type="button">♪ おと ON</button></div>
+  <a class="homeLink" href="../">🏠 ホームへ</a>
+  <p class="fine" style="margin-top:14px;text-align:center">公認野球規則と、全軟連（JSBB）学童部の きほんをもとに しています。<br>きろくは この たんまつの中だけに ほぞんされます。</p>
+</section>
+
+<section id="sc-level" class="screen">
+  <div class="bar"><button class="icon" id="bLvBack" type="button" aria-label="もどる">←</button><div class="ttl">レベルを えらぶ</div></div>
+  <div class="panel" id="lvInfo"></div>
+  <div id="lvList"></div>
+</section>
+
+<section id="sc-play" class="screen">
+  <div class="bar">
+    <button class="icon" id="bBack" type="button" aria-label="もどる">←</button>
+    <div id="progress">1 / 5</div>
+    <div id="scoreChip">0もん せいかい</div>
+    <button class="icon" id="bMute2" type="button" aria-label="おと">♪</button>
+  </div>
+  <div id="fieldWrap">
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの図"></svg>
+    <div id="sitTag"></div>
+    <button type="button" id="replayPath">もういちど うごく</button>
+  </div>
+  <div id="localBan">大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに 確認してね。</div>
+  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <div id="choices"></div>
+  <div id="ffRow">
+    <button type="button" class="choice fair" data-ans="fair">フェア</button>
+    <button type="button" class="choice foul" data-ans="foul">ファウル</button>
+  </div>
+</section>
+
+<div id="actSheet" role="dialog" aria-label="つぎの うごき">
+  <div class="inner">
+    <div id="actProg">1 / 5</div>
+    <button id="bSheetNext" type="button">つぎのもんだい ▶</button>
+    <button id="bSheetRetry" type="button">もういちど このもんだい</button>
+    <button id="bSheetSit" type="button">レベルを えらぶ</button>
+  </div>
+</div>
+
+<section id="sc-score" class="screen">
+  <div class="bar"><button class="icon" id="bScoreHome" type="button" aria-label="ホーム">🏠</button><div class="ttl">けっか</div><span style="width:44px;flex:none"></span></div>
+  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
+  <p class="sit" id="scoreSit"></p>
+  <div id="board"></div>
+  <div class="stack" id="scoreActions">
+    <button id="bRetry" class="big yellow" type="button">もういちど チャレンジ</button>
+    <button id="bToTitle" class="big tertiary" type="button">レベルを えらぶ</button>
+  </div>
+</section>
+
+<section id="sc-hist" class="screen">
+  <div class="bar"><button class="icon" id="bHistBack" type="button" aria-label="もどる">←</button><div class="ttl">きろく</div></div>
+  <div class="panel"><h3>レベルごとの 星</h3><table class="tbl" id="bestTbl"></table></div>
+  <p class="fine">きろくは この たんまつの中だけに ほぞんされます。なまえなどは あつめません。サーバーにも おくりません。守備編の きろく（bbdef）には ふれません。</p>
+  <button id="bHistClear" class="big" type="button">ルール編の きろくを けす</button>
+</section>
+
+</div>
+<div id="toast"></div>
+<script src="../snd.js"></script>
+<script>
+"use strict";
+const PASS_RATE = .7;
+const LS_KEY = "bbrules.prog.v1";
+const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
+const LOCAL_NOTE = "大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに、大会要項や 監督に 確認してね。";
+
+const LEVELS = [
+{
+  id:"L1", no:"1", title:"アウトカウント", desc:"3こで チェンジ",
+  qs:[
+    {id:"L1-1", type:"choice", field:"mini",
+      prompt:"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？",
+      sit:{outs:0, runners:[]},
+      choices:[{id:"a",label:"1にん"},{id:"b",label:"2にん"},{id:"c",label:"3にん"}],
+      answer:"c",
+      kid:"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。",
+      adult:"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。",
+      source:"公認野球規則 5.08(a)"},
+    {id:"L1-2", type:"choice", field:"mini",
+      prompt:"いま アウトは 1こ。チェンジまで、あと なんにん？",
+      sit:{outs:1, runners:[]},
+      choices:[{id:"a",label:"1にん"},{id:"b",label:"2にん"},{id:"c",label:"3にん"}],
+      answer:"b",
+      kid:"1こ アウトが あるから、あと 2こで 3こに なるよ。",
+      adult:"公認野球規則 5.08(a)。イニング終了に必要なアウトは合計3。",
+      source:"公認野球規則 5.08(a)"},
+    {id:"L1-3", type:"choice", field:"mini",
+      prompt:"いま アウトは 2こ。チェンジまで、あと なんにん？",
+      sit:{outs:2, runners:[]},
+      choices:[{id:"a",label:"1にん"},{id:"b",label:"2にん"},{id:"c",label:"3にん"}],
+      answer:"a",
+      kid:"あと 1こ アウトを とると、3こに なって チェンジだよ。",
+      adult:"公認野球規則 5.08(a)。",
+      source:"公認野球規則 5.08(a)"},
+    {id:"L1-4", type:"choice", field:"none",
+      prompt:"アウトが 3こ そろうと、どうなる？",
+      choices:[{id:"a",label:"試合が その 場で おわる"},{id:"b",label:"こうげきと しゅびが いれかわる（チェンジ）"},{id:"c",label:"ストライクが 0に もどるだけ"}],
+      answer:"b",
+      kid:"アウトが 3こで、こうげきする チームと まもる チームが いれかわるよ。これを チェンジと いうよ。試合が すぐに 終わるわけでは ないよ。",
+      adult:"公認野球規則 5.08(a)。3アウトでそのイニングが終了し、攻守を交代する。試合終了は別規定（9回など）。",
+      source:"公認野球規則 5.08(a)"},
+    {id:"L1-5", type:"choice", field:"mini",
+      prompt:"2アウトで、うちあがった フライを 野手が 捕った。どうなる？",
+      sit:{outs:2, runners:["2B"], fly:true},
+      choices:[{id:"a",label:"まだ 攻撃が つづく"},{id:"b",label:"3アウトで チェンジ"},{id:"c",label:"ランナーは その まま 走って いい"}],
+      answer:"b",
+      kid:"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。",
+      adult:"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。",
+      source:"公認野球規則 5.09(a)(1)、5.08(a)"}
+  ]
+},
+{
+  id:"L2", no:"2", title:"ストライクとボール", desc:"三振と フォアボール",
+  qs:[
+    {id:"L2-1", type:"choice", field:"count",
+      prompt:"ストライクが 3こ になると、どうなる？",
+      sit:{balls:0, strikes:3, outs:0},
+      choices:[{id:"a",label:"フォアボール"},{id:"b",label:"三振（さんしん）"},{id:"c",label:"ファウル"}],
+      answer:"b",
+      kid:"ストライクが 3こで 三振だよ。捕手が きちんと 捕れば、打者は アウトに なるよ。",
+      adult:"定義73「ストライク」。第3ストライクを捕手が正規に捕球すれば打者アウト（5.09(a)(2)）。捕逸時は5.05(a)(2)（振り逃げはレベル8）。",
+      source:"公認野球規則 定義73、5.09(a)(2)"},
+    {id:"L2-2", type:"choice", field:"count",
+      prompt:"ボールが 4こ になると、どうなる？",
+      sit:{balls:4, strikes:0, outs:0},
+      choices:[{id:"a",label:"三振"},{id:"b",label:"フォアボール（四球）で 一塁へ"},{id:"c",label:"ファウル"}],
+      answer:"b",
+      kid:"ボールが 4こで フォアボール（四球）。打者は アウトに ならずに 一塁へ 進めるよ。",
+      adult:"定義7「ベースオンボールズ（四球）」、5.05(b)(1)。打者に一塁が与えられ、フォースの走者は次塁へ進む。",
+      source:"公認野球規則 定義7、5.05(b)(1)"},
+    {id:"L2-3", type:"choice", field:"count",
+      prompt:"いま 0ボール 0ストライク。ストライクゾーンを 通った 球を、打者が 見逃した。カウントは？",
+      sit:{balls:0, strikes:0, outs:0},
+      choices:[{id:"a",label:"1ボール"},{id:"b",label:"1ストライク"},{id:"c",label:"ファウル"}],
+      answer:"b",
+      kid:"打てる ところを 通った 球を 見逃すと、ストライクが 1こ つくよ。",
+      adult:"定義73(b)。打者が打たなかった投球で、ボールの一部がストライクゾーンをインフライトで通過したものはストライク。",
+      source:"公認野球規則 定義73(b)"},
+    {id:"L2-4", type:"choice", field:"count",
+      prompt:"いま 3ボール 1ストライク。つぎの 投球が ボール。どうなる？",
+      sit:{balls:3, strikes:1, outs:0},
+      choices:[{id:"a",label:"4ボールで フォアボール"},{id:"b",label:"カウントは 3ボールの まま"},{id:"c",label:"三振"}],
+      answer:"a",
+      kid:"3ボールの つぎの ボールで 4こに なるから、フォアボールだよ。一塁へ いこう！",
+      adult:"定義7、5.05(b)(1)。ボール4個で四球となり、打者は走者として一塁へ進む。",
+      source:"公認野球規則 定義7、5.05(b)(1)"},
+    {id:"L2-5", type:"choice", field:"count",
+      prompt:"いま 0ボール 2ストライク。打者が 空振りして、捕手は その 球を 捕った。どうなる？",
+      sit:{balls:0, strikes:2, outs:0},
+      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"三振で 打者アウト"},{id:"c",label:"フォアボール"}],
+      answer:"b",
+      kid:"2ストライクの あとの 空振りは、3こ目の ストライク。捕手が 捕ったから、打者は アウトだよ。",
+      adult:"定義73(a)（空振りはストライク）。5.09(a)(2) 第3ストライクの正規捕球で打者アウト。",
+      source:"公認野球規則 定義73(a)、5.09(a)(2)"}
+  ]
+},
+{
+  id:"L3", no:"3", title:"フェアとファウル", desc:"どこに 落ちたら フェア？",
+  qs:[
+    {id:"L3-1", type:"fairfoul", field:"fairfoul",
+      prompt:"打球が 内野の まん中で とまった。フェア？ ファウル？",
+      sub:"白い ラインの 上も フェアだよ。",
+      ff:{pos:[0,78], label:"とまった"},
+      answer:"fair",
+      kid:"ダイヤモンドの 中（フェアちいき）で とまった 打球は フェアだよ。白い ファウルラインの 上も フェア。",
+      adult:"定義25(a) 本塁一塁間または本塁三塁間のフェア地域内に止まったもの。定義33 各ファウルラインはファウル地域に含まれない（ライン上はフェア）。",
+      source:"公認野球規則 定義25(a)、定義33"},
+    {id:"L3-2", type:"fairfoul", field:"fairfoul",
+      prompt:"打球が 一塁線の そと（ファウルがわ）で とまって 止まった。フェア？ ファウル？",
+      ff:{pos:[52,22], label:"とまった"},
+      answer:"foul",
+      kid:"一塁と ホームの あいだで、ラインの そとに 出て とまったら ファウルだよ。",
+      adult:"定義32(a) 本塁一塁間または本塁三塁間のファウル地域に止まったもの。",
+      source:"公認野球規則 定義32(a)"},
+    {id:"L3-3", type:"fairfoul", field:"fairfoul",
+      prompt:"ゴロが バウンドして、一塁ベースに 当たってから 外野の ほうへ いった。フェア？ ファウル？",
+      ff:{path:[[8,10],[30,34],[63.6,63.6],[88,88]], bounce:[[30,34],[63.6,63.6]], label:"ベースに 当たった", endLabel:"そのあと"},
+      answer:"fair",
+      kid:"一塁・二塁・三塁の ベースに 当たった 打球は、フェアだよ。ベースの 上を バウンドして こえても フェア。",
+      adult:"定義25(c) 一塁、二塁または三塁に触れたもの。同(b) 一塁または三塁をバウンドしながら外野の方へ越える場合に、フェア地域に触れながら（またはその上方空間を）通過したもの。",
+      source:"公認野球規則 定義25(b)(c)"},
+    {id:"L3-4", type:"fairfoul", field:"fairfoul",
+      prompt:"ゴロが いちど フェアに 落ちたあと、一塁ベースの まえで ファウルがわへ ころがり 出して とまった。フェア？ ファウル？",
+      ff:{path:[[8,12],[32,48],[58,38]], land:[32,48], pos:[58,38], landLabel:"落ちた", label:"とまった"},
+      answer:"foul",
+      kid:"一塁（や 三塁）を 通る まえに、ファウルがわへ 出て とまったら ファウルだよ。最初に フェアに 落ちても 同じ。",
+      adult:"定義25【原注】一塁（三塁）を通過する前に、触れないでファウル地域へ転じ去った場合はファウル。定義32(a) 本塁一塁間のファウル地域に止まったもの。",
+      source:"公認野球規則 定義25【原注】、定義32(a)"},
+    {id:"L3-5", type:"fairfoul", field:"fairfoul",
+      prompt:"打球が 一塁を こえた 外野の フェアちいきに 最初に 落ちて、そのあと ファウルがわへ ころがった。フェア？ ファウル？",
+      ff:{path:[[20,24],[80,160],[155,125]], land:[80,160], pos:[155,125], landLabel:"最初に 落ちた", label:"ころがった"},
+      answer:"fair",
+      kid:"一塁（や 三塁）を こえてから フェアに 落ちた ボールは、あとから ファウルがわへ 出ても フェアの ままだよ。",
+      adult:"定義25【原注】一塁または三塁を超えた外野のフェア地域に落ちれば、その後ファウル地域にバウンドして出てもフェアボール。",
+      source:"公認野球規則 定義25【原注】、定義25(d)"}
+  ]
+},
+{
+  id:"L4", no:"4", title:"ファウルとカウント", desc:"2ストライクの あとは？",
+  qs:[
+    {id:"L4-1", type:"choice", field:"count",
+      prompt:"いま 0ボール 0ストライク。打者が ファウルを 打った（だれも 捕っていない）。カウントは？",
+      sit:{balls:0, strikes:0, outs:0},
+      choices:[{id:"a",label:"0ストライクの まま"},{id:"b",label:"1ストライクに なる"},{id:"c",label:"打者は アウト"}],
+      answer:"b",
+      kid:"0ストライク または 1ストライクの ときの ファウルは、ストライクが 1こ ふえるよ。",
+      adult:"定義73(c) 0ストライクまたは1ストライクのとき、打者がファウルしたものはストライク。",
+      source:"公認野球規則 定義73(c)"},
+    {id:"L4-2", type:"choice", field:"count",
+      prompt:"いま 0ボール 1ストライク。ファウルを 打った（捕っていない）。カウントは？",
+      sit:{balls:0, strikes:1, outs:0},
+      choices:[{id:"a",label:"1ストライクの まま"},{id:"b",label:"2ストライクに なる"},{id:"c",label:"三振で アウト"}],
+      answer:"b",
+      kid:"1ストライクの ときの ファウルで、2ストライクに なるよ。",
+      adult:"定義73(c)。",
+      source:"公認野球規則 定義73(c)"},
+    {id:"L4-3", type:"choice", field:"count",
+      prompt:"いま 0ボール 2ストライク。スイングして ファウルを 打った（捕っていない）。どうなる？",
+      sit:{balls:0, strikes:2, outs:0},
+      choices:[{id:"a",label:"3ストライクで 三振"},{id:"b",label:"2ストライクの まま、まだ 打ける"},{id:"c",label:"フォアボール"}],
+      answer:"b",
+      kid:"2ストライクの あとの ふつうの ファウルでは、ストライクは ふえないよ。まだ 打ける！",
+      adult:"定義73(c)は0または1ストライクのときのみ。定義73【注】普通のファウルは2ストライクの後はストライクとして数えられない。",
+      source:"公認野球規則 定義73(c)および【注】"},
+    {id:"L4-4", type:"choice", field:"count",
+      prompt:"いま 0ボール 2ストライク。バントしたら ファウルに なった（捕っていない）。どうなる？",
+      sit:{balls:0, strikes:2, outs:0},
+      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"三振で 打者アウト"},{id:"c",label:"フォアボール"}],
+      answer:"b",
+      kid:"2ストライクの あとで バントして ファウルに なったら、三振で アウトに なるよ。ふつうの スイングの ファウルとは ちがうから 気をつけて。",
+      adult:"定義73(d)および【注】、5.09(a)(4)。バントのファウルは常にストライクに数え、2ストライク後なら打者は三振。フライとして捕えられた場合はフライアウト。",
+      source:"公認野球規則 定義73(d)【注】、5.09(a)(4)"},
+    {id:"L4-5", type:"choice", field:"mini",
+      prompt:"ファウルの フライを、野手が 地上に 落ちる まえに ちゃんと 捕った。どうなる？",
+      sit:{outs:0, runners:[], foulFly:true},
+      choices:[{id:"a",label:"ファウルだから アウトに ならない"},{id:"b",label:"打者は アウト"},{id:"c",label:"ストライクが 1こ ふえる だけ"}],
+      answer:"b",
+      kid:"ファウルの フライでも、地上に 落ちる まえに 捕られたら 打者は アウトだよ。いまの ストライクの かずは かんけいないよ。",
+      adult:"5.09(a)(1) フェア飛球またはファウル飛球（ファウルチップを除く）が野手に正規に捕らえられた場合、打者アウト。ファウルチップ（定義34）は捕球されればストライクでボールインプレイ。",
+      source:"公認野球規則 5.09(a)(1)、定義34"}
+  ]
+},
+{
+  id:"L5", no:"5", title:"走る・もどる", desc:"フライの ときは？",
+  qs:[
+    {id:"L5-1", type:"choice", field:"mini",
+      prompt:"0アウト、ランナー二塁。フライが あがった。ランナーは いつ 走る？",
+      sit:{outs:0, runners:["2B"], fly:true},
+      choices:[{id:"a",label:"打った しゅんかんに スタート"},{id:"b",label:"捕るのを みてから（タッチアップ）"},{id:"c",label:"ずっと 走っては いけない"}],
+      answer:"b",
+      kid:"0アウト や 1アウトの フライでは、捕られるかも しれないよ。捕った のを 見てから、自分の 塁に 触れた まま（タッチアップして） つぎの 塁へ 走ろう。",
+      adult:"飛球が捕られた後、走者はリタッチしてから進塁する（5.09(c)(1)）。離塁してよいのは、最初の野手が飛球に触れた瞬間から（5.09(a)(1)【原注2】）。早期離塁はアピールでアウトになりうる。",
+      source:"公認野球規則 5.09(c)(1)、5.09(a)(1)【原注2】"},
+    {id:"L5-2", type:"choice", field:"mini",
+      prompt:"2アウト、ランナー二塁。フライが あがった。ランナーは いつ 走る？",
+      sit:{outs:2, runners:["2B"], fly:true},
+      choices:[{id:"a",label:"捕るのを みてから"},{id:"b",label:"打った しゅんかんに スタート"},{id:"c",label:"走っては いけない"}],
+      answer:"b",
+      kid:"2アウトでは、捕られたら その 場で チェンジ。だから 打った しゅんかんに スタートして 大丈夫だよ。",
+      adult:"捕球が第3アウトならイニング終了（5.08(a)、5.09(a)(1)）なので、タッチアップの必要は実質なくなる。規則が「2アウトでは必ずスタートせよ」と命じているのではなく、判断の基本。",
+      source:"公認野球規則 5.08(a)、5.09(a)(1)（判断の帰結）"},
+    {id:"L5-3", type:"choice", field:"mini",
+      prompt:"フライを 捕られた あと、つぎの 塁へ 行くには どうする？",
+      sit:{outs:0, runners:["3B"], fly:true},
+      choices:[{id:"a",label:"そのまま 走って よい"},{id:"b",label:"いちど もといた 塁に 触れ直してから"},{id:"c",label:"審判の 合図を 待つ"}],
+      answer:"b",
+      kid:"捕られた あとに 進むときは、自分の いた 塁に もういちど 触れてから 走ろう。これを タッチアップ（リタッチ）と いうよ。",
+      adult:"5.09(c)(1)。触れ直さずに進むと、守備側のアピール（走者または元の塁への触球）でアウトになりうる。審判はアピールがあるまで宣告しない。",
+      source:"公認野球規則 5.09(c)(1)"},
+    {id:"L5-4", type:"choice", field:"mini",
+      prompt:"0アウト、ランナー一塁。フライが あがったが、落ちて 捕られなかった。ランナーは？",
+      sit:{outs:0, runners:["1B"], dropFly:true},
+      choices:[{id:"a",label:"塁に もどらなければ いけない"},{id:"b",label:"もどらなくても 進んで よい"},{id:"c",label:"その 場で アウト"}],
+      answer:"b",
+      kid:"捕られなかった フライは、ふつうの ヒットと おなじ。もどらなくても 進んで いいよ。ただし、捕られるかも しれない 危険は あるよ。",
+      adult:"リタッチ義務は飛球が正規に捕られた場合（5.09(c)(1)）。捕球されなければ、走者は進塁してよい。",
+      source:"公認野球規則 5.09(c)(1)"},
+    {id:"L5-5", type:"choice", field:"mini",
+      prompt:"1アウト 三塁。外野フライを 捕られた。三塁ランナーは？",
+      sit:{outs:1, runners:["3B"], fly:true},
+      choices:[{id:"a",label:"捕った あと、三塁に 触れてから 本塁へ 走って よい"},{id:"b",label:"走っては いけない"},{id:"c",label:"捕る まえに スタート しないと だめ"}],
+      answer:"a",
+      kid:"外野フライを 捕られた あとでも、三塁に 触れてから（タッチアップして） ホームへ 走って よいよ。",
+      adult:"5.09(c)(1)、5.09(a)(1)【原注2】。スタートしてよいのは野手が最初にボールに触れた瞬間から。早すぎるとアピールでアウト。",
+      source:"公認野球規則 5.09(c)(1)、5.09(a)(1)【原注2】"}
+  ]
+},
+{
+  id:"L6", no:"6", title:"フォースとタッチ", desc:"踏む？ タッチする？",
+  qs:[
+    {id:"L6-1", type:"choice", field:"mini",
+      prompt:"ランナー一塁。ゴロが 飛んだ。一塁ランナーを アウトに するには？",
+      sit:{outs:0, runners:["1B"], ground:true},
+      choices:[{id:"a",label:"体に タッチ しないと だめ"},{id:"b",label:"ボールを 持って 二塁を 踏めば アウト"},{id:"c",label:"一塁を 踏めば ランナーも アウト"}],
+      answer:"b",
+      kid:"打者が 走者に なったから、一塁に いた 人は 二塁へ 行かないと いけないよ。ボールを 持って 二塁を 踏めば アウト。これを フォースアウトと いうよ。タッチでも アウトに できるよ。",
+      adult:"定義30「フォースプレイ」、5.09(b)(6)。フォースの状態の走者は、本人への触球または次塁への触球でアウト（フォースアウト）。",
+      source:"公認野球規則 定義30、5.09(b)(6)"},
+    {id:"L6-2", type:"choice", field:"mini",
+      prompt:"ランナーなし。打った 打者を 一塁で アウトに するには？",
+      sit:{outs:0, runners:[], batter:true, ground:true},
+      choices:[{id:"a",label:"打者の 体に タッチ しないと だめ"},{id:"b",label:"ボールを 持って 一塁を 踏めば アウト"},{id:"c",label:"ホームを 踏めば アウト"}],
+      answer:"b",
+      kid:"打った 人は 一塁へ 行かないと いけないよ。一塁に ボールが 先に 着けば アウト。タッチしなくても 大丈夫。",
+      adult:"5.09(a)(10)。フェアボールを打った後（または第3ストライクの後）、一塁に触れる前に本人または一塁に触球されれば打者アウト。規則上の「フォースアウト」は塁上走者への5.09(b)(6)を指すが、一塁を踏んでアウトにできる点は似ている。",
+      source:"公認野球規則 5.09(a)(10)"},
+    {id:"L6-3", type:"choice", field:"mini",
+      prompt:"ランナー二塁だけ（一塁は 空き）。ゴロが 飛んだ。二塁ランナーを アウトに するには？",
+      sit:{outs:0, runners:["2B"], ground:true},
+      choices:[{id:"a",label:"三塁を 踏めば アウト"},{id:"b",label:"ランナーの 体に タッチする 必要がある"},{id:"c",label:"二塁を 踏めば アウト"}],
+      answer:"b",
+      kid:"一塁が 空いている ときは、二塁の 人は かならず 三塁へ 行かなくて いいよ。だから 塁を 踏んだ だけでは アウトに ならない。タッチが 必要だよ。",
+      adult:"フォースは「打者が走者となったために占有権を失った」場合（定義30）。二塁のみの走者に次塁進出義務はない。離塁中の走者は触球でアウト（5.09(b)(4)）。",
+      source:"公認野球規則 定義30、5.09(b)(4)"},
+    {id:"L6-4", type:"choice", field:"mini",
+      prompt:"ランナー 一塁と 二塁。ゴロが 飛んだ。二塁ランナーは？",
+      sit:{outs:0, runners:["1B","2B"], ground:true},
+      choices:[{id:"a",label:"その 場に いて よい"},{id:"b",label:"三塁へ 進む 義務が ある"},{id:"c",label:"ホームへ 走らないと だめ"}],
+      answer:"b",
+      kid:"うしろの 一塁ランナーも 二塁へ 来るから、二塁の 人は 三塁へ 行かないと いけないよ。ボールを 持って 三塁を 踏めば アウトに できるよ。",
+      adult:"定義30、5.09(b)(6)。一・二塁（または満塁）のゴロでは先行走者にもフォースがかかる。",
+      source:"公認野球規則 定義30、5.09(b)(6)"},
+    {id:"L6-5", type:"choice", field:"mini",
+      prompt:"1アウト 満塁。一塁手が、打者を 一塁で アウトに した。二塁へ 走っている 一塁ランナーは？",
+      sit:{outs:1, runners:["1B","2B","3B"], ground:true},
+      choices:[{id:"a",label:"まだ フォースだから、二塁を 踏めば アウト"},{id:"b",label:"もう フォースでは ないので、タッチ しないと アウトに できない"},{id:"c",label:"じどうで アウト"}],
+      answer:"b",
+      kid:"打者が 一塁で アウトに なったら、一塁ランナーは もう「必ず 二塁へ」とは 言えないよ。だから 二塁を 踏んだ だけでは アウトに ならず、体に タッチが 必要だよ。",
+      adult:"定義30【原注】および5.09(b)(6)ただし書。後位の走者（ここでは打者）がアウトになるとフォースの状態は解除され、残る走者をアウトにするにはタッグが必要。",
+      source:"公認野球規則 定義30【原注】、5.09(b)(6)"}
+  ]
+},
+{
+  id:"L7", no:"7", title:"インフィールドフライ", desc:"内野フライの とくべつな ルール",
+  qs:[
+    {id:"L7-1", type:"choice", field:"none",
+      prompt:"インフィールドフライが 宣告される 条件は、どれ？",
+      choices:[{id:"a",label:"いつでも、内野に あがった フライ"},{id:"b",label:"無死か 一死で、走者 一・二塁 または 満塁。内野手が ふつうに 捕れる フェアの 飛球"},{id:"c",label:"二死 満塁の、内野フライ"}],
+      answer:"b",
+      kid:"無死 または 一死で、走者が 一塁と 二塁（または 満塁）に いる とき。内野手が ふつうに 捕れる フェアの フライだよ。",
+      adult:"定義「インフィールドフライ」、5.09(a)(5)。投手・捕手と、そのプレイで内野に入って守る外野手も内野手として扱う。ライナーとバントの飛球は除く。",
+      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
+    {id:"L7-2", type:"choice", field:"mini",
+      prompt:"無死、ランナー一塁だけ。内野に フライが あがった。インフィールドフライに なる？",
+      sit:{outs:0, runners:["1B"], fly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"捕れなかったら なる"}],
+      answer:"b",
+      kid:"ランナーが 一塁 だけの ときは、インフィールドフライに ならないよ。",
+      adult:"条件は走者一・二塁または満塁。一塁のみ、一・三塁、二・三塁は対象外。",
+      source:"公認野球規則 定義「インフィールドフライ」"},
+    {id:"L7-3", type:"choice", field:"mini",
+      prompt:"二死、満塁。内野手が ふつうに 捕れる フライが あがった。インフィールドフライに なる？",
+      sit:{outs:2, runners:["1B","2B","3B"], fly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"審判が その 場で 決める"}],
+      answer:"b",
+      kid:"2アウトの ときは、インフィールドフライに ならないよ。捕られたら チェンジ。",
+      adult:"定義は無死か一死に限る。二死では宣告しない。",
+      source:"公認野球規則 定義「インフィールドフライ」"},
+    {id:"L7-4", type:"choice", field:"mini",
+      prompt:"無死 一・二塁。インフィールドフライを 宣告されたが、野手が 捕れず、ボールは フェアに 落ちた。打者は？",
+      sit:{outs:0, runners:["1B","2B"], dropFly:true},
+      choices:[{id:"a",label:"捕れなかったから セーフ"},{id:"b",label:"打者は アウト。プレイは つづき、走者は 進んで よい"},{id:"c",label:"ボールデッドで、走者は もどる"}],
+      answer:"b",
+      kid:"宣告されたら、捕れなくても 打者は アウトだよ。でも プレイは 続くから、走者は 自分の 判断で 進んでも いいよ。進んだ 走者を アウトに するには タッチが 必要。",
+      adult:"定義「インフィールドフライ」、5.09(a)(5)。ボールインプレイ。打者がアウトのためフォースは解除。捕球されなかったのでリタッチ義務はない。",
+      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
+    {id:"L7-5", type:"choice", field:"mini",
+      prompt:"無死 一・二塁。バントした ボールが、内野に 小さな フライに なった。インフィールドフライに なる？",
+      sit:{outs:0, runners:["1B","2B"], buntFly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"捕ったら なる"}],
+      answer:"b",
+      kid:"バントの フライや ライナーは、インフィールドフライに ならないよ。",
+      adult:"定義「インフィールドフライ」はライナーおよびバントの飛球を除く。バントの小フライを内野手が故意に落とした場合は、別途「故意落球」の規則が問題になり得る（この問題の範囲外）。",
+      source:"公認野球規則 定義「インフィールドフライ」"}
+  ]
+},
+{
+  id:"L8", no:"8", title:"ふりにげ", desc:"第3ストライクを 捕れなかったら",
+  local:true,
+  qs:[
+    {id:"L8-1", type:"choice", field:"mini",
+      prompt:"ランナーなし。2ストライクから 空振りして、捕手が 落とした（捕れなかった）。打者は？",
+      sit:{outs:0, runners:[], dropK:true},
+      choices:[{id:"a",label:"その 場で アウト"},{id:"b",label:"一塁へ 走って よい"},{id:"c",label:"ファウル"}],
+      answer:"b",
+      kid:"一塁に ランナーが いなければ、第3ストライクを 捕手が 正しく 捕れなかった とき、打者は 一塁へ 走れるよ。これを ふつう「振り逃げ」と よぶよ。",
+      adult:"5.05(a)(2)。俗称「振り逃げ」。打者は走者となり、一塁に触れる前に本人または一塁に触球されればアウト（5.09(a)(10)）。一部の学童大会・低学年では運用しないことがある。",
+      source:"公認野球規則 5.05(a)(2)、5.09(a)(10)  ※学童大会により運用差あり"},
+    {id:"L8-2", type:"choice", field:"mini",
+      prompt:"無死、ランナー一塁。捕手が 第3ストライクを 捕れなかった。打者は？",
+      sit:{outs:0, runners:["1B"], dropK:true},
+      choices:[{id:"a",label:"一塁へ 走って よい"},{id:"b",label:"打者は アウト（振り逃げ できない）"},{id:"c",label:"みんな セーフ"}],
+      answer:"b",
+      kid:"0アウト または 1アウトで、一塁に ランナーが いる ときは、捕手が 落としても 打者は アウト。振り逃げは できないよ。",
+      adult:"5.09(a)(3)。一・二塁、一・三塁、満塁でも同様（一塁に走者がいるため）。二重プレイを防ぐための規定。大会要項を確認。",
+      source:"公認野球規則 5.09(a)(3)  ※学童大会により運用差あり"},
+    {id:"L8-3", type:"choice", field:"mini",
+      prompt:"二死、ランナー一塁。捕手が 第3ストライクを 捕れなかった。打者は？",
+      sit:{outs:2, runners:["1B"], dropK:true},
+      choices:[{id:"a",label:"打者は アウト"},{id:"b",label:"一塁へ 走って よい"},{id:"c",label:"試合が おわる"}],
+      answer:"b",
+      kid:"2アウトなら、一塁に ランナーが いても 振り逃げ できるよ。満塁でも 同じ。",
+      adult:"5.05(a)(2)(B) 走者が一塁にいても2アウトのとき、捕手が第3ストライクを捕らえなければ打者は走者となる。大会要項を確認。",
+      source:"公認野球規則 5.05(a)(2)  ※学童大会により運用差あり"},
+    {id:"L8-4", type:"choice", field:"mini",
+      prompt:"ランナーなし。2ストライク。投球が 地面に バウンドした あと、打者が 空振りし、捕手が 捕った。打者は？",
+      sit:{outs:0, runners:[], bounceK:true},
+      choices:[{id:"a",label:"捕ったから アウト"},{id:"b",label:"正しく 捕球した ことには ならないので、一塁へ 走って よい"},{id:"c",label:"ボール"}],
+      answer:"b",
+      kid:"地面に 触れた あとの 球を 空振りしたら、捕手が 捕っても「正しく 捕った」ことには ならないよ。ランナーなし（または 2アウト）なら、一塁へ 走れるよ。",
+      adult:"5.09(a)(2)【原注】正規の捕球は、まだ地面に触れていないボールがミットに入っていること。2ストライク後に地面に触れた投球を空振りした場合、捕手がつかんでも捕球とはみなされない（5.05(a)(3)ただし書）。大会要項を確認。",
+      source:"公認野球規則 5.09(a)(2)【原注】、5.05(a)(3)ただし書  ※学童大会により運用差あり"},
+    {id:"L8-5", type:"choice", field:"mini",
+      prompt:"振り逃げで 打者が 一塁へ 走っている。守備は どう アウトに する？",
+      sit:{outs:0, runners:[], batter:true, dropK:true},
+      choices:[{id:"a",label:"何もしなくても アウト"},{id:"b",label:"打者に タッチするか、ボールを 持って 一塁を 踏む"},{id:"c",label:"二塁を 踏む"}],
+      answer:"b",
+      kid:"振り逃げの あとは、ふつうに 一塁へ 走る 打者と おなじ。タッチするか、一塁を 踏めば アウトだよ。",
+      adult:"5.09(a)(10)。第3ストライク後、一塁に触れる前に本人または一塁に触球されれば打者アウト。大会要項を確認。",
+      source:"公認野球規則 5.09(a)(10)、5.05(a)(2)  ※学童大会により運用差あり"}
+  ]
+}
+];
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent){
+  const e=document.createElementNS(NS,name);
+  for(const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+const S=([x,y])=>[x,-y], pt=p=>S(p).join(",");
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function polyLen(p){let L=0;for(let i=1;i<p.length;i++)L+=dist(p[i-1],p[i]);return L}
+function cutPath(pts,f){
+  const L=polyLen(pts)*clamp(f,0,1);let acc=0;const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){const d=dist(pts[i-1],pts[i]);
+    if(acc+d>=L){const t=d?(L-acc)/d:0;out.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]);return out}
+    acc+=d;out.push(pts[i]);}
+  return out;
+}
+function isFair(p){ return p[1] >= Math.abs(p[0]) - 0.8; }
+
+function lsGet(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadProg(){
+  let p=lsGet(LS_KEY,null);
+  if(!p||typeof p!=="object") p={v:1,st:{},mute:false};
+  p.st=p.st||{};
+  return p;
+}
+function saveProg(p){ lsSet(LS_KEY,p); }
+function recOf(id){ return loadProg().st[id]||null; }
+function starStr(k){ k=clamp(k|0,0,3); return "★".repeat(k)+"☆".repeat(3-k); }
+
+const G={
+  lid:null, i:0, results:[], tries:0, phase:"title",
+  answered:false, lastOk:false, anim:0, mute:!!loadProg().mute
+};
+
+function actx(){ if(window.__SND){ const c=__SND.ensure(); if(c&&c.state==="suspended") c.resume(); return c; } return null; }
+const sfxOk=()=>{ window.__SND&&__SND.sfx("ok"); };
+const sfxBad=()=>{ window.__SND&&__SND.sfx("bad"); };
+function setMuted(v){ if(window.__SND) __SND.silence(!!v); }
+
+function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); G.phase=id==="sc-title"?"title":id==="sc-level"?"levels":id==="sc-score"?"score":id==="sc-hist"?"hist":"play"; }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
+function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||"";
+  if(n){ $("pNote").innerHTML="<span class='lb'>おとな向け</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
+  else { $("pNote").textContent=""; $("pNote").classList.remove("on"); }
+}
+
+function levelById(id){ return LEVELS.find(l=>l.id===id); }
+function totStars(){ let n=0,c=0; LEVELS.forEach(l=>{const r=recOf(l.id); if(r&&r.cl){c++;n+=r.stars||1;}}); return {cleared:c,stars:n,total:LEVELS.length}; }
+function evalRun(results,tries){
+  const n=results.length||1, oks=results.filter(r=>r.ok).length, cl=oks/n>=PASS_RATE, exact=n>0&&oks===n;
+  return {n,oks,cl,exact,stars:cl?1+(exact?1:0)+((tries||0)===0?1:0):0};
+}
+function saveLevel(lid,results,tries){
+  const ev=evalRun(results,tries), p=loadProg(), old=p.st[lid]||{};
+  p.st[lid]={cl:(old.cl||ev.cl)?1:0, stars:Math.max(old.stars||0,ev.stars), ok:ev.oks, n:ev.n, t:Date.now(), tries:(old.tries||0)+1};
+  saveProg(p);
+  return {cl:ev.cl,stars:ev.stars,exact:ev.exact,newClear:ev.cl&&!old.cl,best:p.st[lid].stars};
+}
+
+/* ---------- field ---------- */
+function drawFieldBase(svgEl){
+  svgEl.replaceChildren();
+  const defs=el("defs",{},svgEl);
+  const clip=el("clipPath",{id:"fairClip"},defs);
+  el("polygon",{points:[[0,0],[400,400],[-400,400]].map(pt).join(" ")},clip);
+  const g=el("g",{},svgEl);
+  el("rect",{x:-185,y:-305,width:370,height:340,fill:"#2b7a39"},g);
+  const fair=el("g",{"clip-path":"url(#fairClip)"},g);
+  el("rect",{x:-400,y:-400,width:800,height:400,fill:"#3f9a4d"},fair);
+  for(let r=330,i=0;r>20;r-=28,i++) el("circle",{cx:0,cy:0,r,fill:i%2?"#3f9a4d":"#47a455"},fair);
+  const a=Math.PI/4,R=300;
+  const arc=`M ${-R*Math.cos(a)},${-R*Math.sin(a)} A ${R} ${R} 0 0 1 ${R*Math.cos(a)},${-R*Math.sin(a)}`;
+  el("path",{d:arc,fill:"none",stroke:"#1f4f2a","stroke-width":8},g);
+  el("path",{d:arc,fill:"none",stroke:"#ffd23f","stroke-width":1.5,"stroke-dasharray":"2 5"},g);
+  const dirt="#c98f55",dirt2="#b87d44";
+  el("circle",{cx:0,cy:-64,r:96,fill:dirt,"clip-path":"url(#fairClip)"},g);
+  el("circle",{cx:0,cy:0,r:26,fill:dirt},g);
+  const k=.68,cy=63.6;
+  el("polygon",{points:[[0,cy-63.6*k],[63.6*k,cy],[0,cy+63.6*k],[-63.6*k,cy]].map(pt).join(" "),fill:"#47a455"},g);
+  for(const sx of [-1,1]) el("line",{x1:0,y1:0,x2:sx*400,y2:-400,stroke:"#fff","stroke-width":2.2},g);
+  for(const b of [BASES["1B"],BASES["2B"],BASES["3B"]]){
+    el("circle",{cx:b[0],cy:-b[1],r:15,fill:dirt2},g);
+    el("rect",{x:b[0]-6,y:-b[1]-6,width:12,height:12,fill:"#fff",stroke:"#999","stroke-width":1,transform:`rotate(45 ${b[0]} ${-b[1]})`},g);
+  }
+  el("circle",{cx:0,cy:-60.5,r:9,fill:dirt2},g);
+  el("rect",{x:-3,y:-62,width:6,height:2.4,fill:"#fff"},g);
+  el("polygon",{points:"-6,2 6,2 6,-3 0,-9 -6,-3",fill:"#fff",stroke:"#999","stroke-width":1,transform:"translate(0,6)"},g);
+  const overlay=el("g",{id:"fg"},svgEl);
+  return overlay;
+}
+function drawDot(g,p,fill,label,r){
+  r=r||11; const [x,y]=S(p);
+  el("circle",{cx:x+1.5,cy:y+2,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill,stroke:"#fff","stroke-width":2},g);
+  if(label){ const t=el("text",{x,y:y+.5,class:"plabel"},g); t.textContent=label; }
+}
+function drawBall(g,p,r){
+  r=r||6; const [x,y]=S(p);
+  el("circle",{cx:x+1,cy:y+1.4,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill:"#fff",stroke:"#333","stroke-width":1.2},g);
+  el("path",{d:`M ${x-3.2} ${y} Q ${x} ${y-3.5} ${x+3.2} ${y}`,fill:"none",stroke:"#e8452c","stroke-width":.8},g);
+  el("path",{d:`M ${x-3.2} ${y} Q ${x} ${y+3.5} ${x+3.2} ${y}`,fill:"none",stroke:"#e8452c","stroke-width":.8},g);
+}
+function labelAt(g,p,text,dy){
+  const [x,y]=S(p);
+  const bg=el("g",{},g);
+  const t=el("text",{x,y:y+(dy||18),class:"flabel"},bg);
+  t.textContent=text;
+  const bb=t.getBBox?null:null;
+  // pill behind
+  const tw=Math.max(64, (text.length*13)+18);
+  el("rect",{x:x-tw/2,y:y+(dy||18)-10,width:tw,height:18,rx:8,fill:"#ffffffee",stroke:"#0002"},bg);
+  bg.appendChild(t);
+}
+function countHud(g,sit){
+  if(!sit) return;
+  let parts=[];
+  if(sit.outs!=null) parts.push("アウト "+sit.outs);
+  if(sit.balls!=null||sit.strikes!=null) parts.push("B"+(sit.balls||0)+" S"+(sit.strikes||0));
+  $("sitTag").textContent=parts.join("　");
+}
+function drawSituation(sit){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  sit=sit||{};
+  countHud(g,sit);
+  const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
+  (sit.runners||[]).forEach(b=>{
+    const p=rpos[b]||BASES[b];
+    drawDot(g,p,"#e8452c","走",12);
+  });
+  if(sit.batter) drawDot(g,[-16,2],"#e8452c","打",12);
+  if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
+    const bp=sit.foulFly?[70,20]:sit.buntFly?[8,28]:[10,90];
+    drawBall(g,bp,7);
+    if(!sit.dropFly){
+      el("path",{d:`M 0,0 Q ${bp[0]/2},${-(bp[1]+40)} ${S(bp)[0]},${S(bp)[1]}`,fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
+    }
+  }
+  if(sit.ground){
+    const p=[28,36];
+    drawBall(g,p,7);
+    el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
+  }
+  if(sit.dropK||sit.bounceK){
+    drawDot(g,[0,-16],"#1d4ed8","捕",11);
+    drawBall(g,[14,-8],7);
+  }
+}
+
+let ffAnim=null;
+function drawFairFoul(ff,t){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  $("sitTag").textContent="フェアと ファウル";
+  const path=ff.path?[[0,2]].concat(ff.path[0][0]===0&&ff.path[0][1]===2?ff.path.slice(1):ff.path):null;
+  const end=ff.pos||(path?path[path.length-1]:[0,40]);
+  if(path){
+    const vis=t==null?path:cutPath(path,t);
+    const d=vis.map((p,i)=>(i?"L":"M")+" "+S(p).join(" ")).join(" ");
+    el("path",{d,fill:"none",stroke:"#fff","stroke-width":4.5,opacity:".35"},g);
+    el("path",{d,fill:"none",stroke:"#ffd23f","stroke-width":2.4,"stroke-dasharray":"5 4"},g);
+    (ff.bounce||[]).forEach(p=>{
+      const [x,y]=S(p);
+      el("circle",{cx:x,cy:y,r:7,fill:"none",stroke:"#fff","stroke-width":1.6},g);
+    });
+    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"落ちた",-16);
+  }
+  const showBall=t==null||t>=.98||!path;
+  const bp=path?(t==null?end:cutPath(path,t==null?1:t).pop()):end;
+  drawBall(g,bp,8);
+  if(showBall && ff.label) labelAt(g,end,ff.label,20);
+  if(ff.endLabel && path && showBall) labelAt(g,end,ff.endLabel,20);
+  // tappable fair / foul chips
+  const chips=el("g",{id:"ffChips",style:"cursor:pointer"},g);
+  function chip(cx,cy,txt,ans,fill){
+    const r=el("g",{"data-ans":ans},chips);
+    el("rect",{x:cx-40,y:cy-16,width:80,height:32,rx:12,fill,stroke:"#fff","stroke-width":2},r);
+    const t=el("text",{x:cx,y:cy+1,class:"flabel","font-size":"13"},r); t.textContent=txt; t.setAttribute("font-size","13"); t.setAttribute("font-weight","800");
+  }
+  chip(-152,-88,"ファウル","foul","#ffd6cc");
+  chip(152,-88,"ファウル","foul","#ffd6cc");
+  chip(0,-220,"フェア","fair","#c8f0d2");
+}
+
+function playPath(ff,done){
+  cancelAnim();
+  if(!ff.path){ drawFairFoul(ff,null); if(done)done(); return; }
+  const t0=performance.now(), dur=1200;
+  function tick(now){
+    const t=clamp((now-t0)/dur,0,1);
+    drawFairFoul(ff,t);
+    if(t<1) ffAnim=requestAnimationFrame(tick);
+    else { ffAnim=0; drawFairFoul(ff,null); if(done)done(); }
+  }
+  ffAnim=requestAnimationFrame(tick);
+}
+function cancelAnim(){ if(ffAnim){cancelAnimationFrame(ffAnim);ffAnim=0;} }
+
+function clientToField(svgEl,cx,cy){
+  const ctm=svgEl.getScreenCTM(); if(!ctm) return null;
+  const p=svgEl.createSVGPoint();p.x=cx;p.y=cy;const sp=p.matrixTransform(ctm.inverse());
+  return [sp.x,-sp.y];
+}
+
+/* ---------- screens ---------- */
+function showTitle(){
+  const t=totStars();
+  $("titleStars").textContent=t.cleared?("クリア "+t.cleared+" / "+t.total+"　★"+t.stars):"まずは レベル1から やってみよう";
+  show("sc-title");
+}
+function showLevels(){
+  const t=totStars();
+  $("lvInfo").innerHTML="5もんちゅう <b>4もん</b> せいかいで クリア（70%）。<br>★は、クリア・ぜんぶせいかい・やりなおしなし で 最大3つ。<br>いま <b>"+t.cleared+"/"+t.total+" クリア　★"+t.stars+"</b>";
+  const box=$("lvList"); box.replaceChildren();
+  LEVELS.forEach(l=>{
+    const r=recOf(l.id);
+    const b=document.createElement("button");
+    b.type="button"; b.className="lvCard"; b.dataset.id=l.id;
+    b.innerHTML="<span class='lk'></span><span style='flex:1'><b></b><small></small></span><span class='stars'></span>"+(l.local?"<span class='local'>たいかいによる</span>":"");
+    b.querySelector(".lk").textContent=l.no;
+    b.querySelector("b").textContent=l.title;
+    b.querySelector("small").textContent=l.desc+"　・　5もん";
+    b.querySelector(".stars").textContent=r&&r.cl?starStr(r.stars||1):"";
+    b.onclick=()=>{ actx(); startLevel(l.id); };
+    box.appendChild(b);
+  });
+  show("sc-level");
+}
+function startLevel(id,opts){
+  const lv=levelById(id); if(!lv) return;
+  G.lid=id; G.i=0; G.results=lv.qs.map(()=>({ok:null})); G.tries=(opts&&opts.keepTries)?G.tries:0; G.answered=false;
+  show("sc-play");
+  renderQ();
+}
+function curQ(){ const lv=levelById(G.lid); return lv?lv.qs[G.i]:null; }
+function okCount(){ return G.results.filter(r=>r.ok).length; }
+
+function renderQ(){
+  closeActionSheet(); cancelAnim();
+  const lv=levelById(G.lid), q=curQ(); if(!q) return;
+  G.phase="ask"; G.answered=false;
+  $("progress").textContent=(G.i+1)+" / "+lv.qs.length;
+  $("scoreChip").textContent=okCount()+"もん せいかい";
+  $("localBan").classList.toggle("on",!!lv.local);
+  setPrompt(q.prompt,q.sub||"","");
+  const needField=q.field&&q.field!=="none";
+  $("fieldWrap").classList.toggle("on",!!needField);
+  $("replayPath").classList.remove("on");
+  if(q.type==="fairfoul"){
+    $("choices").replaceChildren();
+    $("ffRow").classList.add("on");
+    $("ffRow").querySelectorAll(".choice").forEach(b=>{ b.className="choice "+b.dataset.ans; b.disabled=false; });
+    $("replayPath").classList.toggle("on",!!(q.ff&&q.ff.path));
+    playPath(q.ff||{pos:[0,40]});
+  } else {
+    $("ffRow").classList.remove("on");
+    const box=$("choices"); box.replaceChildren();
+    (q.choices||[]).forEach(c=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="choice"; b.dataset.id=c.id;
+      b.textContent=c.label;
+      b.onclick=()=>submit(c.id);
+      box.appendChild(b);
+    });
+    if(needField){
+      if(q.field==="count") drawCount(q.sit||{});
+      else drawSituation(q.sit||{});
+    }
+  }
+}
+
+function drawCount(sit){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  countHud(g,sit);
+  // big count card in center outfield
+  const card=el("g",{},g);
+  el("rect",{x:-78,y:-210,width:156,height:86,rx:14,fill:"#ffffffef",stroke:"#fff","stroke-width":2},card);
+  function dots(label,n,max,x,y,fill){
+    const t=el("text",{x,y:y-14,class:"flabel"},card); t.textContent=label;
+    for(let i=0;i<max;i++){
+      el("circle",{cx:x-18+i*18,cy:y+4,r:7,fill:i<n?fill:"#d5dde4",stroke:"#fff","stroke-width":1},card);
+    }
+  }
+  dots("ボール",sit.balls||0,4,-36,-168,"#1d4ed8");
+  dots("ストライク",sit.strikes||0,3,36,-168,"#e8452c");
+}
+
+function submit(ans){
+  if(G.answered||G.phase!=="ask") return;
+  const q=curQ(); if(!q) return;
+  G.answered=true; G.phase="result";
+  const ok=String(ans)===String(q.answer);
+  G.lastOk=ok;
+  G.results[G.i]={ok,ans,qid:q.id};
+  if(ok) sfxOk(); else sfxBad();
+  $("scoreChip").textContent=okCount()+"もん せいかい";
+  setPrompt(ok?"せいかい！":"ざんねん…", q.kid, q.adult);
+  if(q.type==="fairfoul"){
+    $("ffRow").querySelectorAll(".choice").forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.ans===q.answer) b.classList.add("ok");
+      else if(b.dataset.ans===ans && !ok) b.classList.add("ng");
+      else b.classList.add("dim");
+    });
+  } else {
+    $("choices").querySelectorAll(".choice").forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.id===q.answer) b.classList.add("ok");
+      else if(b.dataset.id===ans && !ok) b.classList.add("ng");
+      else b.classList.add("dim");
+    });
+  }
+  const lv=levelById(G.lid);
+  const last=G.i>=lv.qs.length-1;
+  $("actProg").textContent=(G.i+1)+" / "+lv.qs.length;
+  $("bSheetNext").textContent=last?"けっかを みる ▶":"つぎのもんだい ▶";
+  clearTimeout(sheetTimer); sheetTimer=setTimeout(()=>openActionSheet(),280);
+}
+
+let sheetTimer=0;
+function openActionSheet(){ $("actSheet").classList.add("on"); $("sc-play").classList.add("sheetOn"); }
+function closeActionSheet(){ clearTimeout(sheetTimer); const sh=$("actSheet"); if(sh) sh.classList.remove("on"); const pl=$("sc-play"); if(pl) pl.classList.remove("sheetOn"); }
+
+function sheetNext(){
+  closeActionSheet();
+  const lv=levelById(G.lid);
+  if(G.i>=lv.qs.length-1){ finishLevel(); return; }
+  G.i++; renderQ();
+}
+function sheetRetry(){
+  closeActionSheet();
+  G.tries++;
+  G.results[G.i]={ok:null};
+  renderQ();
+}
+function finishLevel(){
+  closeActionSheet();
+  const lv=levelById(G.lid);
+  const ev=evalRun(G.results,G.tries);
+  const saved=saveLevel(lv.id,G.results,G.tries);
+  const rk= ev.stars===3?{name:"かんぺき！",color:"#15915a",msg:"ぜんぶ せいかい、やりなおし なしで クリア！"}:
+            ev.stars===2?{name:"よくできた！",color:"#1d4ed8",msg:ev.exact?"ぜんぶ せいかい！ やりなおし なしなら ★3だよ。":"クリア！ ぜんぶ せいかいなら ★が もう1つ。"}:
+            ev.stars===1?{name:"クリア！",color:"#c78c00",msg:"4もん いじょう せいかいで クリア。もういちど やってみよう。"}:
+                         {name:"れんしゅう あるのみ",color:"#d12828",msg:"5もんちゅう 4もん せいかいで クリアだよ。ヒントを よんで もういちど！"};
+  $("scoreStars").textContent=starStr(ev.stars);
+  if(window.__SND) __SND.celebrate(ev.stars, ev.cl);
+  $("rankName").textContent=rk.name; $("rankName").style.color=rk.color;
+  $("rankPts").textContent=ev.oks+" / "+ev.n+" もん せいかい";
+  $("rankMsg").textContent=rk.msg;
+  $("bestLine").textContent=saved.best?("ベスト "+starStr(saved.best)):"";
+  $("scoreSit").textContent=lv.no+". "+lv.title+(lv.local?"（たいかいによる）":"");
+  const board=$("board"); board.replaceChildren();
+  G.results.forEach((r,i)=>{
+    const d=document.createElement("div"); d.className="cell";
+    d.innerHTML="<div class='lb'></div><div class='mark'></div>";
+    d.querySelector(".lb").textContent=String(i+1);
+    d.querySelector(".mark").textContent=r.ok?"◎":"×";
+    d.querySelector(".mark").style.color=r.ok?"#15915a":"#d12828";
+    board.appendChild(d);
+  });
+  $("bRetry").textContent="もういちど チャレンジ";
+  show("sc-score");
+}
+function showHist(){
+  const tb=$("bestTbl"); tb.replaceChildren();
+  LEVELS.forEach(l=>{
+    const r=recOf(l.id);
+    const tr=document.createElement("tr");
+    tr.innerHTML="<td></td><td class='r'></td>";
+    tr.children[0].textContent=l.no+". "+l.title+(l.local?" ＊":"");
+    tr.children[1].textContent=r&&r.cl?starStr(r.stars||1)+"　"+r.ok+"/"+r.n:"まだ";
+    tb.appendChild(tr);
+  });
+  show("sc-hist");
+}
+
+/* events */
+$("bStart").onclick=()=>{ actx(); showLevels(); };
+$("bLvBack").onclick=()=>showTitle();
+$("bBack").onclick=()=>{ if(G.answered){ /* stay? go levels */ } showLevels(); };
+$("bScoreHome").onclick=()=>showTitle();
+$("bToTitle").onclick=()=>showLevels();
+$("bRetry").onclick=()=>{ G.tries=0; startLevel(G.lid); };
+$("bHist").onclick=()=>showHist();
+$("bHistBack").onclick=()=>showTitle();
+$("bHistClear").onclick=()=>{
+  const b=$("bHistClear");
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="もういちど おすと きえます";return;}
+  const mute=loadProg().mute; lsSet(LS_KEY,{v:1,st:{},mute:!!mute}); b.dataset.arm="0"; b.textContent="ルール編の きろくを けす"; showHist(); toast("きろくを けしたよ");
+};
+$("bMute").onclick=()=>{ actx(); setMuted(true); };
+$("bMute2").onclick=()=>{ actx(); setMuted(true); };
+$("bSheetNext").onclick=()=>sheetNext();
+$("bSheetRetry").onclick=()=>sheetRetry();
+$("bSheetSit").onclick=()=>{ closeActionSheet(); showLevels(); };
+$("replayPath").onclick=()=>{ const q=curQ(); if(q&&q.ff) playPath(q.ff); };
+$("ffRow").onclick=e=>{
+  const b=e.target.closest(".choice"); if(!b||b.disabled) return; submit(b.dataset.ans);
+};
+$("svg").addEventListener("pointerdown",e=>{
+  if(G.phase!=="ask"||G.answered) return;
+  const q=curQ(); if(!q||q.type!=="fairfoul") return;
+  const t=e.target.closest&&e.target.closest("[data-ans]");
+  if(t&&t.getAttribute("data-ans")){ submit(t.getAttribute("data-ans")); return; }
+  const p=clientToField($("svg"),e.clientX,e.clientY); if(!p) return;
+  // chips are easier; also allow tapping fair grass vs foul grass,
+  // but skip this for path-to-foul-but-fair-call questions by using chips/buttons only
+  // Still allow: tap clearly in fair wedge or clearly in foul as an answer shortcut,
+  // EXCEPT when the correct call can disagree with the ball's final region.
+  const end=q.ff&&(q.ff.pos||(q.ff.path&&q.ff.path[q.ff.path.length-1]));
+  if(end && q.answer==="fair" && !isFair(end)) return; // ending in foul but answer is fair
+  if(end && q.answer==="foul" && isFair(end)) return;
+  if(p[1] < -20) return; // behind catcher, ignore
+  submit(isFair(p)?"fair":"foul");
+});
+
+showTitle();
+
+function gotoQ(i){
+  const lv=levelById(G.lid); if(!lv) return;
+  G.i=clamp(i,0,lv.qs.length-1); G.answered=false; renderQ();
+}
+window.__RULES={
+  PASS_RATE, LEVELS,
+  levels:()=>LEVELS.map(l=>({id:l.id,no:l.no,title:l.title,n:l.qs.length,local:!!l.local,qs:l.qs.map(q=>({id:q.id,type:q.type,answer:q.answer,source:q.source}))})),
+  startLevel, gotoQ, showTitle, showLevels, showHist, sheetNext, sheetRetry, finishLevel,
+  submit, setMuted, renderQ,
+  answerOf:()=>{const q=curQ();return q?q.answer:null},
+  curQ, evalRun,
+  state:()=>({phase:G.phase,lid:G.lid,i:G.i,tries:G.tries,answered:G.answered,lastOk:G.lastOk,results:G.results.slice(),screen:[...document.querySelectorAll(".screen.on")].map(s=>s.id),sheet:$("actSheet").classList.contains("on"),ok:okCount()}),
+  clearProg:()=>{lsSet(LS_KEY,{v:1,st:{}});},
+  loadProg, recOf, starStr, LS_KEY,
+  errors:()=>[]
+};
+</script>
+</body>
+</html>
