@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>野球脳トレーニング 守備編（少年野球）</title>
+<style>
+:root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:8px 10px calc(14px + env(safe-area-inset-bottom))}
+.screen{display:none;flex-direction:column;flex:1;min-height:0}
+.screen.on{display:flex}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:2px 0 8px;min-height:44px}
+.bar .icon{width:44px;height:44px;border:0;border-radius:12px;background:#fff;font-size:20px;font-weight:800;box-shadow:0 2px 0 #b9c7d4;flex:none}
+.bar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+.big{min-height:60px;border:0;border-radius:16px;font-size:19px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;background:#fff;width:100%}
+.big:active{transform:translateY(2px);box-shadow:none}
+.big.yellow{background:var(--accent);box-shadow:0 4px 0 #c49a00}
+.big.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 #123a9c}
+#sc-title{text-align:center}
+.hero{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #10243a;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #c9d4de;font-size:28px;line-height:1;touch-action:none}
+#sc-title h1{font-size:26px;margin:4px 0 0;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+#sc-title .edition{display:inline-block;margin-top:5px;font-size:15px;font-weight:800;background:var(--blue);color:#fff;border-radius:99px;padding:3px 16px;letter-spacing:.14em}
+#sc-title .soon{margin:5px 0 0;font-size:11px;font-weight:700;color:#6a7a8b;letter-spacing:.02em;white-space:nowrap}
+#teamBadge{display:none;margin:4px auto 0;font-size:12px;font-weight:800;background:#fff5c2;border:1px solid #e0c34a;border-radius:99px;padding:3px 12px}
+#teamBadge.on{display:inline-block}
+.homeLink{display:block;margin:8px auto 0;border:0;background:none;color:#3d5167;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;min-height:44px;text-align:center}
+.lab{font-size:15px;font-weight:800;margin:10px 0 6px;text-align:left}
+#diffRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#diffRow button{min-height:54px;border:2px solid transparent;border-radius:14px;background:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 0 #b9c7d4;line-height:1.2;padding:4px}
+#diffRow button small{display:block;font-size:11px;font-weight:700;color:#52667a}
+#diffRow button.on{border-color:var(--blue);background:#e6eeff}
+#sitList{display:flex;flex-direction:column;gap:6px}
+.sitCard{display:flex;align-items:center;gap:10px;text-align:left;min-height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 0 #b9c7d4;padding:6px 10px}
+.sitCard:active{transform:translateY(2px);box-shadow:none}
+.sitCard .no{flex:none;width:38px;height:38px;font-size:13px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sitCard b{display:block;font-size:16px;line-height:1.25}
+.sitCard small{display:block;font-size:12px;font-weight:700;color:#52667a}
+.lvCard{display:flex;align-items:center;gap:10px;width:100%;min-height:72px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #b9c7d4;padding:8px 12px;text-align:left;position:relative}
+.lvCard:active{transform:translateY(2px);box-shadow:none}
+.lvCard .lk{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+.lvCard b{display:block;font-size:17px;line-height:1.25}
+.lvCard small{display:block;font-size:12px;font-weight:700;color:#52667a;line-height:1.35}
+.lvCard .stars{flex:none;font-size:17px;letter-spacing:1px;color:#e0a800;font-weight:800}
+.lvCard.locked{background:#dfe6ed;box-shadow:0 3px 0 #c0ccd8}
+.lvCard.locked .lk{background:#8796a5}.lvCard.locked b{color:#52667a}.lvCard.locked .stars{color:#a9b5c1}
+.lvCard .new{position:absolute;top:-7px;right:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px}
+#lvList{display:flex;flex-direction:column;gap:12px}
+#lvInfo{font-size:14px;font-weight:700;line-height:1.5}
+#lvInfo b{font-size:17px}
+.sitCard .mk{margin-left:auto;font-size:18px;font-weight:800;color:var(--good)}
+#unlockMsg{display:none;background:linear-gradient(#fff6c4,#ffd23f);border:3px solid #e0a800;border-radius:16px;padding:12px;margin-bottom:10px}
+#unlockMsg.on{display:block}
+#unlockMsg .u1{font-size:30px;font-weight:800;line-height:1.25}
+#unlockMsg .u2{font-size:14px;font-weight:700;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row2 button{min-height:50px;border:0;border-radius:14px;background:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 0 #b9c7d4}
+#sc-pos h2{font-size:20px;margin:6px 0 10px;text-align:center}
+#posSit{text-align:center;font-weight:700;color:#3d5167;font-size:14px}
+#posList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.posCard{min-height:92px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #b9c7d4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;position:relative}
+.posCard:active{transform:translateY(2px);box-shadow:none}
+.posCard .lb{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
+.posCard b{font-size:13px;line-height:1.2}
+.posCard small{font-size:11px;font-weight:700;color:#3d5167;line-height:1.2}
+.posCard .done{color:#c78c00}
+.flyCard{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 3px 0 #b9c7d4;padding:6px 12px;text-align:left;margin-top:10px}
+.flyCard:active{transform:translateY(2px);box-shadow:none}
+.flyCard .lk{flex:none;width:38px;height:38px;border-radius:50%;background:#2fa26a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.flyCard b{display:block;font-size:15px}.flyCard small{display:block;font-size:11px;font-weight:700;color:#52667a}
+.flyCard .stars{flex:none;font-size:15px;color:#e0a800;font-weight:800}
+.stCard .no{width:46px!important;border-radius:19px!important;font-size:14px!important}
+.stCard.locked{background:#dfe6ed;box-shadow:0 2px 0 #c0ccd8}
+.stCard.locked .no{background:#8796a5}.stCard.locked b{color:#52667a}
+.stCard .stars{margin-left:auto;font-size:15px;font-weight:800;color:#e0a800;flex:none}
+.stCard{position:relative}
+.stCard .new{position:absolute;top:-7px;right:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px}
+.plans2{display:none;margin:10px auto 0;border:0;background:none;color:#3d5167;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+.plans2.on{display:block}
+#progress,#scoreChip{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+#fieldWrap{position:relative;background:#2f7d3c;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0003;line-height:0;touch-action:none}
+#svg,#csvg{width:100%;height:auto;display:block;touch-action:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#timerBadge{position:absolute;top:8px;right:8px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;font-size:22px;align-items:center;justify-content:center;box-shadow:0 2px 6px #0004;display:none}
+#timerBadge.on{display:flex}#timerBadge.warn{background:var(--red);color:#fff}
+#sitTag{position:absolute;left:8px;top:8px;background:#ffffffdd;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;line-height:1.3}
+#timerBar{height:6px;background:#cfd9e3;border-radius:6px;margin-top:6px;overflow:hidden;display:none}
+#timerBar.on{display:block}
+#timerBar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left center}
+#prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:92px}
+#pMain{font-size:21px;font-weight:800;line-height:1.35;white-space:pre-line}
+#pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px}
+#pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4}
+#pNote.on{display:block}
+#bConfirm{margin-top:8px;min-height:62px;border:0;border-radius:16px;background:var(--accent);font-size:22px;font-weight:800;box-shadow:0 4px 0 #c49a00}
+#bConfirm:active{transform:translateY(2px);box-shadow:none}
+#bConfirm:disabled{opacity:.45}
+#bConfirm.good{background:var(--good);color:#fff;box-shadow:0 4px 0 #0b5c38}
+#bConfirm.bad{background:#fff;box-shadow:0 3px 0 #b9c7d4}
+#actSheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:18}
+#actSheet.on{display:block}
+#actSheet .inner{max-width:520px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0003}
+#actProg{text-align:center;font-weight:800;font-size:15px;color:#3d5167;margin:0 0 8px}
+#bSheetNext{min-height:58px;border:0;border-radius:16px;background:var(--accent);color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 4px 0 #c49a00;width:100%}
+#bSheetNext:active{transform:translateY(2px);box-shadow:none}
+#bSheetRetry{min-height:58px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;margin-top:8px}
+#bSheetRetry:active{transform:translateY(2px);box-shadow:none}
+#bSheetSit{min-height:52px;border:0;border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:#3d5167;width:100%;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+#sc-play.sheetOn{padding-bottom:230px}
+#scoreStars{font-size:28px;letter-spacing:2px;color:#e0a800;font-weight:800;line-height:1.2;min-height:34px}
+#bMissed{display:none}
+#bMissed.on{display:block}
+#bToTitle.tertiary{background:transparent;box-shadow:none;min-height:52px;text-decoration:underline;text-underline-offset:3px;color:#3d5167;font-size:16px}
+.plabel{font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;font-size:14px;pointer-events:none}
+#sc-score{text-align:center;padding-top:8px;overflow:auto}
+#scoreActions{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(#eef3f700,#eef3f7 18px,#eef3f7);padding:18px 10px calc(12px + env(safe-area-inset-bottom));}
+#scoreActions .inner,#scoreActions{max-width:520px;margin:0 auto}
+#sc-score.screen.on{padding-bottom:200px}
+#sc-score h1{font-size:28px;margin:4px 0 2px}
+#sc-score .sit{font-size:14px;font-weight:700;color:#3d5167;margin:0 0 10px}
+#board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+#board .cell{background:#fff;border-radius:14px;padding:8px 4px;box-shadow:0 2px 0 #b9c7d4}
+#board .lb{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center}
+#board .mark{font-size:26px;font-weight:800;line-height:1.1;margin:2px 0}
+#board .pts{font-size:12px;font-weight:700;color:#3d5167}
+#board .st{font-size:10px;color:#6b7c8e}
+#rank{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0002;margin-bottom:12px}
+#rankName{font-size:36px;font-weight:800;line-height:1.1;margin:2px 0}
+#rankPts{font-size:20px;font-weight:800}
+#rankMsg{font-size:15px;color:#3d5167;margin-top:4px}
+#bestLine{font-size:14px;font-weight:800;color:#8a5a00;margin-top:4px}
+.stack{display:grid;grid-template-columns:1fr;gap:8px}
+.panel{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 4px #0002;margin-bottom:10px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:5px 4px;border-bottom:1px solid #e3eaf0;text-align:left}
+.tbl td.r{text-align:right;font-weight:800}
+.fine{font-size:12px;color:#52667a;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10243aee;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;display:none;z-index:30;max-width:88vw;text-align:center}
+#toast.on{display:block}
+#bPlans{display:none;margin:14px auto 4px;border:0;background:none;color:#3d5167;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;min-height:44px}
+#bPlans.on{display:block}
+#lockModal,#planModal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:32;padding:16px}
+#lockModal.on,#planModal.on{display:flex}
+#lockModal .box,#planModal .box{background:#fff;border-radius:18px;padding:16px 16px 14px;width:min(92vw,360px);text-align:left;box-shadow:0 8px 28px #0004;max-height:min(86vh,560px);overflow:auto}
+#lockModal h3,#planModal h3{margin:0 0 8px;font-size:18px;text-align:center;line-height:1.35}
+#lockModal p,#planModal p{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.55}
+#planModal .plan{background:#eef3f7;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+#planModal .plan b{display:block;font-size:15px;margin-bottom:4px;color:#1d4ed8}
+#planModal .plan ul{margin:0;padding:0 0 0 1.2em;font-size:13px;font-weight:700;line-height:1.55;color:#10243a}
+#planModal .note{font-size:12px;font-weight:700;color:#52667a;line-height:1.5;margin:4px 0 12px;text-align:center}
+#planModal .note a{color:#1d4ed8;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+#lockModal .stack,#planModal .stack{margin-top:4px}
+#lockModal .adult{border:0;background:none;color:#3d5167;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="sc-title" class="screen on">
+  <div class="hero" id="hero" aria-hidden="true">⚾</div>
+  <h1>野球脳トレーニング</h1>
+  <div><span class="edition">守備編</span></div>
+  <p class="soon">走塁編 じゅんびちゅう</p>
+  <div><span id="teamBadge">🏷 チームのルールで あそぶよ</span></div>
+  <div class="lab">むずかしさ</div>
+  <div id="diffRow"></div>
+  <div class="lab">まもる ばしょを えらぼう</div>
+  <div id="posList"></div>
+  <button id="bFly" type="button" class="flyCard"><span class="lk">⚾</span><span style="flex:1"><b>フライの れんしゅう</b><small>ないやフライ 8もん（だれが とる？）</small></span><span class="stars"></span></button>
+  <button id="bRandomAll" class="big yellow" type="button" style="margin-top:8px">おまかせ<span style="display:block;font-size:12px;font-weight:700;color:#5a4700">あそべる ステージから 9もん</span></button>
+  <div class="row2"><button id="bHist" type="button">📋 きろく</button><button id="bMute" type="button">♪ おと ON</button></div>
+  <a class="homeLink" href="../">🏠 ホームへ</a>
+  <button type="button" id="bPlans">監督・コーチ／保護者の方へ</button>
+</section>
+
+<section id="sc-level" class="screen">
+  <div class="bar"><button class="icon" id="bLvBack" type="button" aria-label="もどる">←</button><div class="ttl" id="lvTtl"></div></div>
+  <div class="panel" id="lvInfo"></div>
+  <div id="sitList"></div>
+  <button type="button" id="bPlans2" class="plans2">監督・コーチ／保護者の方へ</button>
+</section>
+
+<section id="sc-play" class="screen">
+  <div class="bar">
+    <button class="icon" id="bBack" type="button" aria-label="もどる">←</button>
+    <div id="progress">1 / 9</div>
+    <div id="scoreChip">0てん</div>
+    <button class="icon" id="bMute2" type="button" aria-label="おと">♪</button>
+  </div>
+  <div id="fieldWrap">
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="守備位置の図"></svg>
+    <canvas id="fx"></canvas>
+    <div id="sitTag"></div>
+    <div id="timerBadge">5</div>
+  </div>
+  <div id="timerBar"><i id="timerFill"></i></div>
+  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <button id="bConfirm" type="button">ここ！</button>
+</section>
+
+<div id="actSheet" role="dialog" aria-label="つぎの うごき">
+  <div class="inner">
+    <div id="actProg">1 / 9</div>
+    <button id="bSheetNext" type="button">つぎのもんだい ▶</button>
+    <button id="bSheetRetry" type="button">もういちど このもんだい</button>
+    <button id="bSheetSit" type="button">ステージを えらぶ</button>
+  </div>
+</div>
+
+<section id="sc-score" class="screen">
+  <div class="bar"><button class="icon" id="bScoreHome" type="button" aria-label="ホーム">🏠</button><div class="ttl">けっか</div><span style="width:44px;flex:none"></span></div>
+  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
+  <div id="unlockMsg" role="status"></div>
+  <p class="sit" id="scoreSit"></p>
+  <div id="board"></div>
+  <div class="stack" id="scoreActions">
+    <button id="bRetry" class="big yellow" type="button">つぎの ステージへ ▶</button>
+    <button id="bMissed" class="big" type="button">まちがえた もんだいだけ やる</button>
+    <button id="bToTitle" class="big tertiary" type="button">ステージを えらぶ</button>
+  </div>
+</section>
+
+<section id="sc-hist" class="screen">
+  <div class="bar"><button class="icon" id="bHistBack" type="button" aria-label="もどる">←</button><div class="ttl">きろく</div></div>
+  <div class="panel"><h3>ポジションごとの ステージ</h3><table class="tbl" id="bestTbl"></table></div>
+  <div class="panel"><h3>さいきんの あそび</h3><table class="tbl" id="runTbl"></table></div>
+  <p class="fine">きろくは この たんまつの中だけに ほぞんされます。なまえなどは あつめません。サーバーにも おくりません。</p>
+  <button id="bHistClear" class="big" type="button">きろくを ぜんぶ けす</button>
+</section>
+
+</div>
+
+<div id="toast"></div>
+<div id="lockModal" role="dialog" aria-label="ステージ1-3から さきについて">
+  <div class="box">
+    <h3>ここから さきは まだ あそべないよ</h3>
+    <p style="text-align:center">ステージ 1-3 から さきは<br>監督・コーチ向けプラン か<br>保護者向けプラン で あそべるよ</p>
+    <div class="stack">
+      <button type="button" class="big blue" id="bLockOk">わかった</button>
+      <button type="button" class="adult" id="bLockAdult">監督・コーチ／保護者の方へ</button>
+    </div>
+  </div>
+</div>
+<div id="planModal" role="dialog" aria-label="監督・コーチ／保護者の方へ">
+  <div class="box">
+    <h3>監督・コーチ／保護者の方へ</h3>
+    <div class="plan">
+      <b>監督・コーチ向けプラン</b>
+      <ul>
+        <li>チームの約束事設定</li>
+        <li>全ステージ解放</li>
+        <li>選手の成績</li>
+        <li>チーム配布リンク</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <b>保護者向けプラン</b>
+      <ul>
+        <li>全ステージ解放</li>
+        <li>お子さんの苦手と伸びの記録</li>
+      </ul>
+    </div>
+    <p class="note">有料プランは準備中です。<br>最新情報は X の <a href="https://x.com/Yakyuno_tore" target="_blank" rel="noopener">@Yakyuno_tore</a> を<br>フォロー＆通知ONでお待ちください</p>
+    <div class="stack"><button type="button" class="big" id="bPlanOk">とじる</button></div>
+  </div>
+</div>
+
+<script src="../snd.js"></script>
+<script>
+/* ============================================================
+   ゲームのデータ（SITUATIONS 配列に場面を足せば増やせます）
+
+   【場面の形】
+   { id, no:"①", title, shortTitle, desc, lead?:"打った！"(出題の最初の言葉),
+     actors: actors(上書き位置, 追加人物)   // 座標は situation1.html と同じ
+              ホーム=(0,0)  x:一塁側が+  y:センター方向が+（単位≒フィート）
+              塁: 一塁(63.6,63.6) 二塁(0,127.3) 三塁(-63.6,63.6)
+     ball:{pos},
+     hit:{ dur, moves:{人ID:[経由点..,到着点]}, ball:{path:[点..], arc},
+           helpers:[{unless:[キミの守備ID..], moves:{人ID:[..]}}] }  // キミ以外が先に動く
+     play:{ 守備ID:{
+        why:  まちがえた時の1行説明（ほんとうの答えの理由）
+        variants:[ {id, label,                // 「どれも正解」にしたい考え方ごとに1つ
+                    targets:[{pos:[x,y], r}], // どれかの円に入れば正解
+                    line?:{a,b,r,t0,t1},      // 線の上のゾーン（中継など）
+                    stay?:true,               // うごかなくても正解
+                    noThrow?:true } ],        // このとき「なげる？」を出さない
+        throwTo?:{ prompt, why, variants:[{id,label,answers:[人ID],bases:["1B"|"2B"|"3B"|"H"]}] }
+     }}
+   }
+   ※ variants が2つ以上 ＝ 指導が分かれるところ（監督モードで1つに絞れます）。
+   ※ 新しい場面（走者二塁、センター前 など）は、この形で追記するだけです。
+   ============================================================ */
+
+const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
+const POS_ORDER = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
+const POS_INFO = { P:["投","ピッチャー"], C:["捕","キャッチャー"], "1B":["一","ファースト"], "2B":["二","セカンド"], "3B":["三","サード"],
+                   SS:["遊","ショート"], LF:["左","レフト"], CF:["中","センター"], RF:["右","ライト"] };
+const BASE_POS = { P:[0,60], C:[0,-14], "1B":[58,88], "2B":[28,112], "3B":[-60,90], SS:[-30,112], LF:[-125,230], CF:[0,265], RF:[125,230] };
+function actors(over, extra){
+  const a={}; over=over||{};
+  POS_ORDER.forEach(id=>{ a[id]={label:POS_INFO[id][0], name:POS_INFO[id][1], team:"d", pos:(over[id]||BASE_POS[id]).slice()}; });
+  a.R={label:"走",name:"打者走者",team:"r",pos:[-14,0]};
+  return Object.assign(a, extra||{});
+}
+const R1 = { R1:{label:"走",name:"ランナー",team:"r",pos:[68,60]} };
+const ONE = (id,label,tx,extra)=>Object.assign({id,label,targets:tx},extra||{});
+function actorsNR(over){ const a=actors(over); delete a.R; return a; }   // 打者走者なし（ていいち・フライ用）
+
+const SITUATIONS = [
+{
+ id:"s1", no:"①", title:"走者なし レフト前ヒット", shortTitle:"レフト前ヒット", desc:"走者なし・無死",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[-88,186]],arc:.9}, helpers:[{unless:["LF"],moves:{LF:[[-95,190]]}}] },
+ play:{
+  P:{ why:"ピッチャーは 二塁のうしろへバックアップするよ。",
+      variants:[ ONE("backup2b","二塁のうしろへバックアップ",[{pos:[31,95],r:28}]), ONE("mound","マウンドで待つ",[{pos:[0,60],r:24}],{stay:true}) ] },
+  C:{ why:"キャッチャーは まず一塁側へ。抜けたら 本塁にもどるよ。",
+      variants:[ ONE("home","本塁にもどる（のこる）",[{pos:[0,-14],r:24}],{stay:true}), ONE("first","一塁側へ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
+  "1B":{ why:"ファーストは 一塁をおさえて、回ってくる走者を見るよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは 二塁ベースに入って、ボールを受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは 三塁ベースをおさえて、塁を空けないよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは 中継に入って、レフトの送球を 二塁へつなぐよ。",
+      variants:[ ONE("cut","中継（レフトと二塁の線の上）",[{pos:[-47,156],r:34}],{line:{a:[-88,186],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁のセカンドへつなごう。",
+        variants:[ {id:"2b",label:"二塁へ",answers:["2B"],bases:["2B"]} ] } },
+  LF:{ why:"レフトは 前に出て、ボールをしっかりとるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継のショートへ、低く強くなげよう。",
+        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]}, {id:"direct",label:"二塁へ直接（走者が見えない時）",answers:["2B"],bases:["2B"]} ] } },
+  CF:{ why:"センターは レフトのうしろへバックアップするよ。", variants:[ ONE("backup","レフトのうしろ",[{pos:[-100,226],r:36}]) ] },
+  RF:{ why:"ライトは 二塁のうしろへ寄って、送球に備えるよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[48,158],r:40}]) ] }
+ }
+},
+{
+ id:"s2", no:"②", title:"走者なし ライト前ヒット", shortTitle:"ライト前ヒット", desc:"走者なし・無死",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[88,186]],arc:.9}, helpers:[{unless:["RF"],moves:{RF:[[95,190]]}}] },
+ play:{
+  P:{ why:"ピッチャーは 二塁のうしろへバックアップ。ファーストが戻れない時は 一塁のカバーへ。",
+      variants:[ ONE("backup2b","二塁のうしろへバックアップ",[{pos:[-31,95],r:28}]), ONE("cover1b","一塁のカバーへ（ファーストが戻れない時）",[{pos:[66,84],r:26}]) ] },
+  C:{ why:"キャッチャーは 一塁のバックアップへ。抜けたら 本塁にもどるよ。",
+      variants:[ ONE("first","一塁のバックアップ",[{pos:[22,-2],r:26}]), ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは 打球を追ったあと、一塁ベースに入るよ。走者とぶつからないように。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは 中継に入って、ライトの送球を 二塁へつなぐよ。",
+      variants:[ ONE("cut","中継（ライトと二塁の線の上）",[{pos:[47,156],r:34}],{line:{a:[95,190],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁に入ったショートへつなごう。",
+        variants:[ {id:"ss",label:"二塁のショートへ",answers:["SS"],bases:["2B"]} ] } },
+  "3B":{ why:"サードは 三塁にもどるよ。二塁への送球に備えて うしろへ回るチームもあるよ。",
+      variants:[ ONE("cover3b","三塁ベースにもどる",[{pos:[-50,67],r:28}]), ONE("backup2b","二塁送球のバックアップ",[{pos:[-30,104],r:28}]) ] },
+  SS:{ why:"ショートは 二塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 二塁へのボールに備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[-48,158],r:42}]) ] },
+  CF:{ why:"センターは ライトのうしろへバックアップするよ。", variants:[ ONE("backup","ライトのうしろ",[{pos:[100,226],r:36}]) ] },
+  RF:{ why:"ライトは 前に出て、ボールをしっかりとるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継のセカンドへ、低く強くなげよう。",
+        variants:[ {id:"cut",label:"セカンド（中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"二塁へ直接（走者が見えない時）",answers:["SS"],bases:["2B"]} ] } }
+ }
+},
+{
+ id:"s3", no:"③", title:"走者一塁 レフト前ヒット", shortTitle:"一塁走者・レフト前", desc:"走者一塁・無死（三塁へ送球）",
+ actors: actors(null, R1),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.5, moves:{R:[[32,32]], R1:[[0,127],[-14,136]]}, ball:{path:[[-88,186]],arc:.9}, helpers:[{unless:["LF"],moves:{LF:[[-95,190]]}}] },
+ play:{
+  P:{ why:"ピッチャーは レフトからの三塁送球が悪送球になる時に備えて、三塁のうしろへ行くよ。",
+      variants:[ ONE("back3b","三塁のうしろ（悪送球に備える）",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは 本塁にもどる（または本塁の前で指示）。一塁側へ行くチームもあるよ。",
+      variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}), ONE("front","本塁の前で指示を出す",[{pos:[0,22],r:24}]), ONE("first","一塁側へ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
+  "1B":{ why:"ファーストは 一塁へ。打者走者とぶつからない場所で 送球に備えるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは 二塁ベースに入るよ。走者が大きく回った時の送球に備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは 三塁ベースに入って、三塁への送球を受けるよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは 中継に入るよ。レフトと「三塁」を結ぶ線の上だよ。二塁じゃないよ！",
+      variants:[ ONE("cut","中継（レフトと三塁の線の上）",[{pos:[-79,127],r:30}],{line:{a:[-95,190],b:[-63.6,63.6],r:22,t0:.3,t1:.75}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"走者は三塁へ向かっているよ。三塁のサードへつなごう。",
+        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"レフトは 前に出て、ボールをしっかりとるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"三塁へ向かう走者を止めよう。ショートの中継へ。",
+        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]}, {id:"direct",label:"三塁へ直接（走者が見えない時）",answers:["3B"],bases:["3B"]} ] } },
+  CF:{ why:"センターは レフトのうしろへバックアップするよ。", variants:[ ONE("backup","レフトのうしろ",[{pos:[-100,226],r:36}]) ] },
+  RF:{ why:"ライトは 二塁へのボールに備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[48,158],r:40}]) ] }
+ }
+},
+{
+ id:"s4", no:"④", title:"左中間を破る二塁打（ダブルカット）", shortTitle:"左中間・ダブルカット", desc:"走者なし・三塁へ中継2人",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.9, moves:{R:[[63.6,63.6],[36,100]]}, ball:{path:[[-52,226]],arc:1.4},
+       helpers:[{unless:["LF","CF"],moves:{CF:[[-60,232]],LF:[[-98,240]]}}] },
+ play:{
+  P:{ why:"ピッチャーは 三塁送球のバックアップに行くよ。三塁のうしろだよ。", variants:[ ONE("back3b","三塁のうしろ",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは 本塁の前に出て、みんなに声で指示するよ。", variants:[ ONE("front","本塁の前で指示を出す",[{pos:[0,24],r:26}]) ] },
+  "1B":{ why:"ファーストは 打者が一塁をふんだのを見てから、二塁のほうへ向かうよ。", variants:[ ONE("follow","二塁のほうへ（走者のあとを追う）",[{pos:[6,118],r:30}]) ] },
+  "2B":{ why:"セカンドは 2人目の中継。ショートとサードの間に入るよ。",
+      variants:[ ONE("cut2","2人目の中継（ショートと三塁の間）",[{pos:[-62,122],r:32}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.5,t1:.82}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"2人目の中継は、三塁のサードへつなぐよ。",
+        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
+  "3B":{ why:"サードは 三塁ベースにもどって、送球を受けるよ。中継の位置の指示も出すよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは 1人目の中継。外野手に近いほうで、三塁との線の上に入るよ。",
+      variants:[ ONE("cut1","1人目の中継（外野手の近く）",[{pos:[-62,185],r:34}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.15,t1:.5}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"1人目の中継は、2人目のセカンドへつなぐよ。",
+        variants:[ {id:"2nd",label:"セカンド（2人目の中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"三塁へ直接（サードの指示で）",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"先に着いたほうが 打球をとるよ。とらないほうは 声で送球先を伝えるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：声で送球先を伝える",[{pos:[-98,238],r:40}],{noThrow:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく 低く、中継のショートへ。",
+        variants:[ {id:"cut",label:"ショート（1人目の中継）へ",answers:["SS"],bases:[]} ] } },
+  CF:{ why:"先に着いたほうが 打球をとるよ。とらないほうは 声で送球先を伝えるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：声で送球先を伝える",[{pos:[-24,250],r:38}],{noThrow:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく 低く、中継のショートへ。",
+        variants:[ {id:"cut",label:"ショート（1人目の中継）へ",answers:["SS"],bases:[]} ] } },
+  RF:{ why:"ライトは 二塁への送球に備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[40,150],r:42}]) ] }
+ }
+},
+{
+ id:"s5", no:"⑤", title:"走者一塁 送りバント", shortTitle:"送りバント", desc:"走者一塁・無死（一塁側にバント）", lead:"バント！",
+ actors: actors({ "1B":[56,70], "2B":[26,104], "3B":[-48,80], SS:[-22,114] }, R1),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[16,16]], R1:[[50,90]]}, ball:{path:[[14,44]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは ダッシュして、バントのボールをとるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[14,44],r:22}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"まずは 一塁でアウト。二塁は 100%アウトにできる時だけだよ。",
+        variants:[ {id:"1b",label:"一塁へ（まよったら一塁）",answers:["2B"],bases:["1B"]}, {id:"2b",label:"二塁へ（100%自信がある時だけ）",answers:["SS"],bases:["2B"]} ] } },
+  C:{ why:"キャッチャーは 本塁の前に出て、投げる先を大きな声で指示するよ。三塁のカバーへ行くチームもあるよ。",
+      variants:[ ONE("front","本塁の前で指示を出す",[{pos:[0,22],r:24}]), ONE("cover3b","三塁のカバーへ",[{pos:[-48,70],r:26}]) ] },
+  "1B":{ why:"ファーストは 前に出るけど、ピッチャーの送球のじゃまにならない所へよけるよ。", variants:[ ONE("clear","前に出て、よける",[{pos:[30,76],r:24}]) ] },
+  "2B":{ why:"セカンドは 一塁ベースに入って、ピッチャーの送球を受けるよ。", variants:[ ONE("cover1b","一塁ベースカバー",[{pos:[54,70],r:26}]) ] },
+  "3B":{ why:"サードは バントを見きわめて前に出る。とらなかったら 三塁にもどるよ。三塁が空かないように！",
+      variants:[ ONE("cover3b","三塁ベースにもどる",[{pos:[-50,67],r:26}]), ONE("cover_home","本塁カバー（捕手が三塁へ行った時）",[{pos:[0,8],r:22}]) ] },
+  SS:{ why:"ショートは 二塁ベースに入って、二塁への送球に備えるよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[-6,121],r:24}]) ] },
+  LF:{ why:"レフトは 二塁送球が悪送球の時に備えて前へ。三塁への送球にも備えるよ。", variants:[ ONE("backup","二塁・三塁のバックアップ",[{pos:[-55,148],r:44}]) ] },
+  CF:{ why:"センターは 二塁送球のバックアップに、二塁のうしろへ行くよ。", variants:[ ONE("backup","二塁のうしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 一塁送球のバックアップに、一塁のうしろへ行くよ。", variants:[ ONE("backup","一塁のうしろ",[{pos:[92,78],r:42}]) ] }
+ }
+},
+{
+ id:"s6", no:"⑥", title:"走者なし サードゴロ", shortTitle:"サードゴロ", desc:"走者なし・無死（ベースカバー・バックアップ）", lead:"サードゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[-76,104]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは サードの一塁送球の じゃまにならない所へ よけるよ。ボールから目をはなさない！",
+      variants:[ ONE("off_low","ホーム寄りによける",[{pos:[0,38],r:22}]), ONE("off_high","二塁寄りによける",[{pos:[0,106],r:20}]) ] },
+  C:{ why:"キャッチャーは 一塁のうしろへ。悪送球やファンブルに備えるよ。", variants:[ ONE("backup1b","一塁のうしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 一塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは 二塁ベースに入る、または 一塁のバックアップへ。チームの約束事で決まるよ。",
+      variants:[ ONE("cover2b","二塁ベースに入る",[{pos:[8,120],r:24}]), ONE("backup1b","一塁のバックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは ボールをとって 一塁へ。間に合わないと思ったら 投げないよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-76,104],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"サードゴロは 一塁へ投げてアウトにするよ。",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  SS:{ why:"ショートは サードに近づいてカバー。ファンブルしたら ひろって一塁へ。二塁カバーのチームもあるよ。",
+      variants:[ ONE("near3b","サードに近づいてカバー",[{pos:[-48,102],r:28}]), ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 打球がぬけてくる時に備えて 前へ。そのあと二塁送球のバックアップだよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-85,165],r:44}]) ] },
+  CF:{ why:"センターは 二塁送球が悪送球になる時に備えて、二塁のうしろへ。", variants:[ ONE("backup","二塁のうしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 一塁送球の悪送球に備えて、一塁のうしろへ行くよ。", variants:[ ONE("backup","一塁のうしろ",[{pos:[100,95],r:44}]) ] }
+ }
+},
+/* ───────── レベル1：きほん ───────── */
+{
+ id:"b0", type:"home", no:"", title:"ていいち クイズ", shortTitle:"ていいち", desc:"いつもの 守る場所に もどろう（9もん）",
+ scramble:true, noBall:true,
+ actors: actorsNR(),
+ ball:{pos:[0,2]},
+ hit:{ dur:0, noHit:true, moves:{}, ball:{path:[[0,2]]}, helpers:[] },
+ ask:(a)=>["キミは「"+a.name+"」！\nいつもの 守る場所に もどろう","コマを ひっぱって、ていいちに おいてね"],
+ play:{
+  P:{ why:"ピッチャーは 内野のまんなかの マウンドに立って、ホームのほうを 向くよ。",
+      variants:[ ONE("home","マウンド",[{pos:BASE_POS.P,r:20}]) ] },
+  C:{ why:"キャッチャーは ホームの うしろ。しゃがんで、ぜんぶの 球を とるよ。",
+      variants:[ ONE("home","ホームの うしろ",[{pos:BASE_POS.C,r:18}]) ] },
+  "1B":{ why:"ファーストは 一塁の近く、内野の右がわだよ。", variants:[ ONE("home","一塁の近く",[{pos:BASE_POS["1B"],r:24}]) ] },
+  "2B":{ why:"セカンドは 一塁と二塁の あいだ、内野の右がわだよ。", variants:[ ONE("home","一・二塁の あいだ",[{pos:BASE_POS["2B"],r:24}]) ] },
+  "3B":{ why:"サードは 三塁の近く、内野の左がわだよ。", variants:[ ONE("home","三塁の近く",[{pos:BASE_POS["3B"],r:24}]) ] },
+  SS:{ why:"ショートは 二塁と三塁の あいだ、内野の左がわだよ。", variants:[ ONE("home","二・三塁の あいだ",[{pos:BASE_POS.SS,r:24}]) ] },
+  LF:{ why:"レフトは サードと ショートの うしろ、外野の左がわだよ。", variants:[ ONE("home","外野の左",[{pos:BASE_POS.LF,r:34}]) ] },
+  CF:{ why:"センターは 外野の まんなか、二塁の うしろだよ。", variants:[ ONE("home","外野の まんなか",[{pos:BASE_POS.CF,r:34}]) ] },
+  RF:{ why:"ライトは ファーストと セカンドの うしろ、外野の右がわだよ。", variants:[ ONE("home","外野の右",[{pos:BASE_POS.RF,r:34}]) ] }
+ }
+},
+{
+ id:"s7", no:"", title:"走者なし ピッチャーゴロ", shortTitle:"ピッチャーゴロ", desc:"走者なし・無死（どこへ行く？どこへ投げる？）", lead:"ピッチャーゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[4,58]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは あわてず ボールを とって、一塁へ なげるよ。ちょっと はじいても 間に合うよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[4,58],r:22}],{stay:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ピッチャーゴロは 一塁へ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  C:{ why:"キャッチャーは 一塁の うしろへ。悪送球や ファンブルに 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 一塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは ピッチャーが とりそこなった時に 備えて ボールの近くへ。ピッチャーが とったら 一塁の バックアップへ 行くチームもあるよ。",
+      variants:[ ONE("near_p","ピッチャーの近くで カバー",[{pos:[18,86],r:22}]), ONE("backup1b","一塁の バックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは ピッチャーが 三塁がわに はじく時に 備えて、ピッチャーに 近づくよ。", variants:[ ONE("near_p","ピッチャーに 近づく",[{pos:[-36,76],r:28}]) ] },
+  SS:{ why:"ショートは ピッチャーが とりそこなった時に 備えて カバー。悪送球で 打者が二塁へ向かう時は 二塁ベースに入るよ。",
+      variants:[ ONE("near_p","ピッチャーの近くで カバー",[{pos:[-14,82],r:26}]), ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 悪送球のあとの 二塁への送球に 備えて、前に出て 二塁のほうへ寄るよ。", variants:[ ONE("backup","二塁送球の バックアップ",[{pos:[-45,158],r:44}]) ] },
+  CF:{ why:"センターは ピッチャーの 横を ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","前へ・二塁の うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 一塁への送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+ }
+},
+{
+ id:"s8", no:"", title:"走者なし ショートゴロ", shortTitle:"ショートゴロ", desc:"走者なし・無死（どこへ行く？どこへ投げる？）", lead:"ショートゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[-52,98]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは とくに カバーは ないよ。打球を おいかけたあと、一塁の バックアップに 行くチームもあるよ。",
+      variants:[ ONE("mound","マウンドで 待つ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","一塁の バックアップ",[{pos:[88,84],r:28}]) ] },
+  C:{ why:"キャッチャーは 一塁の うしろへ。ショートの 悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 一塁ベースに入って、ショートの送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは 悪送球で 打者が二塁へ向かう時に 備えて、二塁ベースに入るよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは ショートに 近づいて 打球処理の カバー。または、三塁ベースに入る チームもあるよ。",
+      variants:[ ONE("near_ss","ショートに 近づく",[{pos:[-62,106],r:24}]), ONE("cover3b","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは 打球を さばいて 一塁へ。一塁まで 遠いから あわてない！ 間に合わない時は 投げないよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[-52,98],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ショートゴロは 一塁へ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  LF:{ why:"レフトは ショートを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-50,158],r:44}]) ] },
+  CF:{ why:"センターは ショートを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 一塁への送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+ }
+},
+{
+ id:"s9", no:"", title:"走者なし セカンドゴロ", shortTitle:"セカンドゴロ", desc:"走者なし・無死（どこへ行く？どこへ投げる？）", lead:"セカンドゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[10,100]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは 一塁方向の 打球は 一塁ベースカバーに 向かうのが 基本。ファーストが ベースに入る時は ぶつからないようにね。",
+      variants:[ ONE("toward1b","一塁のほうへ（カバーに備える）",[{pos:[46,84],r:30}]) ] },
+  C:{ why:"キャッチャーは 一塁の うしろへ。セカンドの 悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 一塁ベースに入って、セカンドの送球を受けるよ。（一・二塁間の打球なら 自分で とりに行くよ）", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは 打球を さばいて 一塁へ。少しくらい はじいても 間に合うから あわてない！",
+      variants:[ ONE("field","打球を とる",[{pos:[10,100],r:24}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"セカンドゴロは 一塁へ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  "3B":{ why:"サードは とくに カバーは ないよ。三塁ベースの 近くで 待つよ。", variants:[ ONE("wait","三塁の近くで 待つ",[{pos:[-58,80],r:26}],{stay:true}) ] },
+  SS:{ why:"ショートは セカンドの悪送球で 打者が二塁へ向かう時に 備えて、二塁ベースに入るよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 悪送球の あとの 二塁への送球に 備えて、前に出るよ。", variants:[ ONE("backup","二塁送球の バックアップ",[{pos:[-40,150],r:44}]) ] },
+  CF:{ why:"センターは セカンドを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは セカンドを ぬける打球に 備えたあと、一塁への送球が それた時に 備えて 一塁の うしろへ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+ }
+},
+{
+ id:"f1", type:"fly", no:"", title:"内野フライ（だれが とる？）", shortTitle:"内野フライ", desc:"フライが あがった！ とる人を タップ",
+ actors: actorsNR(),
+ ball:{pos:[0,2]},
+ hit:{ dur:0, noHit:true, moves:{}, ball:{path:[[0,2]]}, helpers:[] },
+ cases:[
+  { id:"k_1b", short:"一塁の うしろ", label:"一塁の うしろに 高いフライ", spot:[86,104], answers:["2B"],
+    why:"一塁の うしろの フライは セカンドが ゆうせん。ファーストと ライトは ゆずられるまで おいかけるよ。" },
+  { id:"k_3b", short:"三塁の うしろ", label:"三塁の うしろに 高いフライ", spot:[-84,108], answers:["SS"],
+    why:"三塁の うしろの フライは ショートが ゆうせん。サードと レフトは ゆずられるまで おいかけるよ。" },
+  { id:"k_lc", short:"左中間（あさい）", label:"左中間に あさい フライ", spot:[-48,176], answers:["CF"],
+    why:"内野と外野の あいだは 外野手が ゆうせん。外野手の中では センターが いちばん ゆうせんだよ。" },
+  { id:"k_cf", short:"センター前", label:"センターの前に あさい フライ", spot:[8,166], answers:["CF"],
+    why:"センターの 前の あさいフライは センターが ゆうせん。ショートと セカンドは ゆずられるまで おいかけるよ。" },
+  { id:"k_rc", short:"右中間（あさい）", label:"右中間に あさい フライ", spot:[58,184], answers:["CF"],
+    why:"右中間は センターが ゆうせん。ライトと セカンドは ゆずられるまで おいかけるよ。" },
+  { id:"k_lf", short:"レフト前", label:"レフトの前に あさい フライ", spot:[-100,170], answers:["LF"],
+    why:"内野と外野の あいだは 外野手が ゆうせん。前に走る外野手のほうが とりやすいし、声を出すのも 外野手だよ。" },
+  { id:"k_p", short:"マウンドの 上", label:"ピッチャーの 上に 高いフライ", spot:[0,66], answers:["SS","3B","2B","1B"],
+    why:"ピッチャーには とらせないよ。内野手が 大きな声で「オーライ！」と言った人が とるよ。（だれが とるかは チームの 約束で 決まるよ）" },
+  { id:"k_c", short:"ホームの 真上", label:"ホームの 真上に 高いフライ", spot:[4,14], answers:["C"],
+    why:"ホームの まわりの 真上の フライは キャッチャーが とるよ。" }
+ ]
+},
+/* ───────── レベル3：ランナーあり（新） ───────── */
+{
+ id:"s10", no:"", title:"走者一塁 ショートゴロ（ゲッツー）", shortTitle:"ゲッツー（6-4-3）", desc:"走者一塁・無死（二塁→一塁で ダブルプレー）", lead:"強いショートゴロ！ ゲッツーだ！",
+ actors: actors(null, R1),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]], R1:[[36,96]]}, ball:{path:[[-48,104]],arc:.1}, helpers:[] },
+ play:{
+  P:{ why:"ピッチャーは とくに カバーは ないよ。打球を おいかけたあと、一塁の バックアップに 行くチームもあるよ。",
+      variants:[ ONE("mound","マウンドで 待つ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","一塁の バックアップ",[{pos:[88,84],r:28}]) ] },
+  C:{ why:"キャッチャーは 送球する塁を ジェスチャーと 大きな声で 指示するよ。そのあと 一塁の うしろへ バックアップに 行くチームもあるよ。",
+      variants:[ ONE("front","本塁の前で 指示を出す",[{pos:[0,22],r:24}]), ONE("backup1b","一塁の うしろ（バックアップ）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 一塁ベースに入って、セカンドからの 送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは 二塁ベースに入って ショートの送球を受け、ベースをふんだら すぐ 一塁へ なげるよ。（6-4-3）",
+      variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[4,123],r:22}]) ],
+      throwTo:{ prompt:"二塁を ふんだら、つぎは どこ？", why:"二塁でアウトにしたら、一塁へ なげて ダブルプレー！",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  "3B":{ why:"サードは まず 打球に 反応。とどかない時は 一塁ランナーが 三塁を ねらうから 三塁ベースに入るよ。",
+      variants:[ ONE("cover3b","三塁ベースカバー",[{pos:[-50,67],r:28}]), ONE("near_ss","ショートに 近づく",[{pos:[-62,106],r:24}]) ] },
+  SS:{ why:"ショートは 打球を とって、二塁ベースに入った セカンドへ すばやく なげるよ。センター寄りに 投げると セカンドが 一塁へ 投げにくいから 注意！",
+      variants:[ ONE("field","打球を とる",[{pos:[-50,102],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ゲッツーは まず 二塁へ。（ゆるい打球や 遠い時は 一塁へ なげて まず ひとつ アウト）",
+        variants:[ {id:"2b",label:"二塁へ（セカンドに）",answers:["2B"],bases:["2B"]} ] } },
+  LF:{ why:"レフトは ショートを ぬける打球に 備えて 前へ。そのあと 三塁への送球に 備えるよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-60,150],r:44}]) ] },
+  CF:{ why:"センターは ショートを ぬける打球に 備えたあと、二塁送球の バックアップに 二塁の うしろへ行くよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 二塁への送球が それた時や セカンドが はじいた時に 備えて、二塁の うしろへ 寄るよ。", variants:[ ONE("backup","二塁の うしろへ寄る",[{pos:[40,150],r:42}]) ] }
+ }
+},
+
+/* ───────── v7 追加：ポジションごとの ステージ用（s11〜s14）。出典・理由は README_ja.md「v7」 ───────── */
+{
+ id:"s11", no:"", title:"走者なし ファーストゴロ", shortTitle:"ファーストゴロ", desc:"走者なし・無死（ピッチャーが一塁カバー）", lead:"ファーストゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[66,100]],arc:.1}, helpers:[{unless:["1B"],moves:{"1B":[[66,100]]}}] },
+ play:{
+  P:{ why:"ピッチャーは 一塁ベースの カバーへ。ファーストが 打球をとったら、ベースに入って 送球を受けるよ。",
+      variants:[ ONE("cover1b","一塁ベースカバー（ファウルライン ぞい）",[{pos:[60,76],r:26}]) ] },
+  C:{ why:"キャッチャーは 一塁の うしろへ。悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは 打球を とって、ベースに入った ピッチャーへ なげるよ。（ベースに近い時は 自分でベースをふんでもOK）",
+      variants:[ ONE("field","打球を とる",[{pos:[66,100],r:28}],{stay:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ファーストが 打球を とったら、一塁に入った ピッチャーへ トスか 送球だよ。",
+        variants:[ {id:"p",label:"一塁に入った ピッチャーへ",answers:["P"],bases:["1B"]} ] } },
+  "2B":{ why:"セカンドは まず 打球に 近づいて カバー。つぎに 二塁ベース。ファーストが ひろえない時は 一塁カバーへ。",
+      variants:[ ONE("near_ball","打球の 近くで カバー",[{pos:[46,102],r:26}]), ONE("cover2b","二塁ベースカバー",[{pos:[8,120],r:24}]) ] },
+  "3B":{ why:"サードは 三塁ベースの 近くで 待つよ。", variants:[ ONE("stay3b","三塁ベースの 近くで 待つ",[{pos:[-50,67],r:30}],{stay:true}) ] },
+  SS:{ why:"ショートは 二塁ベースに入って、ボールに 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 二塁への ボールに 備えて、二塁のほうへ 寄るよ。", variants:[ ONE("backup","二塁の うしろへ寄る",[{pos:[-48,158],r:42}]) ] },
+  CF:{ why:"センターは ライトの うしろ側へ 動く か、二塁の うしろで バックアップに 入るよ。",
+      variants:[ ONE("backup2b","二塁の うしろ",[{pos:[0,170],r:44}]), ONE("behind_rf","ライトの うしろ側へ",[{pos:[95,175],r:44}]) ] },
+  RF:{ why:"ライトは 前に出て、一塁への 送球が それた時の バックアップに 入るよ。", variants:[ ONE("backup","一塁の うしろ（バックアップ）",[{pos:[100,95],r:44}]) ] }
+ }
+},
+{
+ id:"s12", no:"", title:"走者なし センター前ヒット", shortTitle:"センター前ヒット", desc:"走者なし・無死（打球は 二塁がわ）",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[14,192]],arc:.9}, helpers:[{unless:["CF"],moves:{CF:[[16,198]]}}] },
+ play:{
+  P:{ why:"ピッチャーは センターからの 二塁送球の バックアップへ。二塁ベースの うしろ（本塁がわ）に 入るよ。",
+      variants:[ ONE("backup2b","二塁の うしろ（バックアップ）",[{pos:[2,98],r:28}]) ] },
+  C:{ why:"キャッチャーは ボールが 外野へ ぬけたら 本塁に もどるよ。", variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは 一塁を おさえて、回ってくる走者を 見るよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"打球が 二塁がわの 時は セカンドが 中継に入るよ。センターと 二塁を 結ぶ線の 上だよ。",
+      variants:[ ONE("cut","中継（センターと二塁の線の上）",[{pos:[3,158],r:30}],{line:{a:[16,198],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁に入った ショートへ つなごう。",
+        variants:[ {id:"ss",label:"二塁の ショートへ",answers:["SS"],bases:["2B"]} ] } },
+  "3B":{ why:"サードは 三塁に もどるよ。", variants:[ ONE("cover3b","三塁ベースに もどる",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"打球が 二塁がわの 時は ショートが 二塁ベースに入って、送球を 受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは センターの うしろへ バックアップするよ。", variants:[ ONE("backup","センターの うしろ",[{pos:[-32,244],r:40}]) ] },
+  CF:{ why:"センターは 前に出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[16,198],r:32},{pos:[14,192],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継の セカンドへ、低く強く なげよう。走者が 見えない時は 二塁へ 直接でもいいよ。",
+        variants:[ {id:"cut",label:"セカンド（中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"二塁へ直接（走者が見えない時）",answers:["SS"],bases:["2B"]} ] } },
+  RF:{ why:"ライトは センターの うしろへ バックアップするよ。", variants:[ ONE("backup","センターの うしろ",[{pos:[58,244],r:40}]) ] }
+ }
+},
+{
+ id:"s13", no:"", title:"走者一塁 ライト前ヒット", shortTitle:"一塁走者・ライト前", desc:"走者一塁・無死（三塁へ送球）",
+ actors: actors(null, R1),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.5, moves:{R:[[32,32]], R1:[[0,127],[-14,136]]}, ball:{path:[[88,186]],arc:.9}, helpers:[{unless:["RF"],moves:{RF:[[95,190]]}}] },
+ play:{
+  P:{ why:"ピッチャーは ライトからの 三塁送球が 悪送球になる時に 備えて、三塁の うしろへ 行くよ。",
+      variants:[ ONE("back3b","三塁のうしろ（悪送球に備える）",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは 本塁にもどって、走者を 見ながら 指示を出すよ。", variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは 一塁へ。打者走者と ぶつからない場所で 送球に 備えるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは 二塁ベースに入るよ。打者走者が 二塁を ねらった時の 送球に 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは 三塁ベースに入って、三塁への 送球を 受けるよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは 中継に入るよ。ライトと「三塁」を 結ぶ線の 上だよ。二塁じゃないよ！",
+      variants:[ ONE("cut","中継（ライトと三塁の線の上）",[{pos:[0,114],r:26}],{line:{a:[95,190],b:[-63.6,63.6],r:22,t0:.45,t1:.8}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"走者は 三塁へ 向かっているよ。三塁の サードへ つなごう。",
+        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"レフトは 三塁への ボールに 備えて、三塁の ほうへ 寄るよ。", variants:[ ONE("backup","三塁の ほうへ寄る",[{pos:[-100,100],r:42}]) ] },
+  CF:{ why:"センターは ライトの うしろへ バックアップするよ。", variants:[ ONE("backup","ライトの うしろ",[{pos:[100,236],r:36}]) ] },
+  RF:{ why:"ライトは 前に出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"三塁へ 向かう 走者を 止めよう。ショートの 中継へ、低く強く なげよう。",
+        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]} ] } }
+ }
+},
+{
+ id:"s14", no:"", title:"走者なし キャッチャーゴロ", shortTitle:"キャッチャーゴロ", desc:"走者なし・無死（本塁の まえの ゴロ）", lead:"キャッチャーゴロ！",
+ actors: actors(),
+ ball:{pos:[0,2]},
+ hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[6,12]],arc:.1}, helpers:[{unless:["C"],moves:{C:[[6,12]]}}] },
+ play:{
+  P:{ why:"ピッチャーは 前に出て、キャッチャーが ファンブルした時に 備えるよ。", variants:[ ONE("forward","前に出て カバー",[{pos:[3,38],r:24}]) ] },
+  C:{ why:"キャッチャーは マスクを とって ボールを ひろい、ベースラインを さけて 一塁へ なげるよ。",
+      variants:[ ONE("field","打球を とる",[{pos:[6,12],r:20}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"キャッチャーゴロは 一塁へ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
+  "1B":{ why:"ファーストは 一塁ベースに入って、送球を 受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは 一塁送球が それた時に 備えて、一塁の バックアップへ 行くよ。", variants:[ ONE("backup1b","一塁の バックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは キャッチャーが ファンブルした時に 備えて、ピッチャーと 同じように 前へ 出るよ。", variants:[ ONE("forward","前に出て カバー",[{pos:[-34,56],r:26}]) ] },
+  SS:{ why:"ショートは 二塁ベースに入って、ボールに 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは 二塁送球に 備えて、前に出て 二塁の ほうへ 寄るよ。", variants:[ ONE("backup","二塁の ほうへ寄る",[{pos:[-40,150],r:44}]) ] },
+  CF:{ why:"センターは 二塁の うしろへ 寄って、バックアップするよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは 一塁への 送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+ }
+},
+
+];
+const SIT_BY_ID = Object.fromEntries(SITUATIONS.map(s=>[s.id,s]));
+
+/* ============================================================
+   v7：ポジション別ステージ。1-1 → 1-2 → 1-3 … の順に、クリアで次が解放（クリア＝その場面の質問に せいかい70%以上）
+   「1」は 守備編。走塁編(2)・ルール編(3)は 今後。場面ID（s1〜s14,b0,f1）は 変えていません（監督の設定がそのまま使えます）
+   ============================================================ */
+const STAGES={
+ P:["b0","s7","s11","s14","s8","s1","s2","s5","s3","s10","s4"],
+ C:["b0","s14","s7","s6","s1","s2","s12","s3","s5","s4"],
+ "1B":["b0","s11","s7","s8","s9","s1","s2","s5","s10","s4"],
+ "2B":["b0","s9","s7","s8","s6","s2","s12","s5","s10","s4"],
+ "3B":["b0","s6","s7","s8","s9","s1","s3","s13","s5","s10","s4"],
+ SS:["b0","s8","s7","s9","s6","s1","s12","s3","s13","s10","s5","s4"],
+ LF:["b0","s1","s7","s8","s9","s2","s12","s3","s13","s5","s4"],
+ CF:["b0","s12","s1","s2","s7","s9","s3","s13","s5","s10","s4"],
+ RF:["b0","s2","s7","s8","s9","s1","s12","s13","s3","s5","s4"]
+};
+const KID_NAME={b0:"ていいちに もどろう",s7:"ピッチャーゴロ",s8:"ショートゴロ",s9:"セカンドゴロ",s6:"サードゴロ",s11:"ファーストゴロ",s14:"キャッチャーゴロ",
+ s1:"レフトまえヒット",s2:"ライトまえヒット",s12:"センターまえヒット",s3:"ランナーいちるい レフトまえ",s13:"ランナーいちるい ライトまえ",s10:"ゲッツー（6-4-3）",s5:"おくりバント",s4:"ひだりちゅうかん ダブルカット",f1:"ないやフライ"};
+const PASS_RATE=.7;
+/* フライの場面：ケースごとに「だれが とる？」。play は ケースIDをキーに自動で作る（監督モードの選択肢にも使う） */
+SITUATIONS.filter(s=>s.type==="fly").forEach(s=>{
+  s.play={};
+  s.cases.forEach(c=>{ s.play[c.id]={ why:c.why, variants:c.answers.map(a=>({id:a,label:POS_INFO[a][1],targets:[{pos:c.spot,r:20}]})) }; });
+});
+
+
+const DIFFS = {
+  easy:  { label:"はじめて", sub:"タイマーなし・広い", sec:0, zone:1.35 },
+  normal:{ label:"ふつう",   sub:"5びょう",           sec:5, zone:1.0 },
+  hard:  { label:"チャレンジ", sub:"3びょう・せまい",   sec:3, zone:0.7 }
+};
+
+/* ============================================================
+   以下はゲームのしくみ
+   ============================================================ */
+const R_PLAYER = 11;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent){
+  const e=document.createElementNS(NS,name);
+  for(const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+const S=([x,y])=>[x,-y], pt=p=>S(p).join(",");
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const lastOf=a=>a[a.length-1];
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, easeOut=t=>1-Math.pow(1-t,2);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function polyLen(p){let L=0;for(let i=1;i<p.length;i++)L+=dist(p[i-1],p[i]);return L}
+function cutPath(pts,f){
+  const L=polyLen(pts)*clamp(f,0,1);let acc=0;const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){const d=dist(pts[i-1],pts[i]);
+    if(acc+d>=L){const t=d?(L-acc)/d:0;out.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]);return out}
+    acc+=d;out.push(pts[i]);}
+  return out;
+}
+function trimEnd(pts,d){const L=polyLen(pts);if(L<d+8)return null;return cutPath(pts,(L-d)/L)}
+function distToSeg(p,a,b){
+  const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1;
+  const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2,0,1);
+  return {t,d:Math.hypot(p[0]-(a[0]+dx*t),p[1]-(a[1]+dy*t))};
+}
+const _errs=[];
+window.addEventListener("error",e=>_errs.push(String(e.message||e)));
+window.addEventListener("unhandledrejection",e=>_errs.push(String(e.reason||e)));
+
+const FREE_BUILD=true; /* make_kids.py sets true */
+const FREE_MAX_STAGE=2;   /* 無料版：各ポジション 1-1・1-2 まで（u:1 でも解放しない） */
+const LS={coach:"bbdef.coach.v1",hist:"bbdef.hist.v1",pin:"bbdef.pin.v1",diff:"bbdef.diff.v1",prog:"bbdef.prog.v1",posprog:"bbdef.posprog.v1",paid:"bbdef.paid.v1"};
+function lsGet(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* 監督設定: COACH = { v:1, p:{場面ID:{守備ID:変種ID}}, c:{場面ID:{守備ID:[x,y,r]}}, t:{場面ID:{守備ID:なげる変種ID}} }  ない項目＝どれでもOK */
+let COACH = sanitizeCoach(lsGet(LS.coach,{v:1}));
+function sanitizeCoach(o){
+  const out={v:1};
+  if(!o||typeof o!=="object") return out;
+  if(o.u===1||o.u===true) out.u=1;   // 全ステージ解放
+  for(const key of ["p","t"]){
+    if(!o[key]||typeof o[key]!=="object") continue;
+    for(const sid in o[key]){
+      const sit=SIT_BY_ID[sid]; if(!sit||typeof o[key][sid]!=="object") continue;
+      for(const pos in o[key][sid]){
+        const rule=sit.play[pos]; if(!rule) continue;
+        const vid=o[key][sid][pos];
+        const list=key==="p"?rule.variants:(rule.throwTo&&rule.throwTo.variants)||[];
+        if(list.some(v=>v.id===vid)){ out[key]=out[key]||{}; out[key][sid]=out[key][sid]||{}; out[key][sid][pos]=vid; }
+      }
+    }
+  }
+  if(o.c&&typeof o.c==="object"){
+    for(const sid in o.c){
+      const sit=SIT_BY_ID[sid]; if(!sit||typeof o.c[sid]!=="object") continue;
+      for(const pos in o.c[sid]){
+        if(!sit.play[pos]) continue;
+        const a=o.c[sid][pos];
+        if(Array.isArray(a)&&a.length>=2&&a.every(n=>typeof n==="number"&&isFinite(n))){
+          out.c=out.c||{}; out.c[sid]=out.c[sid]||{};
+          out.c[sid][pos]=[clamp(Math.round(a[0]),-180,180),clamp(Math.round(a[1]),-20,310),clamp(Math.round(a[2]||26),10,60)];
+        }
+      }
+    }
+  }
+  return out;
+}
+function coachEmpty(){return !(COACH.p||COACH.c||COACH.t||COACH.u)}
+function saveCoach(){ if(coachEmpty()) lsDel(LS.coach); else lsSet(LS.coach,COACH); refreshTeamBadge(); }
+function setPick(kind,sid,pos,val){
+  COACH[kind]=COACH[kind]||{}; COACH[kind][sid]=COACH[kind][sid]||{};
+  if(val==null) delete COACH[kind][sid][pos]; else COACH[kind][sid][pos]=val;
+  if(!Object.keys(COACH[kind][sid]).length) delete COACH[kind][sid];
+  if(!Object.keys(COACH[kind]).length) delete COACH[kind];
+  saveCoach();
+}
+function setCustom(sid,pos,arr){ setPick("c",sid,pos,arr); }
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+function coachCode(){ return b64e(JSON.stringify(COACH)); }
+function siteRoot(){var p=location.pathname;if(!/\/$/.test(p)){var last=p.split("/").pop();p=last.indexOf(".")>=0?p.slice(0,p.length-last.length):p+"/";}return p.replace(/\/(defense|rules)\/$/,"/");}
+function baseUrl(){ return location.origin+siteRoot(); }
+function coachUrl(){ return baseUrl()+"#c="+coachCode(); }
+function parseCode(text){
+  text=String(text||"").trim(); if(!text) return null;
+  let m=text.match(/#c=([A-Za-z0-9_\-]+)/); let code=m?m[1]:text;
+  try{
+    let obj;
+    if(code[0]==="{") obj=JSON.parse(code); else obj=JSON.parse(b64d(code));
+    if(!obj||typeof obj!=="object"||obj.v!==1) return null;
+    return sanitizeCoach(obj);
+  }catch(e){return null}
+}
+function applyCoach(obj){ COACH=obj; saveCoach(); }
+
+function effVariants(sid,pos){
+  const rule=SIT_BY_ID[sid].play[pos];
+  const cus=COACH.c&&COACH.c[sid]&&COACH.c[sid][pos];
+  if(cus){
+    const start=SIT_BY_ID[sid].actors[pos].pos;
+    return [{id:"custom",label:"チームの場所",targets:[{pos:[cus[0],cus[1]],r:cus[2]}],stay:dist([cus[0],cus[1]],start)<12}];
+  }
+  const pick=COACH.p&&COACH.p[sid]&&COACH.p[sid][pos];
+  return pick?rule.variants.filter(v=>v.id===pick):rule.variants;
+}
+function effThrow(sid,pos){
+  const th=SIT_BY_ID[sid].play[pos].throwTo; if(!th) return null;
+  const pick=COACH.t&&COACH.t[sid]&&COACH.t[sid][pos];
+  return {prompt:th.prompt,why:th.why,variants:pick?th.variants.filter(v=>v.id===pick):th.variants,all:th.variants};
+}
+
+function actx(){ if(window.__SND){ const c=__SND.ensure(); if(c&&c.state==="suspended") c.resume(); return c; } return null; }
+const sfxHit=()=>{ window.__SND&&__SND.sfx("hit"); };
+const sfxOk=()=>{ window.__SND&&__SND.sfx("ok"); };
+const sfxBad=()=>{ window.__SND&&__SND.sfx("bad"); };
+const sfxTick=()=>{ window.__SND&&__SND.sfx("tick"); };
+const sfxThrow=()=>{ window.__SND&&__SND.sfx("throw"); };
+const sfxGrab=()=>{ window.__SND&&__SND.sfx("grab"); };
+function setMuted(v){ if(window.__SND) __SND.silence(!!v); }
+
+function drawFieldInto(svgEl, pfx){
+  svgEl.replaceChildren();
+  const defs=el("defs",{},svgEl);
+  for(const [id,c] of [["aY","#ffd23f"],["aR","#ff6b4a"],["aW","#ffffff"],["aG","#21c06a"]]){
+    const m=el("marker",{id:pfx+id,markerUnits:"userSpaceOnUse",markerWidth:14,markerHeight:14,refX:11,refY:7,orient:"auto"},defs);
+    el("path",{d:"M1,1 L13,7 L1,13 Z",fill:c,stroke:"#0006","stroke-width":1},m);
+  }
+  const clip=el("clipPath",{id:pfx+"fair"},defs);
+  el("polygon",{points:[[0,0],[400,400],[-400,400]].map(pt).join(" ")},clip);
+  const g=el("g",{},svgEl);
+  el("rect",{x:-185,y:-305,width:370,height:340,fill:"#2b7a39"},g);
+  const fair=el("g",{"clip-path":`url(#${pfx}fair)`},g);
+  el("rect",{x:-400,y:-400,width:800,height:400,fill:"#3f9a4d"},fair);
+  for(let r=330,i=0;r>20;r-=28,i++) el("circle",{cx:0,cy:0,r,fill:i%2?"#3f9a4d":"#47a455"},fair);
+  const a=Math.PI/4,R=300;
+  const arc=`M ${-R*Math.cos(a)},${-R*Math.sin(a)} A ${R} ${R} 0 0 1 ${R*Math.cos(a)},${-R*Math.sin(a)}`;
+  el("path",{d:arc,fill:"none",stroke:"#1f4f2a","stroke-width":8},g);
+  el("path",{d:arc,fill:"none",stroke:"#ffd23f","stroke-width":1.5,"stroke-dasharray":"2 5"},g);
+  const dirt="#c98f55",dirt2="#b87d44";
+  el("circle",{cx:0,cy:-64,r:96,fill:dirt,"clip-path":`url(#${pfx}fair)`},g);
+  el("circle",{cx:0,cy:0,r:26,fill:dirt},g);
+  const k=.68,cy=63.6;
+  el("polygon",{points:[[0,cy-63.6*k],[63.6*k,cy],[0,cy+63.6*k],[-63.6*k,cy]].map(pt).join(" "),fill:"#47a455"},g);
+  for(const sx of [-1,1]) el("line",{x1:0,y1:0,x2:sx*400,y2:-400,stroke:"#fff","stroke-width":2.2},g);
+  for(const b of [BASES["1B"],BASES["2B"],BASES["3B"]]){
+    el("circle",{cx:b[0],cy:-b[1],r:15,fill:dirt2},g);
+    el("rect",{x:b[0]-6,y:-b[1]-6,width:12,height:12,fill:"#fff",stroke:"#999","stroke-width":1,transform:`rotate(45 ${b[0]} ${-b[1]})`},g);
+  }
+  el("circle",{cx:0,cy:-60.5,r:9,fill:dirt2},g);
+  el("rect",{x:-3,y:-62,width:6,height:2.4,fill:"#fff"},g);
+  el("polygon",{points:"-6,2 6,2 6,-3 0,-9 -6,-3",fill:"#fff",stroke:"#999","stroke-width":1,transform:"translate(0,6)"},g);
+  return {
+    pfx, zoneG:el("g",{},svgEl), trailG:el("g",{},svgEl), ringG:el("g",{},svgEl),
+    playerG:el("g",{},svgEl), ballG:el("g",{},svgEl), dragG:el("g",{},svgEl)
+  };
+}
+function drawPlayerTo(g,a,p,o){
+  o=o||{}; const [x,y]=S(p), r=o.mine&&o.big?R_PLAYER+2:R_PLAYER;
+  el("circle",{cx:x+1.5,cy:y+2,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill:a.team==="r"?"#e8452c":(o.mine?"#1a3fd6":"#1d4ed8"),stroke:o.mine?"#ffd23f":"#fff","stroke-width":o.mine?3.4:2},g);
+  const t=el("text",{x,y:y+.5,class:"plabel"},g);t.textContent=a.label;
+  if(o.pulse) el("circle",{cx:x,cy:y,r:r+8,fill:"none",stroke:"#ffd23f","stroke-width":2,opacity:".7"},g);
+}
+const svg=$("svg");
+let L=null;
+
+const G={
+  diff:lsGet(LS.diff,"normal"), mode:"one", queue:[], i:0, sid:null, sit:null, pid:null,
+  pos:{}, ball:[0,2], trails:[], targetsShow:[], focus:[],
+  phase:"title", score:0, results:[],
+  dragging:false, dragOff:[0,0], usedPointer:false, moved:false, start:[0,0],
+  timerOn:false, timerLeft:0, tStart:0, replayOn:false, throwPick:null,
+  _last:null, _afterThrow:false, pickPos:null, stageIdx:0, tries:0, _stageRes:null
+};
+if(!DIFFS[G.diff]) G.diff="normal";
+
+function clientToField(svgEl,cx,cy){
+  const ctm=svgEl.getScreenCTM(); if(!ctm) return null;
+  const p=svgEl.createSVGPoint();p.x=cx;p.y=cy;const sp=p.matrixTransform(ctm.inverse());
+  return [sp.x,-sp.y];
+}
+
+function variantRatio(v,p,scale){
+  let best=Infinity;
+  (v.targets||[]).forEach(z=>{best=Math.min(best,dist(p,z.pos)/(z.r*scale))});
+  if(v.line){
+    const l=v.line,s=distToSeg(p,l.a,l.b);
+    if(s.t>=l.t0-.08&&s.t<=l.t1+.08) best=Math.min(best,s.d/(l.r*scale));
+  }
+  return best;
+}
+function judgeMove(sid,pid,p,start,diff){
+  const sit=SIT_BY_ID[sid], rule=sit.play[pid];
+  const scale=DIFFS[diff||G.diff].zone;
+  const vs=effVariants(sid,pid);
+  const moved=dist(p,start)>=8;
+  let cand=vs, still=false;
+  if(!moved){ cand=vs.filter(v=>v.stay); if(!cand.length){ cand=vs; still=true; } }
+  let best=null,br=Infinity;
+  cand.forEach(v=>{const r=variantRatio(v,p,scale); if(r<br){br=r;best=v}});
+  if(!best){best=vs[0];br=Infinity}
+  let grade=br<=1?"ok":(br<=1.45?"near":"ng");
+  if(still) grade="ng";
+  let nearV=vs[0],nr=Infinity; vs.forEach(v=>{const r=variantRatio(v,p,scale); if(r<nr){nr=r;nearV=v}});
+  const v=grade==="ng"?nearV:best;
+  return {grade,still,variant:v,variants:vs,dest:v.targets[0].pos.slice(),rule,ratio:br,moved};
+}
+function judgeThrow(sid,pid,pick,positions){
+  const th=effThrow(sid,pid); if(!th) return false;
+  return th.variants.some(v=>{
+    if(pick.type==="player"){
+      if(v.answers.includes(pick.id)) return true;
+      const pp=positions[pick.id];
+      return (v.bases||[]).some(b=>pp&&dist(pp,BASES[b])<=22&&(pick.id===b));
+    }
+    return (v.bases||[]).includes(pick.id);
+  });
+}
+
+function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
+function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||""; $("pNote").textContent=n||""; $("pNote").classList.toggle("on",!!n); }
+function setConfirm(label,cls,enabled){ const b=$("bConfirm"); b.textContent=label; b.className=cls||""; b.disabled=enabled===false; }
+/* ---- ステージと進み具合（この端末の localStorage だけ）。bbdef.posprog.v1：st["POS|sid"]={cl,stars,ok,n,t,tries,m?}
+   旧 bbdef.prog.v1（v6の場面ごとの記録）は 消さずに残し、1回だけ「その場面を せいかい70%いじょうで クリア済み」を ★1で ひきつぐ ---- */
+function loadPP(){
+  let p=lsGet(LS.posprog,null);
+  if(!p||typeof p!=="object") p={v:1,st:{},seen:{},mig:0};
+  p.st=p.st||{}; p.seen=p.seen||{};
+  if(!p.mig){
+    const old=lsGet(LS.prog,{}), os=(old&&old.sit)||{};
+    Object.keys(os).forEach(sid=>{
+      const r=os[sid]; if(!r||!r.n||r.ok/r.n<PASS_RATE) return;
+      if(sid==="f1"){ if(!p.st["fly|f1"]) p.st["fly|f1"]={cl:1,stars:1,ok:r.ok,n:r.n,t:r.t||0,m:1}; return; }
+      POS_ORDER.forEach(pos=>{ if(STAGES[pos].includes(sid)&&!p.st[pos+"|"+sid]) p.st[pos+"|"+sid]={cl:1,stars:1,ok:1,n:1,t:r.t||0,m:1}; });
+    });
+    p.mig=1; lsSet(LS.posprog,p);
+  }
+  return p;
+}
+function unlockAll(){ return !FREE_BUILD && !!(COACH&&COACH.u); }
+function stageRec(pos,idx){ const sid=STAGES[pos][idx]; return loadPP().st[pos+"|"+sid]||null; }
+function stageStat(pos,idx){ const r=stageRec(pos,idx); return {pos,idx,sid:STAGES[pos][idx],cleared:!!(r&&r.cl),stars:r&&r.cl?(r.stars||1):0}; }
+function stageUnlocked(pos,idx){
+  if(idx<0||idx>=STAGES[pos].length) return false;
+  if(FREE_BUILD&&idx>=FREE_MAX_STAGE) return false;      /* 無料版：u:1 も 無視 */
+  return idx===0||unlockAll()||stageStat(pos,idx-1).cleared;
+}
+function posStat(pos){ const n=STAGES[pos].length; let c=0,st=0; for(let i=0;i<n;i++){ const x=stageStat(pos,i); if(x.cleared){c++;st+=x.stars;} } return {pos,total:n,cleared:c,stars:st}; }
+function evalStage(results){
+  const comps=[]; results.forEach(r=>{ comps.push(r.grade); if(r.throwGrade) comps.push(r.throwGrade); });
+  const n=comps.length||1, oks=comps.filter(g=>g!=="ng").length, cl=oks/n>=PASS_RATE, exact=comps.length>0&&comps.every(g=>g==="ok");
+  return {n,oks,cl,exact,stars:cl?1+(exact?1:0)+(G.tries===0?1:0):0};
+}
+/* ★＝クリア(1) ＋ ぜんぶ「ぴったり」(1) ＋ やりなおし なし(1)。1ステージは 1〜2もんだいだけなので 70/80/90%の ★は つかわない */
+function saveStage(pos,sid,results){
+  const p=loadPP(), key=pos+"|"+sid, old=p.st[key]||{}, ev=evalStage(results);
+  p.st[key]={cl:(old.cl||ev.cl)?1:0, stars:Math.max(old.stars||0,ev.stars), ok:ev.oks, n:ev.n, t:Date.now(), tries:(old.tries||0)+1};
+  lsSet(LS.posprog,p);
+  return {cl:ev.cl,stars:ev.stars,exact:ev.exact,newClear:ev.cl&&!old.cl};
+}
+function queueFor(sid){ const st=SIT_BY_ID[sid]; return st.type==="fly"?st.cases.map(c=>c.id):POS_ORDER.slice(); }
+function refreshTeamBadge(){ $("teamBadge").classList.toggle("on",!coachEmpty()); }
+
+function loadHist(){ const h=lsGet(LS.hist,{best:{},runs:[]}); h.best=h.best||{}; h.runs=h.runs||[]; return h; }
+function saveRun(run){
+  const h=loadHist(); h.runs.unshift(run); h.runs=h.runs.slice(0,50);
+  let isBest=false;
+  if(run.mode==="all"||run.mode==="random"){
+    const key=run.mode==="random"?"random":run.sid;
+    if(!h.best[key]||run.score>h.best[key].score){ h.best[key]={score:run.score,t:run.t,diff:run.diff}; isBest=true; }
+  }
+  lsSet(LS.hist,h);
+  let flyNew=false;
+  const sit=SIT_BY_ID[run.sid];
+  if(run.mode==="all"&&sit&&sit.type==="fly"){
+    const p=loadPP(), key="fly|f1", old=p.st[key]||{}, pct=run.ok/run.n, cl=pct>=PASS_RATE, stars=cl?1+(pct>=.8?1:0)+(pct>=.9?1:0):0;
+    p.st[key]={cl:(old.cl||cl)?1:0,stars:Math.max(old.stars||0,stars),ok:run.ok,n:run.n,t:run.t,tries:(old.tries||0)+1};
+    lsSet(LS.posprog,p); flyNew=cl&&!old.cl;
+  }
+  return {isBest,best:h.best[run.mode==="random"?"random":run.sid],flyNew};
+}
+function bestOf(key){ const h=loadHist(); return h.best[key]; }
+function fmtDate(t){ const d=new Date(t); return (d.getMonth()+1)+"/"+d.getDate(); }
+function showHist(){
+  const h=loadHist(), bt=$("bestTbl"); bt.replaceChildren();
+  POS_ORDER.forEach(pos=>{
+    const ps=posStat(pos), tr=document.createElement("tr");
+    tr.innerHTML="<td></td><td class='r'></td>"; tr.children[0].textContent=POS_INFO[pos][0]+" "+POS_INFO[pos][1];
+    tr.children[1].textContent=ps.cleared+"/"+ps.total+" クリア　★"+ps.stars; bt.appendChild(tr);
+  });
+  const fr=loadPP().st["fly|f1"], ft=document.createElement("tr"); ft.innerHTML="<td></td><td class='r'></td>"; ft.children[0].textContent="⚾ フライの れんしゅう"; ft.children[1].textContent=fr&&fr.cl?starStr(fr.stars||1):"まだ"; bt.appendChild(ft);
+  const rb=h.best.random, rtr=document.createElement("tr"); rtr.innerHTML="<td></td><td class='r'></td>"; rtr.children[0].textContent="🎲 おまかせ（9もん）ベスト"; rtr.children[1].textContent=rb?(rb.score+"てん"):"まだ"; bt.appendChild(rtr);
+  const rt=$("runTbl"); rt.replaceChildren();
+  if(!h.runs.length){ const tr=document.createElement("tr"); tr.innerHTML="<td>まだ あそんでいません</td>"; rt.appendChild(tr); }
+  h.runs.slice(0,10).forEach(r=>{
+    const tr=document.createElement("tr"); tr.innerHTML="<td></td><td></td><td class='r'></td>";
+    let name;
+    if(r.mode==="random") name="おまかせ";
+    else if(r.mode==="stage"&&r.pos) name=POS_INFO[r.pos][1]+" 1-"+((r.idx||0)+1);
+    else name=(KID_NAME[r.sid]||(SIT_BY_ID[r.sid]||{}).shortTitle||r.sid);
+    tr.children[0].textContent=fmtDate(r.t); tr.children[1].textContent=name+(r.mode==="one"?"（1もん）":"")+" ・"+(DIFFS[r.diff]?DIFFS[r.diff].label:"");
+    tr.children[2].textContent=r.score+"てん"; rt.appendChild(tr);
+  });
+  $("bHistClear").textContent="きろくを ぜんぶ けす"; $("bHistClear").dataset.arm="";
+  show("sc-hist");
+}
+
+function buildTitle(){
+  const row=$("diffRow"); row.replaceChildren();
+  Object.entries(DIFFS).forEach(([k,d])=>{
+    const b=document.createElement("button"); b.type="button"; b.dataset.k=k;
+    b.innerHTML="<span></span><small></small>"; b.children[0].textContent=d.label; b.children[1].textContent=d.sub;
+    b.classList.toggle("on",G.diff===k);
+    b.onclick=()=>{ G.diff=k; lsSet(LS.diff,k); [...row.children].forEach(c=>c.classList.toggle("on",c.dataset.k===k)); };
+    row.appendChild(b);
+  });
+  buildPosList();
+  refreshTeamBadge();
+  $("bPlans").classList.toggle("on",!!FREE_BUILD);
+  const sub=$("bRandomAll").querySelector("span");
+  if(sub) sub.textContent=FREE_BUILD?"1-1・1-2 から 9もん":"あそべる ステージから 9もん";
+  const fr=loadPP().st["fly|f1"]; $("bFly").querySelector(".stars").textContent=fr&&fr.cl?starStr(fr.stars||1):"";
+}
+function starStr(k){ return "★".repeat(k)+"☆".repeat(3-k); }
+function buildPosList(){
+  const box=$("posList"); box.replaceChildren();
+  POS_ORDER.forEach(pos=>{
+    const ps=posStat(pos), b=document.createElement("button"); b.type="button"; b.className="posCard"; b.dataset.pos=pos;
+    b.innerHTML='<span class="lb"></span><b></b><small></small>';
+    b.querySelector(".lb").textContent=POS_INFO[pos][0]; b.querySelector("b").textContent=POS_INFO[pos][1];
+    const sm=b.querySelector("small"); sm.textContent=ps.cleared+"/"+ps.total+" クリア"; if(ps.cleared===ps.total) sm.classList.add("done");
+    b.onclick=()=>{ actx(); openStages(pos); };
+    box.appendChild(b);
+  });
+}
+function lockTap(pos,idx){
+  if(FREE_BUILD&&idx>=FREE_MAX_STAGE) openLockModal();
+  else toast("1-"+idx+" を クリアすると あそべるよ（せいかい 70%いじょう）");
+}
+function openStages(pos){
+  G.pickPos=pos; const list=$("sitList"); list.replaceChildren();
+  const ps=posStat(pos), p=loadPP();
+  $("lvTtl").textContent=POS_INFO[pos][1]+"（"+POS_INFO[pos][0]+"）　ステージ";
+  $("lvInfo").innerHTML="<b></b><br><span></span>";
+  $("lvInfo").querySelector("b").textContent=ps.cleared+"/"+ps.total+" クリア　★"+ps.stars;
+  $("lvInfo").querySelector("span").textContent="1-1 から じゅんばんに あそぼう。クリアすると つぎの ステージが ひらくよ。むずかしさ："+DIFFS[G.diff].label;
+  STAGES[pos].forEach((sid,idx)=>{
+    const st=stageStat(pos,idx), open=stageUnlocked(pos,idx), paidLock=FREE_BUILD&&idx>=FREE_MAX_STAGE;
+    const isNew=open&&idx>0&&!st.cleared&&!p.seen[pos+"|"+sid];
+    const b=document.createElement("button"); b.type="button"; b.className="sitCard stCard"+(open?"":" locked"); b.dataset.idx=idx; b.dataset.sid=sid; b.dataset.locked=open?"0":"1";
+    b.innerHTML="<span class='no'></span><span><b></b><small></small></span><span class='stars'></span>"+(isNew?"<span class='new'>NEW!</span>":"");
+    b.querySelector(".no").textContent=open?("1-"+(idx+1)):"🔒";
+    b.querySelector("b").textContent=KID_NAME[sid]||SIT_BY_ID[sid].shortTitle;
+    b.querySelector("small").textContent=open?(st.cleared?"クリア！":"まだ"):(paidLock?"べつの プランで あそべるよ":("1-"+idx+" を クリアすると あそべるよ"));
+    b.querySelector(".stars").textContent=st.cleared?starStr(st.stars):"";
+    b.onclick=()=>{ actx(); if(open) startStage(pos,idx); else lockTap(pos,idx); };
+    list.appendChild(b);
+  });
+  $("bPlans2").classList.toggle("on",!!FREE_BUILD);
+  show("sc-level");
+}
+function startStage(pos,idx,qopts){
+  if(!stageUnlocked(pos,idx)){ lockTap(pos,idx); return false; }
+  const sid=STAGES[pos][idx], p=loadPP(); p.seen[pos+"|"+sid]=1; lsSet(LS.posprog,p);
+  G.pickPos=pos; G.stageIdx=idx; G.tries=0; G._stageRes=null;
+  startRound("stage",[{sid,pid:pos}],qopts); return true;
+}
+function stageTag(){ return G.mode==="stage"?("1-"+(G.stageIdx+1)+" "+(KID_NAME[G.sid]||G.sit.shortTitle)):G.sit.shortTitle; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; }
+
+function startRound(mode,queue,qopts){
+  G.mode=mode; G.queue=queue; G.i=0; G.score=0; G.results=[];
+  show("sc-play"); startQuestion(qopts);
+}
+function startAll(sid){ startRound("all",shuffle(queueFor(sid).map(pid=>({sid,pid})))); }
+function startRandom(){
+  const all=[]; POS_ORDER.forEach(pos=>STAGES[pos].forEach((sid,idx)=>{ if(stageUnlocked(pos,idx)) all.push({sid,pid:pos}); }));
+  startRound("random",shuffle(all).slice(0,9));
+}
+function resetPos(){
+  G.pos={}; Object.keys(G.sit.actors).forEach(id=>G.pos[id]=G.sit.actors[id].pos.slice());
+  G.ball=G.sit.ball.pos.slice(); G.trails=[]; G.targetsShow=[]; G.focus=[]; G.moved=false; G.dragging=false; G.replayOn=false;
+}
+function hitMoves(){
+  const h=G.sit.hit, mv=JSON.parse(JSON.stringify(h.moves||{}));
+  (h.helpers||[]).forEach(hp=>{ if(!(hp.unless||[]).includes(G.pid)) Object.assign(mv,JSON.parse(JSON.stringify(hp.moves))); });
+  return mv;
+}
+function startQuestion(opts){
+  closeActionSheet();
+  const q=G.queue[G.i]; G.sid=q.sid; G.sit=SIT_BY_ID[q.sid]; G.pid=q.pid;
+  L=L||drawFieldInto(svg,"g_");
+  if(G.sit.type==="fly"){ startFly(); return; }
+  resetPos(); G.start=G.pos[G.pid].slice();
+  if(G.sit.scramble){ G.pos[G.pid]=scrambleStart(G.pid); G.start=G.pos[G.pid].slice(); }
+  $("progress").textContent=(G.i+1)+" / "+G.queue.length; $("scoreChip").textContent=G.score+"てん";
+  $("sitTag").textContent=stageTag();
+  setPrompt("打球が とぶよ…","よく見ていてね"); setConfirm("ここ！","",false);
+  $("timerBadge").className=""; $("timerBar").className="";
+  G.phase="hit"; G.focus=[G.pid]; render();
+  if((opts&&opts.skipHit)||G.fast||G.sit.hit.noHit){ endHit(); return; }
+  sfxHit();
+  const dur=G.sit.hit.dur||1.5,t0=performance.now(),hmv=hitMoves();
+  const startPos={}; Object.keys(G.pos).forEach(id=>startPos[id]=G.pos[id].slice());
+  const bpath=[G.ball.slice(),...G.sit.hit.ball.path];
+  (function tick(now){
+    if(G.phase!=="hit") return;
+    const u=Math.min(1,(now-t0)/(dur*1000)),e=ease(u);
+    Object.entries(hmv).forEach(([id,mv])=>{G.pos[id]=cutPath([startPos[id],...mv],e).pop()});
+    G.ball=cutPath(bpath,easeOut(u)).pop();
+    G.trails=[{pts:cutPath(bpath,easeOut(u)),kind:"ball"}];
+    Object.entries(hmv).forEach(([id,mv])=>{ G.trails.push({pts:cutPath([startPos[id],...mv],e),kind:(id==="R"||id==="R1")?"r":"y"}); });
+    render();
+    if(u<1) requestAnimationFrame(tick); else endHit();
+  })(performance.now());
+}
+function endHit(){
+  const hmv=hitMoves();
+  const bpath=[G.sit.ball.pos.slice(),...G.sit.hit.ball.path];
+  Object.entries(hmv).forEach(([id,mv])=>{G.pos[id]=lastOf(mv).slice()});
+  G.ball=lastOf(bpath).slice();
+  G.trails=[{pts:bpath,kind:"ball"}];
+  Object.entries(hmv).forEach(([id,mv])=>{ G.trails.push({pts:[G.sit.actors[id].pos.slice(),...mv],kind:(id==="R"||id==="R1")?"r":"y"}); });
+  if(G.sit.hit.noHit) G.trails=[];
+  G.phase="ask"; G.moved=false;
+  const a=G.sit.actors[G.pid];
+  const ap=G.sit.ask?G.sit.ask(a):[(G.sit.lead||"打った！")+"\nキミ（"+a.name+"）は どこへいく？","コマを ひっぱって うごかしてね"];
+  setPrompt(ap[0],ap[1]);
+  setConfirm("ここ！","",true); G.focus=[G.pid]; startTimer(); render();
+}
+function startTimer(){
+  const sec=DIFFS[G.diff].sec;
+  if(!sec){ G.timerOn=false; $("timerBadge").className=""; $("timerBar").className=""; return; }
+  G.timerOn=true; G.timerLeft=sec; G.tStart=performance.now();
+  $("timerBadge").className="on"; $("timerBadge").textContent=String(sec);
+  $("timerBar").className="on"; $("timerFill").style.transform="scaleX(1)";
+}
+function stopTimer(){ G.timerOn=false; $("timerBadge").className=""; $("timerBar").className=""; }
+
+function teamNote(variants,all){
+  if(all.length>1&&variants.length>1) return "チームの約束事に合わせよう（"+variants.map(v=>v.label).join(" ／ ")+"）";
+  if(variants.length===1&&variants[0].id==="custom") return "チームのルール：監督が決めた場所";
+  if(all.length>1&&variants.length===1) return "チームのルール：「"+variants[0].label+"」";
+  return "";
+}
+
+/* ていいちクイズ：ばらばらの場所から スタート（正解ゾーンから 70ft以上 はなす） */
+function scrambleStart(pid){
+  const tgt=BASE_POS[pid];
+  for(let i=0;i<300;i++){
+    const p=[Math.round(-150+Math.random()*300),Math.round(5+Math.random()*255)];
+    if(dist(p,tgt)<75) continue;
+    if(Object.keys(G.pos).some(id=>id!==pid&&dist(G.pos[id],p)<24)) continue;
+    return p;
+  }
+  return [tgt[0]>0?-110:110,150];
+}
+/* 内野フライ：タップで「だれが とる？」 */
+function startFly(){
+  const c=G.sit.cases.find(x=>x.id===G.pid), idx=G.sit.cases.indexOf(c);
+  resetPos(); G.ball=c.spot.slice(); G.flyCase=c; G.flyPick=null; G.start=[0,0];
+  $("progress").textContent=(G.i+1)+" / "+G.queue.length; $("scoreChip").textContent=G.score+"てん";
+  $("sitTag").textContent=stageTag();
+  G.phase="fly"; G.focus=[]; G.targetsShow=[];
+  const ids=effVariants(G.sid,c.id), note=teamNote(ids,G.sit.play[c.id].variants);
+  setPrompt("高く あがった！\n"+c.label,"だれが とる？ とると おもう人を タップしてね",note);
+  setConfirm("この人！","",false);
+  $("timerBadge").className=""; $("timerBar").className="";
+  sfxHit(); startTimer(); render();
+}
+function pickFlyAt(f){
+  if(G.phase!=="fly"||!f) return;
+  let best=null,bd=30;
+  Object.keys(G.sit.actors).forEach(id=>{ const d=dist(f,G.pos[id]); if(d<bd){bd=d;best=id} });
+  if(!best) return;
+  G.flyPick=best; G.focus=[best]; $("bConfirm").disabled=false; sfxGrab(); render();
+}
+function animMove(id,start,dest,ms,onEnd){
+  if(!id||ms<=0||G.fast){ if(id&&dest) G.pos[id]=dest.slice(); G.replayOn=false; render(); if(onEnd) onEnd(); return; }
+  G.replayOn=true; const t0=performance.now(), path=[start,dest];
+  (function tick(now){
+    if(!G.replayOn) return;
+    const u=Math.min(1,(now-t0)/ms),e=ease(u);
+    G.pos[id]=cutPath(path,e).pop();
+    G.trails=[{pts:cutPath(path,e),kind:"ok"}]; render();
+    if(u<1) requestAnimationFrame(tick); else {G.pos[id]=dest.slice();G.replayOn=false;render(); if(onEnd) onEnd()}
+  })(performance.now());
+}
+function confirmFly(){
+  if(G.phase!=="fly") return;
+  stopTimer();
+  const c=G.flyCase, vs=effVariants(G.sid,c.id), ids=vs.map(v=>v.id), pick=G.flyPick;
+  const ok=!!pick&&ids.includes(pick), pts=ok?100:0, idx=G.sit.cases.indexOf(c);
+  G.score+=pts; $("scoreChip").textContent=G.score+"てん";
+  G.results.push({sid:G.sid,id:c.id,lb:String(idx+1),st:c.short,grade:ok?"ok":"ng",pts,throwPts:0,throwGrade:null});
+  G.phase="result"; G._afterThrow=true; G._last={j:{grade:ok?"ok":"ng",variant:{id:pick||""}},pts};
+  if(ok){sfxOk();burst(true)} else sfxBad();
+  const names=ids.map(a=>POS_INFO[a][1]);
+  setPrompt(ok?"ナイス！  +100てん":(pick?"ざんねん…  0てん":"じかんぎれ…  0てん"),(ok?"":"せいかいは「"+names.join("」か「")+"」。 ")+c.why,teamNote(vs,G.sit.play[c.id].variants));
+  setConfirm("つぎへ",ok?"good":"bad",false);
+  G.focus=ids.slice(); G.targetsShow=[{pos:c.spot,r:14,ok:true}];
+  const first=ids[0], after=()=>openActionSheet();
+  if(!ok&&!G.fast) animMove(first,G.sit.actors[first].pos.slice(),c.spot.slice(),1200,after);
+  else { if(first) animMove(first,G.sit.actors[first].pos.slice(),c.spot.slice(),G.fast?0:1200,G.fast?after:null); if(ok||G.fast) after(); }
+}
+function confirmCurrent(){ if(G.phase==="fly") confirmFly(); else confirmMove(); }
+
+function closeActionSheet(){
+  const sh=$("actSheet"); if(!sh) return;
+  sh.classList.remove("on"); const pl=$("sc-play"); if(pl) pl.classList.remove("sheetOn");
+  const b=$("bConfirm"); if(b) b.style.display="";
+}
+function openActionSheet(){
+  const sh=$("actSheet"); if(!sh) return;
+  $("bConfirm").style.display="none";
+  sh.classList.add("on"); $("sc-play").classList.add("sheetOn");
+  $("actProg").textContent=G.mode==="stage"?("ステージ 1-"+(G.stageIdx+1)):((G.i+1)+" / "+G.queue.length);
+  $("bSheetNext").textContent=(G.i>=G.queue.length-1)?"けっかを みる":"つぎのもんだい ▶";
+  try{ $("prompt").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+}
+function isThrowPending(){
+  const j=G._last&&G._last.j; if(!j) return false;
+  const th=effThrow(G.sid,G.pid);
+  return !!(th&&!(j.variant&&j.variant.noThrow&&j.grade!=="ng"));
+}
+function recordMoveResult(){
+  const j=G._last.j, rec={sid:G.sid,id:G.pid,grade:j.grade,pts:G._last.pts,throwPts:0,throwGrade:null};
+  G.results.push(rec); return rec;
+}
+function retryThisQuestion(){
+  closeActionSheet(); G.replayOn=false; if(G.mode==="stage") G.tries++;
+  const last=G.results[G.results.length-1];
+  if(last&&last.sid===G.sid&&last.id===G.pid){ const rec=G.results.pop(); G.score-=(rec.pts||0)+(rec.throwPts||0); }
+  else if(G._last) G.score-=(G._last.pts||0);
+  if(G.score<0) G.score=0;
+  $("scoreChip").textContent=G.score+"てん";
+  G._afterThrow=false; G._last=null; G.throwPick=null;
+  startQuestion(G.fast?{skipHit:true}:undefined);
+}
+function sheetNext(){ closeActionSheet(); G.replayOn=false; G._afterThrow=false; nextQuestion(); }
+function goPickSit(){
+  stopTimer(); G.replayOn=false; closeActionSheet(); G.phase="title";
+  if(G.mode==="stage"&&G.pickPos) openStages(G.pickPos); else { buildTitle(); show("sc-title"); }
+}
+function nextStageIdx(){
+  if(G.mode!=="stage"||!G._stageRes||!G._stageRes.cl) return -1;
+  const nx=G.stageIdx+1; return (nx<STAGES[G.pickPos].length&&stageUnlocked(G.pickPos,nx))?nx:-1;
+}
+function redoRound(){
+  if(G.mode==="stage"){ const t=G.tries+1; startStage(G.pickPos,G.stageIdx); G.tries=t; }
+  else if(G.mode==="random") startRandom();
+  else if(G.mode==="all") startAll(G.sid);
+  else if(G.mode==="missed") startRound("missed",G.queue.slice());
+  else startRound("one",[{sid:G.queue[0].sid,pid:G.queue[0].pid}]);
+}
+function startMissed(){
+  if(G.mode==="stage"){ redoRound(); return true; }
+  const q=G.results.filter(r=>r.grade==="ng"||r.throwGrade==="ng").map(r=>({sid:r.sid,pid:r.id}));
+  if(!q.length) return false;
+  startRound("missed",q); return true;
+}
+
+function confirmMove(){
+  if(G.phase!=="ask") return;
+  stopTimer();
+  const sec=DIFFS[G.diff].sec;
+  const j=judgeMove(G.sid,G.pid,G.pos[G.pid],G.start,G.diff);
+  const speedy=sec>0&&G.timerLeft>=sec*0.4&&j.moved;
+  let pts=0,label="";
+  if(j.grade==="ok"){pts=100+(speedy?20:0);label="ナイス！";sfxOk();burst(true)}
+  else if(j.grade==="near"){pts=60+(speedy?10:0);label="おしい！";sfxOk();burst(false)}
+  else {label="ざんねん…";sfxBad()}
+  G.score+=pts; $("scoreChip").textContent=G.score+"てん";
+  G.phase="result"; G._last={j,pts};
+  G.targetsShow=[]; effVariants(G.sid,G.pid).forEach(v=>v.targets.forEach(z=>G.targetsShow.push({pos:z.pos,r:z.r*DIFFS[G.diff].zone,ok:true})));
+  if(j.grade!=="ok") G.targetsShow.push({pos:G.pos[G.pid].slice(),r:14,ok:false});
+  const bonus=speedy&&j.grade==="ok"?"  はやい！ +20":(speedy&&j.grade==="near"?"  +10":"");
+  const rule=j.rule;
+  const why=j.grade==="ok"?rule.why:(j.still?"まだ うごいていないよ！ せいかいは ここだよ。 ":"せいかいは ここだよ。 ")+rule.why;
+  const note=teamNote(j.variants,rule.variants);
+  setPrompt(label+"  "+(pts>0?("+"+pts+"てん"+bonus):"0てん"),why,note);
+  const pending=isThrowPending();
+  if(!pending){ recordMoveResult(); G._afterThrow=true; }
+  setConfirm(pending?"ボールを なげる":"つぎへ",j.grade==="ng"?"bad":"good",pending);
+  const afterReplay=()=>{ if(!pending) openActionSheet(); };
+  if(j.grade==="ng"&&!G.fast){ replayCorrect(j.dest, afterReplay); }
+  else { if(j.grade==="ok") G.pos[G.pid]=j.dest.slice(); render(); afterReplay(); }
+}
+function replayCorrect(dest,onEnd){
+  const start=G.start.slice(); G.pos[G.pid]=start.slice();
+  G.trails=G.trails.filter(t=>t.kind==="ball"||t.kind==="r");
+  if(G.fast){ G.pos[G.pid]=dest.slice(); G.replayOn=false; render(); if(onEnd) onEnd(); return; }
+  G.replayOn=true;
+  const t0=performance.now(),dur=1400;
+  (function tick(now){
+    if(!G.replayOn) return;
+    const u=Math.min(1,(now-t0)/dur),e=ease(u),path=[start,dest];
+    G.pos[G.pid]=cutPath(path,e).pop();
+    G.trails=G.trails.filter(t=>t.kind==="ball"||t.kind==="r"); G.trails.push({pts:cutPath(path,e),kind:"ok"});
+    render();
+    if(u<1) requestAnimationFrame(tick); else {G.pos[G.pid]=dest.slice();G.replayOn=false;render(); if(onEnd) onEnd()}
+  })(performance.now());
+}
+function goAfterResult(){
+  G.replayOn=false;
+  const j=G._last.j, rec={sid:G.sid,id:G.pid,grade:j.grade,pts:G._last.pts,throwPts:0,throwGrade:null};
+  G.results.push(rec);
+  const th=effThrow(G.sid,G.pid);
+  if(th&&!(j.variant&&j.variant.noThrow&&j.grade!=="ng")) startThrow(th,rec);
+  else nextQuestion();
+}
+function startThrow(th,rec){
+  bits=[]; sizeFx();
+  G.phase="throw"; G.throwPick=null; G._throwRec=rec; G._throw=th; G.focus=[G.pid]; G.targetsShow=[];
+  setPrompt(th.prompt||"ボールは どこに なげる？","なげたい相手か、塁を タップしてね",teamNote(th.variants,th.all));
+  setConfirm("きめた！","",false); render();
+}
+function pickThrowAt(f){
+  if(G.phase!=="throw"||!f) return;
+  let best=null,bd=28;
+  Object.keys(G.sit.actors).forEach(id=>{ if(G.sit.actors[id].team==="r") return; const d=dist(f,G.pos[id]); if(d<bd){bd=d;best={type:"player",id}} });
+  Object.entries(BASES).forEach(([k,b])=>{ const d=dist(f,b),lim=k==="H"?20:26; if(d<lim&&d<bd){bd=d;best={type:"base",id:k}} });
+  if(!best) return;
+  G.throwPick=best; $("bConfirm").disabled=false; sfxGrab();
+  G.focus=best.type==="player"?[G.pid,best.id]:[G.pid];
+  G.targetsShow=best.type==="base"?[{pos:BASES[best.id],r:16,ok:true}]:[]; render();
+}
+function confirmThrow(){
+  if(G.phase!=="throw"||!G.throwPick) return;
+  const th=G._throw,rec=G._throwRec,pick=G.throwPick;
+  const ok=judgeThrow(G.sid,G.pid,pick,G.pos);
+  rec.throwGrade=ok?"ok":"ng"; rec.throwPts=ok?50:0; G.score+=rec.throwPts; $("scoreChip").textContent=G.score+"てん";
+  G.phase="result"; G._afterThrow=true;
+  const note=teamNote(th.variants,th.all);
+  if(ok){sfxThrow();burst(true);setPrompt("ナイス！  +50てん",th.why||"",note);setConfirm("つぎへ","good",false)}
+  else {sfxBad();setPrompt("ざんねん…  0てん","せいかいは：「"+th.variants.map(v=>v.label).join("」か「")+"」。 "+(th.why||""),note);setConfirm("つぎへ","bad",false)}
+  const ans=[]; th.variants.forEach(v=>v.answers.forEach(a=>ans.push(a)));
+  G.focus=[G.pid,...ans];
+  G.targetsShow=[]; th.variants.forEach(v=>(v.bases||[]).forEach(b=>G.targetsShow.push({pos:BASES[b],r:16,ok:true})));
+  render();
+  openActionSheet();
+}
+function nextQuestion(){ G._afterThrow=false; G.i++; if(G.i>=G.queue.length) showScore(); else startQuestion(); }
+
+function rankOf(results){
+  const n=results.length||1, oks=results.filter(r=>r.grade==="ok"||r.grade==="near").length, ratio=oks/n;
+  if(ratio>=.89||(n>=8&&oks>=8)) return {name:"プロ級",msg:"すばらしい！ プロみたいだよ！",color:"#c49a00"};
+  if(ratio>=.55) return {name:"レギュラー",msg:"いい感じ！ この調子でいこう！",color:"#1d4ed8"};
+  return {name:"練習あるのみ",msg:"大丈夫。もういちど動いてみよう！",color:"#d12828"};
+}
+function showScore(preset){
+  if(typeof closeActionSheet==="function") closeActionSheet();
+  if(preset){ G.results=preset.results; G.score=preset.score; G.mode=preset.mode||G.mode; G.queue=preset.queue||G.queue; G.sid=preset.sid||G.sid; G.diff=preset.diff||G.diff; }
+  G.phase="score"; show("sc-score");
+  const sit=SIT_BY_ID[G.sid], isStage=G.mode==="stage";
+  $("scoreSit").textContent=(G.mode==="random"?"おまかせ（あそべる ステージから）":isStage?("ステージ 1-"+(G.stageIdx+1)+"「"+(KID_NAME[G.sid]||sit.shortTitle)+"」　"+POS_INFO[G.pickPos][1]):(KID_NAME[G.sid]||sit.title))+"　"+DIFFS[G.diff].label;
+  const board=$("board"); board.replaceChildren();
+  let cells=G.results.slice();
+  if(isStage){ cells=[]; G.results.forEach(r=>{ cells.push(Object.assign({},r,{lb:"うごき",throwGrade:null,throwPts:0})); if(r.throwGrade) cells.push({sid:r.sid,id:r.id,grade:r.throwGrade,pts:r.throwPts||0,throwPts:0,throwGrade:null,lb:"なげる"}); }); }
+  if(G.mode==="all") cells.sort((a,b)=>POS_ORDER.indexOf(a.id)-POS_ORDER.indexOf(b.id));
+  cells.forEach(r=>{
+    const a=SIT_BY_ID[r.sid].actors[r.id]||{label:"?"};
+    const cell=document.createElement("div"); cell.className="cell";
+    const mark=r.grade==="ok"?"○":r.grade==="near"?"△":"×";
+    cell.innerHTML='<div class="lb"></div><div class="mark"></div><div class="pts"></div><div class="st"></div>';
+    cell.querySelector(".lb").textContent=r.lb||a.label; cell.querySelector(".mark").textContent=mark;
+    cell.querySelector(".mark").style.color=mark==="○"?"#15915a":mark==="△"?"#c49a00":"#d12828";
+    cell.querySelector(".pts").textContent=(r.pts+(r.throwPts||0))+"てん"+(r.throwGrade?(r.throwGrade==="ok"?" なげ○":" なげ×"):"");
+    cell.querySelector(".st").textContent=G.mode==="random"?(KID_NAME[r.sid]||SIT_BY_ID[r.sid].shortTitle):(r.st||"");
+    board.appendChild(cell);
+  });
+  let rk=rankOf(G.results), stars;
+  if(isStage){
+    const ev=evalStage(G.results); stars=ev.stars;
+    rk=[{name:"れんしゅう あるのみ",color:"#d12828",msg:"もういちど チャレンジ！ ヒントを よんでみよう。"},
+        {name:"ベンチ入り",color:"#c49a00",msg:"クリア！ 「ぴったり」と 「やりなおし なし」で ★を ふやそう。"},
+        {name:"レギュラー級",color:"#1d4ed8",msg:"クリア！ あと ★1つ！"},
+        {name:"プロ級",color:"#15915a",msg:"ぴったり＆やりなおし なしで クリア！ かんぺき！"}][stars];
+  } else {
+    const oks=G.results.filter(r=>r.grade!=="ng").length, n=G.results.length||1, pct=oks/n;
+    stars=pct>=.7?1+(pct>=.8?1:0)+(pct>=.9?1:0):0;
+  }
+  $("scoreStars").textContent=starStr(stars);
+  if(!preset && window.__SND){ const evS=isStage?evalStage(G.results):null; __SND.celebrate(stars, isStage?!!(evS&&evS.cl):stars>0); }
+  $("rankName").textContent=rk.name; $("rankName").style.color=rk.color; $("rankPts").textContent=G.score+"てん"; $("rankMsg").textContent=rk.msg;
+  let line="", res=null, sres=null;
+  G._stageRes=null;
+  if(!preset){
+    const ok=G.results.filter(r=>r.grade!=="ng").length;
+    if(isStage){
+      sres=saveStage(G.pickPos,G.sid,G.results); G._stageRes=sres;
+      saveRun({t:Date.now(),sid:G.sid,mode:"stage",pos:G.pickPos,idx:G.stageIdx,diff:G.diff,score:G.score,ok,n:G.results.length});
+    } else {
+      res=saveRun({t:Date.now(),sid:G.sid,mode:G.mode,diff:G.diff,score:G.score,ok,n:G.results.length});
+      if(res.best&&(G.mode==="all"||G.mode==="random")) line=res.isBest?("🎉 ベストこうしん！ "+res.best.score+"てん"):("ベスト "+res.best.score+"てん");
+    }
+  } else if(isStage){ const ev=evalStage(G.results); G._stageRes={cl:ev.cl,stars:ev.stars,exact:ev.exact,newClear:false}; }
+  $("bestLine").textContent=line;
+  const um=$("unlockMsg"); um.classList.remove("on"); um.replaceChildren();
+  const addMsg=(a,b)=>{ const d=document.createElement("div"); d.innerHTML='<div class="u1"></div><div class="u2"></div>'; d.querySelector(".u1").textContent=a; d.querySelector(".u2").textContent=b; um.appendChild(d); um.classList.add("on"); setTimeout(()=>burst(true),250); };
+  if(isStage){
+    const pos=G.pickPos, idx=G.stageIdx, len=STAGES[pos].length, nx=idx+1, cl=G._stageRes.cl, nxIdx=nextStageIdx();
+    let txt="もういちど チャレンジ", act="retry";
+    if(cl&&nxIdx>=0){ txt="つぎの ステージ 1-"+(nxIdx+1)+" ▶"; act="next"; }
+    else if(cl&&nx>=len){ txt="ほかの ポジションへ ▶"; act="home"; }
+    $("bRetry").textContent=txt; $("bRetry").dataset.act=act;
+    $("bMissed").classList.remove("on");
+    if(!preset&&sres&&sres.newClear){
+      if(FREE_BUILD&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","すごい！ ここまで クリアしたよ。1-3 から さきは 監督・コーチ向けプラン か 保護者向けプラン で あそべるよ。");
+      else if(nx<len) addMsg("🎉 1-"+(nx+1)+" かいほう！","1-"+(idx+1)+"「"+(KID_NAME[G.sid]||"")+"」を クリア！ つぎは 1-"+(nx+1)+"「"+(KID_NAME[STAGES[pos][nx]]||"")+"」に ちょうせん！");
+      else addMsg("🏆 "+POS_INFO[pos][1]+"の ぜんぶの ステージ クリア！","すごい！ ほかの ポジションにも ちょうせんしよう。");
+    } else if(!preset&&FREE_BUILD&&cl&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","1-3 から さきは 監督・コーチ向けプラン か 保護者向けプラン で あそべるよ。");
+  } else {
+    $("bRetry").textContent="もういちど チャレンジ"; $("bRetry").dataset.act="retry";
+    const misses=G.results.filter(r=>r.grade==="ng"||r.throwGrade==="ng");
+    $("bMissed").classList.toggle("on",misses.length>0);
+    if(res&&res.flyNew) addMsg("🎉 フライの れんしゅう クリア！","いいね！ ★を ふやしに また ちょうせんしよう。");
+  }
+  buildTitle();
+}
+
+function drawLayers(Ly,sit,posMap,o){
+  [Ly.zoneG,Ly.trailG,Ly.ringG,Ly.playerG,Ly.ballG,Ly.dragG].forEach(g=>g.replaceChildren());
+  (o.zones||[]).forEach(z=>{const [x,y]=S(z.pos);
+    el("circle",{cx:x,cy:y,r:z.r,fill:z.ok?"#21c06a33":"#d1282833",stroke:z.ok?"#21c06a":"#d12828","stroke-width":2.4,"stroke-dasharray":z.ok?"6 4":""},Ly.zoneG)});
+  (o.trails||[]).forEach(tr=>{
+    const part=trimEnd(tr.pts,R_PLAYER+3)||tr.pts;
+    const col=tr.kind==="r"?"#ff6b4a":tr.kind==="ok"?"#21c06a":tr.kind==="ball"?"#fff":"#ffd23f";
+    const mk=tr.kind==="r"?"aR":tr.kind==="ok"?"aG":tr.kind==="ball"?"aW":"aY";
+    el("polyline",{points:part.map(pt).join(" "),fill:"none",stroke:col,"stroke-width":tr.kind==="ball"?2.6:3.2,"stroke-dasharray":tr.kind==="ball"?"2 5":"7 5",
+      "stroke-linecap":"round","stroke-linejoin":"round","marker-end":`url(#${Ly.pfx+mk})`,opacity:".95"},Ly.trailG);
+  });
+  (o.focus||[]).forEach(id=>{const p=posMap[id];if(!p)return;const [x,y]=S(p);
+    el("circle",{cx:x,cy:y,r:R_PLAYER+6,fill:"none",stroke:"#ffd23f","stroke-width":3.5},Ly.ringG)});
+  if(o.baseMarks) Object.values(BASES).forEach(b=>{const [x,y]=S(b);el("circle",{cx:x,cy:y,r:16,fill:"#ffd23f55",stroke:"#ffd23f","stroke-width":2},Ly.ringG)});
+  Object.keys(sit.actors).forEach(id=>{ if(id===o.mine) return; drawPlayerTo(Ly.playerG,sit.actors[id],posMap[id]) });
+  if(o.mine&&posMap[o.mine]) drawPlayerTo(Ly.dragG,sit.actors[o.mine],posMap[o.mine],{mine:true,big:o.big,pulse:o.pulse});
+  if(o.ball&&o.fly){const [bx,by]=S(o.ball);
+    el("ellipse",{cx:bx,cy:by+2,rx:9,ry:3.4,fill:"#0006"},Ly.ballG);
+    el("line",{x1:bx,y1:by-4,x2:bx,y2:by-22,stroke:"#ffffffaa","stroke-width":1.6,"stroke-dasharray":"2 3"},Ly.ballG);
+    el("circle",{cx:bx,cy:by-26,r:6,fill:"#fff",stroke:"#222","stroke-width":1.4},Ly.ballG);
+  } else if(o.ball){const [bx,by]=S(o.ball);
+    el("circle",{cx:bx+2,cy:by+3,r:3.2,fill:"#0004"},Ly.ballG);
+    el("circle",{cx:bx,cy:by,r:4.6,fill:"#fff",stroke:"#222","stroke-width":1.3},Ly.ballG);}
+}
+function render(){
+  if(!L||!G.sit) return;
+  drawLayers(L,G.sit,G.pos,{zones:G.targetsShow,trails:G.trails,focus:G.focus,baseMarks:G.phase==="throw",
+    mine:G.sit.type==="fly"?null:G.pid,big:G.phase==="ask"||G.dragging,pulse:G.phase==="ask",ball:G.sit.noBall?null:G.ball,fly:G.sit.type==="fly"});
+}
+
+const fx=$("fx"),fxc=fx.getContext("2d");let bits=[];
+function sizeFx(){const r=fx.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);fx.width=Math.max(1,Math.round(r.width*d));fx.height=Math.max(1,Math.round(r.height*d));fxc.setTransform(d,0,0,d,0,0)}
+function burst(big){
+  sizeFx();const r=fx.getBoundingClientRect(),n=big?48:22,colors=["#ffd23f","#e8452c","#1d4ed8","#21c06a","#fff","#ff8a00"];
+  for(let i=0;i<n;i++) bits.push({x:r.width/2,y:r.height*.42,vx:(Math.random()-.5)*7,vy:-3-Math.random()*6,g:.18,w:5+Math.random()*6,h:8+Math.random()*8,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:colors[i%colors.length],life:1});
+  for(let i=0;i<(big?8:4);i++) bits.push({star:true,x:r.width*.3+Math.random()*r.width*.4,y:r.height*.25+Math.random()*r.height*.2,vy:-.6,life:1,s:10+Math.random()*8});
+}
+(function fxLoop(){requestAnimationFrame(fxLoop);
+  if(!bits.length){fxc.clearRect(0,0,fx.width,fx.height);return}
+  const r=fx.getBoundingClientRect();fxc.clearRect(0,0,r.width,r.height);bits=bits.filter(b=>b.life>0);
+  bits.forEach(b=>{b.life-=.016;
+    if(b.star){b.y+=b.vy;fxc.save();fxc.globalAlpha=Math.max(0,b.life);fxc.fillStyle="#ffd23f";fxc.font=b.s+"px sans-serif";fxc.fillText("★",b.x,b.y);fxc.restore()}
+    else{b.vy+=b.g;b.x+=b.vx;b.y+=b.vy;b.rot+=b.vr;fxc.save();fxc.translate(b.x,b.y);fxc.rotate(b.rot);fxc.globalAlpha=Math.max(0,b.life);fxc.fillStyle=b.c;fxc.fillRect(-b.w/2,-b.h/2,b.w,b.h);fxc.restore()}});
+})();
+
+function beginDrag(cx,cy,ev){
+  if(G.phase!=="ask") return false;
+  const f=clientToField(svg,cx,cy); if(!f) return false;
+  const me=G.pos[G.pid]; if(dist(f,me)>30) return false;
+  G.dragging=true; G.dragOff=[me[0]-f[0],me[1]-f[1]]; sfxGrab(); if(ev) ev.preventDefault(); return true;
+}
+function moveDrag(cx,cy,ev){
+  if(!G.dragging) return; if(ev) ev.preventDefault();
+  const f=clientToField(svg,cx,cy); if(!f) return;
+  const x=clamp(f[0]+G.dragOff[0],-180,180), y=clamp(f[1]+G.dragOff[1],-20,310);
+  G.pos[G.pid]=[x,y]; G.moved=dist(G.pos[G.pid],G.start)>=8; render();
+}
+function endDrag(){G.dragging=false}
+function tapAt(f){ if(G.phase==="throw") pickThrowAt(f); else if(G.phase==="fly") pickFlyAt(f); }
+function bindInput(){
+  svg.addEventListener("pointerdown",e=>{G.usedPointer=true;
+    if(G.phase==="throw"||G.phase==="fly"){tapAt(clientToField(svg,e.clientX,e.clientY));return}
+    if(beginDrag(e.clientX,e.clientY,e)){try{svg.setPointerCapture(e.pointerId)}catch(_){}}});
+  svg.addEventListener("pointermove",e=>{if(G.dragging)moveDrag(e.clientX,e.clientY,e)});
+  const up=()=>{if(G.dragging)endDrag()};
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  svg.addEventListener("touchstart",e=>{if(G.usedPointer)return;const t=e.touches[0];if(!t)return;
+    if(G.phase==="throw"||G.phase==="fly"){e.preventDefault();tapAt(clientToField(svg,t.clientX,t.clientY));return}beginDrag(t.clientX,t.clientY,e)},{passive:false});
+  svg.addEventListener("touchmove",e=>{if(G.usedPointer||!G.dragging)return;const t=e.touches[0];if(t)moveDrag(t.clientX,t.clientY,e)},{passive:false});
+  svg.addEventListener("touchend",()=>{if(!G.usedPointer&&G.dragging)endDrag()});
+  svg.addEventListener("mousedown",e=>{if(G.usedPointer)return;if(G.phase==="throw"||G.phase==="fly"){tapAt(clientToField(svg,e.clientX,e.clientY));return}beginDrag(e.clientX,e.clientY,e)});
+  window.addEventListener("mousemove",e=>{if(!G.usedPointer&&G.dragging)moveDrag(e.clientX,e.clientY,e)});
+  window.addEventListener("mouseup",()=>{if(!G.usedPointer&&G.dragging)endDrag()});
+}
+
+
+function hideToast(){ const t=$("toast"); if(t) t.classList.remove("on"); }
+function closeLockModal(){ $("lockModal").classList.remove("on"); }
+function openLockModal(){ hideToast(); $("lockModal").classList.add("on"); }
+function closePlanModal(){ $("planModal").classList.remove("on"); }
+function openPlanModal(){ hideToast(); closeLockModal(); $("planModal").classList.add("on"); }
+$("bLockOk").onclick=closeLockModal;
+$("bLockAdult").onclick=()=>{ openPlanModal(); };
+$("bPlanOk").onclick=closePlanModal;
+$("bPlans").onclick=()=>{ actx(); openPlanModal(); };
+$("lockModal").addEventListener("click",e=>{ if(e.target.id==="lockModal") closeLockModal(); });
+$("planModal").addEventListener("click",e=>{ if(e.target.id==="planModal") closePlanModal(); });
+
+function loadFromHash(){
+  const h=location.hash||""; if(!/#c=/.test(h)) return;
+  const o=parseCode(h);
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  if(o){ applyCoach(o); toast("チームのルールを よみこんだよ！"); } else toast("リンクが よめなかったよ");
+  buildTitle();
+}
+
+$("bRandomAll").onclick=()=>{ actx(); startRandom(); };
+$("bFly").onclick=()=>{ actx(); G.pickPos=null; startAll("f1"); };
+$("bPlans2").onclick=()=>openPlanModal();
+$("bLvBack").onclick=()=>{ buildTitle(); show("sc-title"); };
+$("bMute").onclick=()=>{ actx(); setMuted(true); };
+$("bMute2").onclick=()=>{ actx(); setMuted(true); };
+$("bHist").onclick=showHist;
+$("bHistBack").onclick=()=>{ buildTitle(); show("sc-title"); };
+$("bHistClear").onclick=()=>{ const b=$("bHistClear"); if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="もういちど おすと ぜんぶ きえます";return} lsDel(LS.hist); showHist(); toast("きろくを けしたよ"); };
+$("bBack").onclick=()=>{ stopTimer(); G.replayOn=false; goPickSit(); };
+$("bToTitle").onclick=()=>goPickSit();
+$("bScoreHome").onclick=()=>{ G.phase="title"; buildTitle(); show("sc-title"); };
+$("bRetry").onclick=()=>{
+  const act=$("bRetry").dataset.act;
+  if(act==="next"){ const nx=nextStageIdx(); if(nx>=0){ startStage(G.pickPos,nx); return; } }
+  if(act==="home"){ G.phase="title"; buildTitle(); show("sc-title"); return; }
+  redoRound();
+};
+$("bMissed").onclick=()=>startMissed();
+$("bSheetNext").onclick=()=>{ actx(); sheetNext(); };
+$("bSheetRetry").onclick=()=>{ actx(); retryThisQuestion(); };
+$("bSheetSit").onclick=()=>{ actx(); goPickSit(); };
+$("bConfirm").onclick=()=>{
+  actx();
+  if(G.phase==="ask") confirmMove();
+  else if(G.phase==="fly") confirmFly();
+  else if(G.phase==="throw") confirmThrow();
+  else if(G.phase==="result"){ if($("actSheet").classList.contains("on")||G._afterThrow){ closeActionSheet(); G._afterThrow=false; nextQuestion(); } else goAfterResult(); }
+};
+function tickTimer(now){
+  if((G.phase==="ask"||G.phase==="fly")&&G.timerOn){
+    const sec=DIFFS[G.diff].sec, left=Math.max(0,sec-(now-G.tStart)/1000), prev=Math.ceil(G.timerLeft);
+    G.timerLeft=left; const n=Math.ceil(left);
+    $("timerBadge").textContent=String(n); $("timerBadge").classList.toggle("warn",n<=2);
+    $("timerFill").style.transform="scaleX("+(left/sec)+")";
+    if(n<=3&&n>0&&n!==prev&&n<prev) sfxTick();
+    if(left<=0) confirmCurrent();
+  }
+  requestAnimationFrame(tickTimer);
+}
+
+bindInput();  setMuted(false);
+L=drawFieldInto(svg,"g_");
+requestAnimationFrame(tickTimer);
+window.addEventListener("resize",sizeFx);
+window.addEventListener("hashchange",()=>{ if($("paidGate")&&$("paidGate").classList.contains("on")) return; loadFromHash(); });
+function bootGame(){ buildTitle(); loadFromHash(); }
+if(typeof paidIsOpen!=="function"){ bootGame(); }
+
+window.__GAME={
+  errors:()=>_errs.slice(),
+  phase:()=>G.phase,
+  state:()=>({stageIdx:G.stageIdx,pickPos:G.pickPos,tries:G.tries,phase:G.phase,sid:G.sid,pid:G.pid,i:G.i,score:G.score,results:G.results.map(r=>({sid:r.sid,id:r.id,grade:r.grade,throwGrade:r.throwGrade})),pos:G.pos[G.pid],diff:G.diff,mode:G.mode,moved:G.moved,
+    last:G._last?{grade:G._last.j.grade,pts:G._last.pts,variant:G._last.j.variant.id}:null,qlen:G.queue.length,sheet:$("actSheet").classList.contains("on")}),
+  start:(sid,pid,opts)=>{ opts=opts||{}; if(opts.diff){G.diff=opts.diff;} actx(); startRound("one",[{sid,pid}],{skipHit:!!opts.skipHit}); },
+  startAll:(sid,order,opts)=>{ opts=opts||{}; if(opts.diff)G.diff=opts.diff; const q=(order||queueFor(sid)).map(pid=>({sid,pid})); startRound("all",q,{skipHit:!!opts.skipHit}); },
+  startRandom,
+  setDiff:d=>{G.diff=d;lsSet(LS.diff,d);buildTitle()},
+  freezeTimer:()=>{G.timerOn=false;const sec=DIFFS[G.diff].sec;if(sec){G.timerLeft=sec;$("timerBadge").className="on";$("timerBadge").textContent=String(sec);$("timerBar").className="on";$("timerFill").style.transform="scaleX(1)"}},
+  dragTo:(x,y)=>{G.pos[G.pid]=[x,y];G.moved=dist([x,y],G.start)>=8;G.dragging=false;render()},
+  confirmMove,pickThrow:(id,type)=>{ if(type==="base"||(!type&&BASES[id])){G.throwPick={type:"base",id};G.targetsShow=[{pos:BASES[id],r:16,ok:true}]}else{G.throwPick={type:"player",id};G.focus=[G.pid,id]} $("bConfirm").disabled=false;render() },
+  confirmThrow,next:()=>{ if(G.phase==="result"){ if($("actSheet").classList.contains("on")||G._afterThrow){ closeActionSheet(); G._afterThrow=false; nextQuestion(); } else goAfterResult(); } },
+  showScore:p=>showScore(p), setMuted,
+   openStages, showHist, showTitle:()=>{buildTitle();show("sc-title")},
+    settings:()=>JSON.parse(JSON.stringify(COACH)),
+  importCode:t=>{const o=parseCode(t);if(o){applyCoach(o);return true}return false},
+    effVariants:(sid,pos)=>effVariants(sid,pos).map(v=>v.id),
+  judgeAt:(sid,pid,x,y,diff)=>{const j=judgeMove(sid,pid,[x,y],[9999,9999],diff||"normal");return {grade:j.grade,variant:j.variant.id}},
+  variantsOf:(sid,pid)=>SIT_BY_ID[sid].play[pid].variants.map(v=>({id:v.id,dest:v.targets[0].pos,line:v.line||null,stay:!!v.stay})),
+  judgeThrowAt:(sid,pid,pick)=>judgeThrow(sid,pid,pick,Object.fromEntries(Object.entries(SIT_BY_ID[sid].actors).map(([k,a])=>[k,a.pos]))),
+  throwVariants:(sid,pid)=>{const t=effThrow(sid,pid);return t?t.variants.map(v=>({id:v.id,answers:v.answers,bases:v.bases})):null},
+  sitIds:()=>SITUATIONS.map(s=>s.id), posOrder:()=>POS_ORDER.slice(),
+  unitsOf:sid=>queueFor(sid), typeOf:sid=>SIT_BY_ID[sid].type||"move",
+  stages:pos=>STAGES[pos].map((sid,i)=>Object.assign(stageStat(pos,i),{unlocked:stageUnlocked(pos,i)})),
+  stageIds:pos=>STAGES[pos].slice(), allStages:()=>JSON.parse(JSON.stringify(STAGES)),
+  progress:()=>loadPP(), progClear:()=>{lsDel(LS.posprog);lsDel(LS.prog);buildTitle()},
+  startStage:(p,i,o)=>startStage(p,i,o&&o.skipHit?{skipHit:true}:undefined), stageUnlocked, posStat, lockTap,
+  setUnlockAll:v=>{ if(v) COACH.u=1; else delete COACH.u; saveCoach(); buildTitle(); },
+  flyCases:sid=>SIT_BY_ID[sid].cases.map(c=>({id:c.id,answers:c.answers,eff:effVariants(sid,c.id).map(v=>v.id)})),
+  pickFly:id=>{ G.flyPick=id; G.focus=[id]; $("bConfirm").disabled=false; render(); }, confirmFly,
+  setFast:v=>{G.fast=!!v}, tapField:(x,y)=>tapAt([x,y]), unlockMsg:()=>$("unlockMsg").textContent,
+  sheet:()=>({on:$("actSheet").classList.contains("on"),next:$("bSheetNext").textContent,retry:$("bSheetRetry").textContent,sit:$("bSheetSit").textContent,prog:$("actProg").textContent}),
+  sheetNext, sheetRetry:retryThisQuestion, sheetPickSit:goPickSit,
+  startMissed, nextStageIdx,
+  scoreButtons:()=>({primary:$("bRetry").textContent,act:$("bRetry").dataset.act,missedOn:$("bMissed").classList.contains("on"),missed:$("bMissed").textContent,sit:$("bToTitle").textContent}),
+
+  histClear:()=>lsDel(LS.hist), best:()=>loadHist().best,
+  freeBuild:()=>FREE_BUILD, openLockModal, openPlanModal, closePlanModal, closeLockModal,
+    paidGateOn:()=>{const g=$("paidGate"); return !!(g&&g.classList.contains("on"));}
+
+};
+</script>
+</body>
+</html>
