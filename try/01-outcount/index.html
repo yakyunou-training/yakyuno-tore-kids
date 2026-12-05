@@ -37,15 +37,15 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #replayPath{position:absolute;right:8px;top:8px;border:0;background:#ffffffee;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 0 #0002;display:none;min-height:36px;z-index:2}
 #replayPath.on{display:block}
 #prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:80px}
-#pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line}
-#pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px}
-#pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px}
+#pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line;line-break:strict;word-break:keep-all}
+#pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px;line-break:strict;word-break:keep-all}
+#pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px;line-break:strict;word-break:keep-all}
 #pNote.on{display:block}
 #pNote .lb{display:block;font-size:11px;font-weight:800;color:#c45a00;margin-bottom:2px}
 #localBan{display:none;margin-top:8px;background:#fff3e0;border:2px solid #e09a40;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;color:#7a3e00;line-height:1.45}
 #localBan.on{display:block}
 #choices{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
-.choice{min-height:62px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;text-align:left;padding:10px 14px;line-height:1.35}
+.choice{min-height:62px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;text-align:left;padding:10px 14px;line-height:1.35;line-break:strict;word-break:keep-all}
 .choice:active{transform:translateY(2px);box-shadow:none}
 .choice.fair{background:#e7f8ec;box-shadow:0 3px 0 #8bc9a0}
 .choice.foul{background:#fff0ec;box-shadow:0 3px 0 #e0a090}
@@ -139,7 +139,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 <div id="toast"></div>
 <script>
 "use strict";
-const TRY = {"num":1,"slug":"01-outcount","level":"L1","kicker":"おためし ①","title":"アウトカウント","desc":"3こで チェンジ","blurb":"3もんだけ。やく 1ふんで おわれるよ","local":false,"qs":[{"id":"L1-1","type":"choice","field":"mini","prompt":"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？","sit":{"outs":0,"runners":[]},"choices":[{"id":"a","label":"1にん"},{"id":"b","label":"2にん"},{"id":"c","label":"3にん"}],"answer":"c","kid":"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。","adult":"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。","source":"公認野球規則 5.08(a)"},{"id":"L1-3","type":"choice","field":"mini","prompt":"いま アウトは 2こ。チェンジまで、あと なんにん？","sit":{"outs":2,"runners":[]},"choices":[{"id":"a","label":"1にん"},{"id":"b","label":"2にん"},{"id":"c","label":"3にん"}],"answer":"a","kid":"あと 1こ アウトを とると、3こに なって チェンジだよ。","adult":"公認野球規則 5.08(a)。","source":"公認野球規則 5.08(a)"},{"id":"L1-5","type":"choice","field":"mini","prompt":"2アウトで、うちあがった フライを 野手が 捕った。どうなる？","sit":{"outs":2,"runners":["2B"],"fly":true},"choices":[{"id":"a","label":"まだ 攻撃が つづく"},{"id":"b","label":"3アウトで チェンジ"},{"id":"c","label":"ランナーは その まま 走って いい"}],"answer":"b","kid":"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。","adult":"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。","source":"公認野球規則 5.09(a)(1)、5.08(a)"}],"pageTitle":"おためし ① アウトカウント｜野球脳トレーニング"};
+const TRY = {"num":1,"slug":"01-outcount","level":"L1","kicker":"おためし ①","title":"アウトカウント","desc":"3こで チェンジ","blurb":"3もんだけ。やく 1ふんで おわれるよ","local":false,"qs":[{"id":"L1-1","type":"choice","field":"mini","prompt":"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？","sit":{"outs":0,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"c","kid":"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。","adult":"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。","source":"公認野球規則 5.08(a)"},{"id":"L1-3","type":"choice","field":"mini","prompt":"いま アウトは 2こ。チェンジまで、あと なんにん？","sit":{"outs":2,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"a","kid":"あと 1こ アウトを とると、3こに なって チェンジだよ。","adult":"公認野球規則 5.08(a)。","source":"公認野球規則 5.08(a)"},{"id":"L1-5","type":"choice","field":"mini","prompt":"2アウトで、うちあがった フライを しゅびの 人が 捕った。どうなる？","sit":{"outs":2,"runners":["2B"],"fly":true},"choices":[{"id":"a","label":"まだ こうげきが つづく"},{"id":"b","label":"3アウトで チェンジ"},{"id":"c","label":"ランナーは その まま 走って いい"}],"answer":"b","kid":"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。","adult":"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。","source":"公認野球規則 5.09(a)(1)、5.08(a)"}],"pageTitle":"おためし ① アウトカウント｜野球脳トレーニング"};
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
 
 const $ = id => document.getElementById(id);
