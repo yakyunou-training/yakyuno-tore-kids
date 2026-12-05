@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>おためし ① アウトカウント｜野球脳トレーニング</title>
+<style>
+:root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:8px 10px calc(14px + env(safe-area-inset-bottom))}
+.screen{display:none;flex-direction:column;flex:1;min-height:0}
+.screen.on{display:flex}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:2px 0 8px;min-height:44px}
+.bar .icon{width:44px;height:44px;border:0;border-radius:12px;background:#fff;font-size:20px;font-weight:800;box-shadow:0 2px 0 #b9c7d4;flex:none}
+.bar .ttl{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+.barPad{width:44px;height:44px;flex:none}
+.big{min-height:60px;border:0;border-radius:16px;font-size:19px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;background:#fff;width:100%}
+.big:active{transform:translateY(2px);box-shadow:none}
+.big.yellow{background:var(--accent);box-shadow:0 4px 0 #c49a00}
+.big.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 #123a9c}
+#sc-title{text-align:center;justify-content:center;padding-bottom:24px}
+.hero{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #10243a;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #c9d4de;font-size:28px;line-height:1;touch-action:none}
+#sc-title h1{font-size:26px;margin:4px 0 0;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+#sc-title .edition{display:inline-block;margin-top:8px;font-size:15px;font-weight:800;background:var(--blue);color:#fff;border-radius:99px;padding:3px 16px;letter-spacing:.14em}
+#sc-title .lvl{margin:10px 0 0;font-size:22px;font-weight:800;letter-spacing:.04em;line-height:1.3}
+#sc-title .soon{margin:6px 0 0;font-size:13px;font-weight:700;color:#3d5167;letter-spacing:.02em;line-height:1.45}
+#progress,#scoreChip{flex:1;text-align:center;font-weight:800;font-size:16px;background:#fff;border-radius:12px;padding:8px 6px;box-shadow:0 1px 3px #0001}
+#fieldWrap{position:relative;background:#2f7d3c;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0003;line-height:0;touch-action:manipulation;display:none}
+#fieldWrap.on{display:block}
+#svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#sitTag{position:absolute;left:8px;top:8px;background:#ffffffdd;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;line-height:1.3;max-width:70%}
+#replayPath{position:absolute;right:8px;top:8px;border:0;background:#ffffffee;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 0 #0002;display:none;min-height:36px;z-index:2}
+#replayPath.on{display:block}
+#prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:80px}
+#pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line}
+#pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px}
+#pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px}
+#pNote.on{display:block}
+#pNote .lb{display:block;font-size:11px;font-weight:800;color:#c45a00;margin-bottom:2px}
+#localBan{display:none;margin-top:8px;background:#fff3e0;border:2px solid #e09a40;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:700;color:#7a3e00;line-height:1.45}
+#localBan.on{display:block}
+#choices{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.choice{min-height:62px;border:0;border-radius:16px;background:#fff;font-size:18px;font-weight:800;box-shadow:0 3px 0 #b9c7d4;width:100%;text-align:left;padding:10px 14px;line-height:1.35}
+.choice:active{transform:translateY(2px);box-shadow:none}
+.choice.fair{background:#e7f8ec;box-shadow:0 3px 0 #8bc9a0}
+.choice.foul{background:#fff0ec;box-shadow:0 3px 0 #e0a090}
+.choice.on{border:3px solid var(--blue);background:#e6eeff;box-shadow:0 3px 0 #9bb0d8;padding:7px 11px}
+.choice.ok{background:var(--good);color:#fff;box-shadow:0 3px 0 #0b5c38}
+.choice.ng{background:#fff;color:var(--bad);box-shadow:0 3px 0 #e0a0a0;outline:3px solid var(--bad);outline-offset:-3px}
+.choice:disabled{cursor:default}
+.choice.dim{opacity:.45}
+#ffRow{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#ffRow.on{display:grid}
+#ffRow .choice{text-align:center;font-size:22px}
+#actSheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:18}
+#actSheet.on{display:block}
+#actSheet .inner{max-width:520px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0003}
+#actProg{text-align:center;font-weight:800;font-size:15px;color:#3d5167;margin:0 0 8px}
+#bSheetNext{min-height:58px;border:0;border-radius:16px;background:var(--accent);color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 4px 0 #c49a00;width:100%}
+#bSheetNext:active{transform:translateY(2px);box-shadow:none}
+#sc-play.sheetOn{padding-bottom:150px}
+#scoreStars{font-size:28px;letter-spacing:2px;color:#e0a800;font-weight:800;line-height:1.2;min-height:34px}
+#sc-score{text-align:center;padding-top:8px;overflow:auto}
+#scoreActions{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(#eef3f700,#eef3f7 18px,#eef3f7);padding:18px 10px calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+#sc-score.screen.on{padding-bottom:120px}
+#sc-score .sit{font-size:14px;font-weight:700;color:#3d5167;margin:0 0 10px}
+#board{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px;margin:0 auto 12px;width:min(100%,280px)}
+#board .cell{background:#fff;border-radius:14px;padding:8px 2px;box-shadow:0 2px 0 #b9c7d4}
+#board .lb{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px}
+#board .mark{font-size:24px;font-weight:800;line-height:1.1;margin:2px 0}
+#rank{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0002;margin-bottom:12px}
+#rankName{font-size:32px;font-weight:800;line-height:1.15;margin:2px 0}
+#rankPts{font-size:20px;font-weight:800}
+#rankMsg{font-size:15px;color:#3d5167;margin-top:4px}
+.plabel{font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;font-size:13px;pointer-events:none}
+.flabel{font-weight:800;fill:#10243a;text-anchor:middle;dominant-baseline:central;font-size:11px;pointer-events:none}
+.fine{font-size:12px;color:#52667a;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#10243aee;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;display:none;z-index:30;max-width:88vw;text-align:center}
+#toast.on{display:block}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="sc-title" class="screen on">
+  <div class="hero" id="hero" aria-hidden="true">📘</div>
+  <h1>野球脳トレーニング</h1>
+  <div><span class="edition" id="tryKicker"></span></div>
+  <p class="lvl" id="tryTitle"></p>
+  <p class="soon" id="tryBlurb"></p>
+  <button id="bStart" class="big yellow" type="button" style="margin-top:20px">はじめる</button>
+  <p class="fine" style="margin-top:16px;text-align:center">公認野球規則と、全軟連（JSBB）学童部の きほんをもとに しています。</p>
+</section>
+
+<section id="sc-play" class="screen">
+  <div class="bar">
+    <button class="icon" id="bBack" type="button" aria-label="もどる">←</button>
+    <div id="progress">1 / 3</div>
+    <div id="scoreChip">0もん せいかい</div>
+    <span class="barPad" aria-hidden="true"></span>
+  </div>
+  <div id="fieldWrap">
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの図"></svg>
+    <div id="sitTag"></div>
+    <button type="button" id="replayPath">もういちど うごく</button>
+  </div>
+  <div id="localBan">大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに 確認してね。</div>
+  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <div id="choices"></div>
+  <div id="ffRow">
+    <button type="button" class="choice fair" data-ans="fair">フェア</button>
+    <button type="button" class="choice foul" data-ans="foul">ファウル</button>
+  </div>
+</section>
+
+<div id="actSheet" role="dialog" aria-label="つぎの うごき">
+  <div class="inner">
+    <div id="actProg">1 / 3</div>
+    <button id="bSheetNext" type="button">つぎのもんだい ▶</button>
+  </div>
+</div>
+
+<section id="sc-score" class="screen">
+  <div class="bar"><span class="barPad" aria-hidden="true"></span><div class="ttl">けっか</div><span class="barPad" aria-hidden="true"></span></div>
+  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div></div>
+  <p class="sit" id="scoreSit"></p>
+  <div id="board"></div>
+  <div class="stack" id="scoreActions">
+    <button id="bRetry" class="big yellow" type="button">もういちど</button>
+  </div>
+</section>
+
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+const TRY = {"num":1,"slug":"01-outcount","level":"L1","kicker":"おためし ①","title":"アウトカウント","desc":"3こで チェンジ","blurb":"3もんだけ。やく 1ふんで おわれるよ","local":false,"qs":[{"id":"L1-1","type":"choice","field":"mini","prompt":"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？","sit":{"outs":0,"runners":[]},"choices":[{"id":"a","label":"1にん"},{"id":"b","label":"2にん"},{"id":"c","label":"3にん"}],"answer":"c","kid":"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。","adult":"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。","source":"公認野球規則 5.08(a)"},{"id":"L1-3","type":"choice","field":"mini","prompt":"いま アウトは 2こ。チェンジまで、あと なんにん？","sit":{"outs":2,"runners":[]},"choices":[{"id":"a","label":"1にん"},{"id":"b","label":"2にん"},{"id":"c","label":"3にん"}],"answer":"a","kid":"あと 1こ アウトを とると、3こに なって チェンジだよ。","adult":"公認野球規則 5.08(a)。","source":"公認野球規則 5.08(a)"},{"id":"L1-5","type":"choice","field":"mini","prompt":"2アウトで、うちあがった フライを 野手が 捕った。どうなる？","sit":{"outs":2,"runners":["2B"],"fly":true},"choices":[{"id":"a","label":"まだ 攻撃が つづく"},{"id":"b","label":"3アウトで チェンジ"},{"id":"c","label":"ランナーは その まま 走って いい"}],"answer":"b","kid":"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。","adult":"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。","source":"公認野球規則 5.09(a)(1)、5.08(a)"}],"pageTitle":"おためし ① アウトカウント｜野球脳トレーニング"};
+const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent){
+  const e=document.createElementNS(NS,name);
+  for(const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+const S=([x,y])=>[x,-y], pt=p=>S(p).join(",");
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function polyLen(p){let L=0;for(let i=1;i<p.length;i++)L+=dist(p[i-1],p[i]);return L}
+function cutPath(pts,f){
+  const L=polyLen(pts)*clamp(f,0,1);let acc=0;const out=[pts[0]];
+  for(let i=1;i<pts.length;i++){const d=dist(pts[i-1],pts[i]);
+    if(acc+d>=L){const t=d?(L-acc)/d:0;out.push([pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]);return out}
+    acc+=d;out.push(pts[i]);}
+  return out;
+}
+function isFair(p){ return p[1] >= Math.abs(p[0]) - 0.8; }
+
+const G={ i:0, results:[], phase:"title", answered:false, lastOk:false };
+
+function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); G.phase=id==="sc-title"?"title":id==="sc-score"?"score":"play"; }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
+function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||"";
+  if(n){ $("pNote").innerHTML="<span class='lb'>おとな向け</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
+  else { $("pNote").textContent=""; $("pNote").classList.remove("on"); }
+}
+function qs(){ return TRY.qs||[]; }
+function curQ(){ return qs()[G.i]||null; }
+function okCount(){ return G.results.filter(r=>r&&r.ok).length; }
+function starStr(k){ k=clamp(k|0,0,3); return "★".repeat(k)+"☆".repeat(3-k); }
+
+/* ---------- field (same look as ルール編) ---------- */
+function drawFieldBase(svgEl){
+  svgEl.replaceChildren();
+  const defs=el("defs",{},svgEl);
+  const clip=el("clipPath",{id:"fairClip"},defs);
+  el("polygon",{points:[[0,0],[400,400],[-400,400]].map(pt).join(" ")},clip);
+  const g=el("g",{},svgEl);
+  el("rect",{x:-185,y:-305,width:370,height:340,fill:"#2b7a39"},g);
+  const fair=el("g",{"clip-path":"url(#fairClip)"},g);
+  el("rect",{x:-400,y:-400,width:800,height:400,fill:"#3f9a4d"},fair);
+  for(let r=330,i=0;r>20;r-=28,i++) el("circle",{cx:0,cy:0,r,fill:i%2?"#3f9a4d":"#47a455"},fair);
+  const a=Math.PI/4,R=300;
+  const arc=`M ${-R*Math.cos(a)},${-R*Math.sin(a)} A ${R} ${R} 0 0 1 ${R*Math.cos(a)},${-R*Math.sin(a)}`;
+  el("path",{d:arc,fill:"none",stroke:"#1f4f2a","stroke-width":8},g);
+  el("path",{d:arc,fill:"none",stroke:"#ffd23f","stroke-width":1.5,"stroke-dasharray":"2 5"},g);
+  const dirt="#c98f55",dirt2="#b87d44";
+  el("circle",{cx:0,cy:-64,r:96,fill:dirt,"clip-path":"url(#fairClip)"},g);
+  el("circle",{cx:0,cy:0,r:26,fill:dirt},g);
+  const k=.68,cy=63.6;
+  el("polygon",{points:[[0,cy-63.6*k],[63.6*k,cy],[0,cy+63.6*k],[-63.6*k,cy]].map(pt).join(" "),fill:"#47a455"},g);
+  for(const sx of [-1,1]) el("line",{x1:0,y1:0,x2:sx*400,y2:-400,stroke:"#fff","stroke-width":2.2},g);
+  for(const b of [BASES["1B"],BASES["2B"],BASES["3B"]]){
+    el("circle",{cx:b[0],cy:-b[1],r:15,fill:dirt2},g);
+    el("rect",{x:b[0]-6,y:-b[1]-6,width:12,height:12,fill:"#fff",stroke:"#999","stroke-width":1,transform:`rotate(45 ${b[0]} ${-b[1]})`},g);
+  }
+  el("circle",{cx:0,cy:-60.5,r:9,fill:dirt2},g);
+  el("rect",{x:-3,y:-62,width:6,height:2.4,fill:"#fff"},g);
+  el("polygon",{points:"-6,2 6,2 6,-3 0,-9 -6,-3",fill:"#fff",stroke:"#999","stroke-width":1,transform:"translate(0,6)"},g);
+  const overlay=el("g",{id:"fg"},svgEl);
+  return overlay;
+}
+function drawDot(g,p,fill,label,r){
+  r=r||11; const [x,y]=S(p);
+  el("circle",{cx:x+1.5,cy:y+2,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill,stroke:"#fff","stroke-width":2},g);
+  if(label){ const t=el("text",{x,y:y+.5,class:"plabel"},g); t.textContent=label; }
+}
+function drawBall(g,p,r){
+  r=r||6; const [x,y]=S(p);
+  el("circle",{cx:x+1,cy:y+1.4,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill:"#fff",stroke:"#333","stroke-width":1.2},g);
+  el("path",{d:`M ${x-3.2} ${y} Q ${x} ${y-3.5} ${x+3.2} ${y}`,fill:"none",stroke:"#e8452c","stroke-width":.8},g);
+  el("path",{d:`M ${x-3.2} ${y} Q ${x} ${y+3.5} ${x+3.2} ${y}`,fill:"none",stroke:"#e8452c","stroke-width":.8},g);
+}
+function labelAt(g,p,text,dy){
+  const [x,y]=S(p);
+  const bg=el("g",{},g);
+  const t=el("text",{x,y:y+(dy||18),class:"flabel"},bg);
+  t.textContent=text;
+  const tw=Math.max(64, (text.length*13)+18);
+  el("rect",{x:x-tw/2,y:y+(dy||18)-10,width:tw,height:18,rx:8,fill:"#ffffffee",stroke:"#0002"},bg);
+  bg.appendChild(t);
+}
+function countHud(g,sit){
+  if(!sit) return;
+  let parts=[];
+  if(sit.outs!=null) parts.push("アウト "+sit.outs);
+  if(sit.balls!=null||sit.strikes!=null) parts.push("B"+(sit.balls||0)+" S"+(sit.strikes||0));
+  $("sitTag").textContent=parts.join("　");
+}
+function drawSituation(sit){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  sit=sit||{};
+  countHud(g,sit);
+  const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
+  (sit.runners||[]).forEach(b=>{
+    const p=rpos[b]||BASES[b];
+    drawDot(g,p,"#e8452c","走",12);
+  });
+  if(sit.batter) drawDot(g,[-16,2],"#e8452c","打",12);
+  if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
+    const bp=sit.foulFly?[70,20]:sit.buntFly?[8,28]:[10,90];
+    drawBall(g,bp,7);
+    if(!sit.dropFly){
+      el("path",{d:`M 0,0 Q ${bp[0]/2},${-(bp[1]+40)} ${S(bp)[0]},${S(bp)[1]}`,fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
+    }
+  }
+  if(sit.ground){
+    const p=[28,36];
+    drawBall(g,p,7);
+    el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
+  }
+  if(sit.dropK||sit.bounceK){
+    drawDot(g,[0,-16],"#1d4ed8","捕",11);
+    drawBall(g,[14,-8],7);
+  }
+}
+function drawCount(sit){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  countHud(g,sit);
+  const card=el("g",{},g);
+  el("rect",{x:-78,y:-210,width:156,height:86,rx:14,fill:"#ffffffef",stroke:"#fff","stroke-width":2},card);
+  function dots(label,n,max,x,y,fill){
+    const t=el("text",{x,y:y-14,class:"flabel"},card); t.textContent=label;
+    for(let i=0;i<max;i++){
+      el("circle",{cx:x-18+i*18,cy:y+4,r:7,fill:i<n?fill:"#d5dde4",stroke:"#fff","stroke-width":1},card);
+    }
+  }
+  dots("ボール",sit.balls||0,4,-36,-168,"#1d4ed8");
+  dots("ストライク",sit.strikes||0,3,36,-168,"#e8452c");
+}
+
+let ffAnim=null;
+function drawFairFoul(ff,t){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  $("sitTag").textContent="フェアと ファウル";
+  const path=ff.path?[[0,2]].concat(ff.path[0][0]===0&&ff.path[0][1]===2?ff.path.slice(1):ff.path):null;
+  const end=ff.pos||(path?path[path.length-1]:[0,40]);
+  if(path){
+    const vis=t==null?path:cutPath(path,t);
+    const d=vis.map((p,i)=>(i?"L":"M")+" "+S(p).join(" ")).join(" ");
+    el("path",{d,fill:"none",stroke:"#fff","stroke-width":4.5,opacity:".35"},g);
+    el("path",{d,fill:"none",stroke:"#ffd23f","stroke-width":2.4,"stroke-dasharray":"5 4"},g);
+    (ff.bounce||[]).forEach(p=>{
+      const [x,y]=S(p);
+      el("circle",{cx:x,cy:y,r:7,fill:"none",stroke:"#fff","stroke-width":1.6},g);
+    });
+    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"落ちた",-16);
+  }
+  const showBall=t==null||t>=.98||!path;
+  const bp=path?(t==null?end:cutPath(path,t==null?1:t).pop()):end;
+  drawBall(g,bp,8);
+  if(showBall && ff.label) labelAt(g,end,ff.label,20);
+  if(ff.endLabel && path && showBall) labelAt(g,end,ff.endLabel,20);
+  const chips=el("g",{id:"ffChips",style:"cursor:pointer"},g);
+  function chip(cx,cy,txt,ans,fill){
+    const r=el("g",{"data-ans":ans},chips);
+    el("rect",{x:cx-40,y:cy-16,width:80,height:32,rx:12,fill,stroke:"#fff","stroke-width":2},r);
+    const te=el("text",{x:cx,y:cy+1,class:"flabel"},r); te.textContent=txt; te.setAttribute("font-size","13"); te.setAttribute("font-weight","800");
+  }
+  chip(-152,-88,"ファウル","foul","#ffd6cc");
+  chip(152,-88,"ファウル","foul","#ffd6cc");
+  chip(0,-220,"フェア","fair","#c8f0d2");
+}
+function playPath(ff,done){
+  cancelAnim();
+  if(!ff||!ff.path){ drawFairFoul(ff||{pos:[0,40]},null); if(done)done(); return; }
+  const t0=performance.now(), dur=1200;
+  function tick(now){
+    const t=clamp((now-t0)/dur,0,1);
+    drawFairFoul(ff,t);
+    if(t<1) ffAnim=requestAnimationFrame(tick);
+    else { ffAnim=0; drawFairFoul(ff,null); if(done)done(); }
+  }
+  ffAnim=requestAnimationFrame(tick);
+}
+function cancelAnim(){ if(ffAnim){cancelAnimationFrame(ffAnim);ffAnim=0;} }
+function clientToField(svgEl,cx,cy){
+  const ctm=svgEl.getScreenCTM(); if(!ctm) return null;
+  const p=svgEl.createSVGPoint();p.x=cx;p.y=cy;const sp=p.matrixTransform(ctm.inverse());
+  return [sp.x,-sp.y];
+}
+
+/* ---------- play ---------- */
+function fillMeta(){
+  $("tryKicker").textContent=TRY.kicker||"";
+  $("tryTitle").textContent=TRY.title||"";
+  $("tryBlurb").textContent=TRY.blurb||"";
+  $("board").style.setProperty("--n", String((qs().length)||3));
+}
+function showTitle(){
+  fillMeta();
+  show("sc-title");
+}
+function startTry(){
+  G.i=0; G.results=qs().map(()=>({ok:null})); G.answered=false; G.lastOk=false;
+  show("sc-play");
+  renderQ();
+}
+function renderQ(){
+  closeActionSheet(); cancelAnim();
+  const q=curQ(); if(!q) return;
+  G.phase="ask"; G.answered=false;
+  const n=qs().length;
+  $("progress").textContent=(G.i+1)+" / "+n;
+  $("scoreChip").textContent=okCount()+"もん せいかい";
+  $("localBan").classList.toggle("on",!!(TRY.local||q.local));
+  setPrompt(q.prompt,q.sub||"","");
+  const needField=q.field&&q.field!=="none";
+  $("fieldWrap").classList.toggle("on",!!needField);
+  $("replayPath").classList.remove("on");
+  if(q.type==="fairfoul"){
+    $("choices").replaceChildren();
+    $("ffRow").classList.add("on");
+    $("ffRow").querySelectorAll(".choice").forEach(b=>{ b.className="choice "+b.dataset.ans; b.disabled=false; });
+    $("replayPath").classList.toggle("on",!!(q.ff&&q.ff.path));
+    playPath(q.ff||{pos:[0,40]});
+  } else {
+    $("ffRow").classList.remove("on");
+    const box=$("choices"); box.replaceChildren();
+    (q.choices||[]).forEach(c=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="choice"; b.dataset.id=c.id;
+      b.textContent=c.label;
+      b.onclick=()=>submit(c.id);
+      box.appendChild(b);
+    });
+    if(needField){
+      if(q.field==="count") drawCount(q.sit||{});
+      else drawSituation(q.sit||{});
+    } else {
+      $("sitTag").textContent="";
+    }
+  }
+}
+function submit(ans){
+  if(G.answered||G.phase!=="ask") return;
+  const q=curQ(); if(!q) return;
+  G.answered=true; G.phase="result";
+  const ok=String(ans)===String(q.answer);
+  G.lastOk=ok;
+  G.results[G.i]={ok,ans,qid:q.id};
+  $("scoreChip").textContent=okCount()+"もん せいかい";
+  setPrompt(ok?"せいかい！":"ざんねん…", q.kid, q.adult);
+  if(q.type==="fairfoul"){
+    $("ffRow").querySelectorAll(".choice").forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.ans===q.answer) b.classList.add("ok");
+      else if(b.dataset.ans===ans && !ok) b.classList.add("ng");
+      else b.classList.add("dim");
+    });
+  } else {
+    $("choices").querySelectorAll(".choice").forEach(b=>{
+      b.disabled=true;
+      if(b.dataset.id===q.answer) b.classList.add("ok");
+      else if(b.dataset.id===ans && !ok) b.classList.add("ng");
+      else b.classList.add("dim");
+    });
+  }
+  const last=G.i>=qs().length-1;
+  $("actProg").textContent=(G.i+1)+" / "+qs().length;
+  $("bSheetNext").textContent=last?"けっかを みる ▶":"つぎのもんだい ▶";
+  clearTimeout(sheetTimer); sheetTimer=setTimeout(()=>openActionSheet(),280);
+}
+
+let sheetTimer=0;
+function openActionSheet(){ $("actSheet").classList.add("on"); $("sc-play").classList.add("sheetOn"); }
+function closeActionSheet(){ clearTimeout(sheetTimer); const sh=$("actSheet"); if(sh) sh.classList.remove("on"); const pl=$("sc-play"); if(pl) pl.classList.remove("sheetOn"); }
+function sheetNext(){
+  closeActionSheet();
+  if(G.i>=qs().length-1){ finishTry(); return; }
+  G.i++; renderQ();
+}
+function finishTry(){
+  closeActionSheet();
+  const n=qs().length||1, oks=okCount();
+  const stars = oks===n?3:oks===n-1?2:oks>=1?1:0;
+  const rk = stars===3?{name:"かんぺき！",color:"#15915a",msg:"3もん ぜんぶ せいかい！"}:
+             stars===2?{name:"よくできた！",color:"#1d4ed8",msg:"あと 1もん、おしい！"}:
+             stars===1?{name:"おしい！",color:"#c78c00",msg:"もういちど やってみよう。"}:
+                       {name:"だいじょうぶ！",color:"#d12828",msg:"せつめいを よんで もういちど やってみよう。"};
+  $("scoreStars").textContent=starStr(stars);
+  $("rankName").textContent=rk.name; $("rankName").style.color=rk.color;
+  $("rankPts").textContent=oks+" / "+n+" もん せいかい";
+  $("rankMsg").textContent=rk.msg;
+  $("scoreSit").textContent=(TRY.kicker?TRY.kicker+"  ":"")+(TRY.title||"");
+  const board=$("board"); board.replaceChildren();
+  board.style.setProperty("--n", String(n));
+  G.results.forEach((r,i)=>{
+    const d=document.createElement("div"); d.className="cell";
+    d.innerHTML="<div class='lb'></div><div class='mark'></div>";
+    d.querySelector(".lb").textContent=String(i+1);
+    d.querySelector(".mark").textContent=r&&r.ok?"◎":"×";
+    d.querySelector(".mark").style.color=(r&&r.ok)?"#15915a":"#d12828";
+    board.appendChild(d);
+  });
+  show("sc-score");
+}
+function gotoQ(i){
+  G.i=clamp(i,0,qs().length-1); G.answered=false; show("sc-play"); renderQ();
+}
+
+$("bStart").onclick=()=>startTry();
+$("bBack").onclick=()=>showTitle();
+$("bRetry").onclick=()=>startTry();
+$("bSheetNext").onclick=()=>sheetNext();
+$("replayPath").onclick=()=>{ const q=curQ(); if(q&&q.ff) playPath(q.ff); };
+$("ffRow").onclick=e=>{
+  const b=e.target.closest(".choice"); if(!b||b.disabled) return; submit(b.dataset.ans);
+};
+$("svg").addEventListener("pointerdown",e=>{
+  if(G.phase!=="ask"||G.answered) return;
+  const q=curQ(); if(!q||q.type!=="fairfoul") return;
+  const t=e.target.closest&&e.target.closest("[data-ans]");
+  if(t&&t.getAttribute("data-ans")){ submit(t.getAttribute("data-ans")); return; }
+  const p=clientToField($("svg"),e.clientX,e.clientY); if(!p) return;
+  const end=q.ff&&(q.ff.pos||(q.ff.path&&q.ff.path[q.ff.path.length-1]));
+  if(end && q.answer==="fair" && !isFair(end)) return;
+  if(end && q.answer==="foul" && isFair(end)) return;
+  if(p[1] < -20) return;
+  submit(isFair(p)?"fair":"foul");
+});
+
+showTitle();
+
+window.__TRY={
+  TRY, startTry, gotoQ, showTitle, sheetNext, finishTry, submit, renderQ,
+  answerOf:()=>{const q=curQ();return q?q.answer:null},
+  curQ, okCount, qs,
+  state:()=>({phase:G.phase,i:G.i,answered:G.answered,lastOk:G.lastOk,results:G.results.slice(),screen:[...document.querySelectorAll(".screen.on")].map(s=>s.id),sheet:$("actSheet").classList.contains("on"),ok:okCount()}),
+  errors:()=>[]
+};
+</script>
+</body>
+</html>
