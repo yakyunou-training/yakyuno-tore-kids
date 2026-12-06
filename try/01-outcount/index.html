@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>おためし ① アウトカウント｜野球脳トレーニング</title>
+<title>おためし ① アウトカウント｜やきゅうのうトレーニング</title>
 <style>
 :root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -38,6 +38,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #replayPath.on{display:block}
 #prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:80px}
 #pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line;line-break:strict;word-break:keep-all}
+#pChara{float:left;width:64px;height:64px;margin:0 10px 2px 0;display:none;object-fit:contain;-webkit-user-drag:none;pointer-events:none}
+#pChara.on{display:block}
+#prompt::after{content:"";display:block;clear:both}
+#pNote{clear:both}
+#rankChara{display:none;width:96px;height:96px;margin:0 auto 2px;object-fit:contain;pointer-events:none}
+#rankChara.on{display:block}
 #pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px;line-break:strict;word-break:keep-all}
 #pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px;line-break:strict;word-break:keep-all}
 #pNote.on{display:block}
@@ -89,12 +95,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-title" class="screen on">
   <div class="hero" id="hero" aria-hidden="true">📘</div>
-  <h1>野球脳トレーニング</h1>
+  <h1>やきゅうのうトレーニング</h1>
   <div><span class="edition" id="tryKicker"></span></div>
   <p class="lvl" id="tryTitle"></p>
   <p class="soon" id="tryBlurb"></p>
   <button id="bStart" class="big yellow" type="button" style="margin-top:20px">はじめる</button>
-  <p class="fine" style="margin-top:16px;text-align:center">公認野球規則と、全軟連（JSBB）学童部の きほんをもとに しています。</p>
+  <p class="fine" style="margin-top:16px;text-align:center">こうにん やきゅうきそくと、ぜんなんれん（JSBB）がくどうぶの きほんをもとに しています。</p>
 </section>
 
 <section id="sc-play" class="screen">
@@ -105,12 +111,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
     <span class="barPad" aria-hidden="true"></span>
   </div>
   <div id="fieldWrap">
-    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの図"></svg>
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの ず"></svg>
     <div id="sitTag"></div>
     <button type="button" id="replayPath">もういちど うごく</button>
   </div>
-  <div id="localBan">大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに 確認してね。</div>
-  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <div id="localBan">たいかいや 学年によって、このルールを つかわない（または おしえない）ことが あります。しあいの まえに かくにんしてね。</div>
+  <div id="prompt" aria-live="polite"><img id="pChara" alt="" width="64" height="64" loading="lazy" decoding="async"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
   <div id="choices"></div>
   <div id="ffRow">
     <button type="button" class="choice fair" data-ans="fair">フェア</button>
@@ -127,7 +133,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-score" class="screen">
   <div class="bar"><span class="barPad" aria-hidden="true"></span><div class="ttl">けっか</div><span class="barPad" aria-hidden="true"></span></div>
-  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div></div>
+  <div id="rank"><img id="rankChara" alt="" width="96" height="96" loading="lazy" decoding="async"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div></div>
   <p class="sit" id="scoreSit"></p>
   <div id="board"></div>
   <div class="stack" id="scoreActions">
@@ -139,7 +145,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 <div id="toast"></div>
 <script>
 "use strict";
-const TRY = {"num":1,"slug":"01-outcount","level":"L1","kicker":"おためし ①","title":"アウトカウント","desc":"3こで チェンジ","blurb":"3もんだけ。やく 1ふんで おわれるよ","local":false,"qs":[{"id":"L1-1","type":"choice","field":"mini","prompt":"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？","sit":{"outs":0,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"c","kid":"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。","adult":"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。","source":"公認野球規則 5.08(a)"},{"id":"L1-3","type":"choice","field":"mini","prompt":"いま アウトは 2こ。チェンジまで、あと なんにん？","sit":{"outs":2,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"a","kid":"あと 1こ アウトを とると、3こに なって チェンジだよ。","adult":"公認野球規則 5.08(a)。","source":"公認野球規則 5.08(a)"},{"id":"L1-5","type":"choice","field":"mini","prompt":"2アウトで、うちあがった フライを しゅびの 人が 捕った。どうなる？","sit":{"outs":2,"runners":["2B"],"fly":true},"choices":[{"id":"a","label":"まだ こうげきが つづく"},{"id":"b","label":"3アウトで チェンジ"},{"id":"c","label":"ランナーは その まま 走って いい"}],"answer":"b","kid":"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。","adult":"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。","source":"公認野球規則 5.09(a)(1)、5.08(a)"}],"pageTitle":"おためし ① アウトカウント｜野球脳トレーニング"};
+const TRY = {"num":1,"slug":"01-outcount","level":"L1","kicker":"おためし ①","title":"アウトカウント","desc":"3こで チェンジ","blurb":"3もんだけ。やく 1ふんで おわれるよ","local":false,"qs":[{"id":"L1-1","type":"choice","field":"mini","prompt":"いま アウトは 0こ。チェンジまで、あと なんにん アウトを とれば いい？","sit":{"outs":0,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"c","kid":"アウトが 3こ そろうと、こうげきと しゅびが いれかわるよ。いまは 0こ だから、あと 3こだよ。","adult":"公認野球規則 5.08(a)。3アウトでそのイニング（攻撃側）が終了する。","source":"公認野球規則 5.08(a)"},{"id":"L1-3","type":"choice","field":"mini","prompt":"いま アウトは 2こ。チェンジまで、あと なんにん？","sit":{"outs":2,"runners":[]},"choices":[{"id":"a","label":"ひとり"},{"id":"b","label":"ふたり"},{"id":"c","label":"さんにん"}],"answer":"a","kid":"あと 1こ アウトを とると、3こに なって チェンジだよ。","adult":"公認野球規則 5.08(a)。","source":"公認野球規則 5.08(a)"},{"id":"L1-5","type":"choice","field":"mini","prompt":"2アウトで、うちあがった フライを しゅびの 人が とった。どうなる？","sit":{"outs":2,"runners":["2B"],"fly":true},"choices":[{"id":"a","label":"まだ こうげきが つづく"},{"id":"b","label":"3アウトで チェンジ"},{"id":"c","label":"ランナーは その まま はしって いい"}],"answer":"b","kid":"2アウトの あとに もう 1こ アウトが ついて、3アウト。とった ときに チェンジだよ。","adult":"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。","source":"公認野球規則 5.09(a)(1)、5.08(a)"}],"pageTitle":"おためし ① アウトカウント｜やきゅうのうトレーニング"};
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
 
 const $ = id => document.getElementById(id);
@@ -167,8 +173,12 @@ const G={ i:0, results:[], phase:"title", answered:false, lastOk:false };
 
 function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); G.phase=id==="sc-title"?"title":id==="sc-score"?"score":"play"; }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
-function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||"";
-  if(n){ $("pNote").innerHTML="<span class='lb'>おとな向け</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
+const CHARA_DIR="../../chara/";
+const CHARA_ALT={greet:"ボールの こが てを ふって いるよ",correct:"ボールの こが とびあがって よろこんでいるよ",wrong:"ボールの こが、おしい、つぎ がんばろう、と いっているよ",clear:"ボールの こが トロフィーを もって よろこんでいるよ"};
+function charaShow(id,kind){ const im=$(id); if(!im) return; im.src=CHARA_DIR+"ball-"+kind+".webp"; im.alt=CHARA_ALT[kind]||""; im.classList.add("on"); }
+function charaHide(id){ const im=$(id); if(im) im.classList.remove("on"); }
+function setPrompt(m,s,n){ charaHide("pChara"); $("pMain").textContent=m||""; $("pSub").textContent=s||"";
+  if(n){ $("pNote").innerHTML="<span class='lb'>おとなむけ</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
   else { $("pNote").textContent=""; $("pNote").classList.remove("on"); }
 }
 function qs(){ return TRY.qs||[]; }
@@ -244,9 +254,9 @@ function drawSituation(sit){
   const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
   (sit.runners||[]).forEach(b=>{
     const p=rpos[b]||BASES[b];
-    drawDot(g,p,"#e8452c","走",12);
+    drawDot(g,p,"#e8452c","ラ",12);
   });
-  if(sit.batter) drawDot(g,[-16,2],"#e8452c","打",12);
+  if(sit.batter) drawDot(g,[-16,2],"#e8452c","バ",12);
   if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
     const bp=sit.foulFly?[70,20]:sit.buntFly?[8,28]:[10,90];
     drawBall(g,bp,7);
@@ -260,7 +270,7 @@ function drawSituation(sit){
     el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
   }
   if(sit.dropK||sit.bounceK){
-    drawDot(g,[0,-16],"#1d4ed8","捕",11);
+    drawDot(g,[0,-16],"#1d4ed8","キ",11);
     drawBall(g,[14,-8],7);
   }
 }
@@ -296,7 +306,7 @@ function drawFairFoul(ff,t){
       const [x,y]=S(p);
       el("circle",{cx:x,cy:y,r:7,fill:"none",stroke:"#fff","stroke-width":1.6},g);
     });
-    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"落ちた",-16);
+    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"おちた",-16);
   }
   const showBall=t==null||t>=.98||!path;
   const bp=path?(t==null?end:cutPath(path,t==null?1:t).pop()):end;
@@ -393,6 +403,7 @@ function submit(ans){
   G.results[G.i]={ok,ans,qid:q.id};
   $("scoreChip").textContent=okCount()+"もん せいかい";
   setPrompt(ok?"せいかい！":"ざんねん…", q.kid, q.adult);
+  charaShow("pChara", ok?"correct":"wrong");
   if(q.type==="fairfoul"){
     $("ffRow").querySelectorAll(".choice").forEach(b=>{
       b.disabled=true;
@@ -445,6 +456,7 @@ function finishTry(){
     d.querySelector(".mark").style.color=(r&&r.ok)?"#15915a":"#d12828";
     board.appendChild(d);
   });
+  charaShow("rankChara", stars===3?"clear":stars===2?"correct":"wrong");
   show("sc-score");
 }
 function gotoQ(i){
