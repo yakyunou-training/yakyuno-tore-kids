@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>野球脳トレーニング ルール編（少年野球）</title>
+<title>やきゅうのうトレーニング ルールへん（しょうねんやきゅう）</title>
 <style>
 :root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -49,6 +49,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #replayPath.on{display:block}
 #prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:80px}
 #pMain{font-size:20px;font-weight:800;line-height:1.4;white-space:pre-line;line-break:strict;word-break:keep-all}
+#pChara{float:left;width:64px;height:64px;margin:0 10px 2px 0;display:none;object-fit:contain;-webkit-user-drag:none;pointer-events:none}
+#pChara.on{display:block}
+#prompt::after{content:"";display:block;clear:both}
+#pNote{clear:both}
+#rankChara{display:none;width:96px;height:96px;margin:0 auto 2px;object-fit:contain;pointer-events:none}
+#rankChara.on{display:block}
 #pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px;line-break:strict;word-break:keep-all}
 #pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;background:#fff6e0;border-radius:10px;padding:8px 10px;line-break:strict;word-break:keep-all}
 #pNote.on{display:block}
@@ -113,14 +119,14 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-title" class="screen on">
   <div class="hero" id="hero" aria-hidden="true">📘</div>
-  <h1>野球脳トレーニング</h1>
-  <div><span class="edition">ルール編</span></div>
-  <p class="soon">しょうがく1ねんせいから、おうちの人と いっしょに<br>学童軟式の きほんルールを おぼえよう</p>
+  <h1>やきゅうのうトレーニング</h1>
+  <div><span class="edition">ルールへん</span></div>
+  <p class="soon">しょうがく1ねんせいから、おうちの人と いっしょに<br>がくどう なんしきの きほんルールを おぼえよう</p>
   <div id="titleStars"></div>
   <button id="bStart" class="big yellow" type="button" style="margin-top:16px">レベルを えらぶ</button>
   <div class="row2"><button id="bHist" type="button">📋 きろく</button><button id="bMute" type="button">♪ おと ON</button></div>
   <a class="homeLink" href="../">🏠 ホームへ</a>
-  <p class="fine" style="margin-top:14px;text-align:center">公認野球規則と、全軟連（JSBB）学童部の きほんをもとに しています。<br>きろくは この たんまつの中だけに ほぞんされます。</p>
+  <p class="fine" style="margin-top:14px;text-align:center">こうにん やきゅうきそくと、ぜんなんれん（JSBB）がくどうぶの きほんをもとに しています。<br>きろくは この たんまつの中だけに ほぞんされます。</p>
 </section>
 
 <section id="sc-level" class="screen">
@@ -137,12 +143,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
     <button class="icon" id="bMute2" type="button" aria-label="おと">♪</button>
   </div>
   <div id="fieldWrap">
-    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの図"></svg>
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="グラウンドの ず"></svg>
     <div id="sitTag"></div>
     <button type="button" id="replayPath">もういちど うごく</button>
   </div>
-  <div id="localBan">大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに 確認してね。</div>
-  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <div id="localBan">たいかいや 学年によって、このルールを つかわない（または おしえない）ことが あります。しあいの まえに かくにんしてね。</div>
+  <div id="prompt" aria-live="polite"><img id="pChara" alt="" width="64" height="64" loading="lazy" decoding="async"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
   <div id="choices"></div>
   <div id="ffRow">
     <button type="button" class="choice fair" data-ans="fair">フェア</button>
@@ -161,7 +167,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-score" class="screen">
   <div class="bar"><button class="icon" id="bScoreHome" type="button" aria-label="ホーム">🏠</button><div class="ttl">けっか</div><span style="width:44px;flex:none"></span></div>
-  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
+  <div id="rank"><img id="rankChara" alt="" width="96" height="96" loading="lazy" decoding="async"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
   <p class="sit" id="scoreSit"></p>
   <div id="board"></div>
   <div class="stack" id="scoreActions">
@@ -172,9 +178,9 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-hist" class="screen">
   <div class="bar"><button class="icon" id="bHistBack" type="button" aria-label="もどる">←</button><div class="ttl">きろく</div></div>
-  <div class="panel"><h3>レベルごとの 星</h3><table class="tbl" id="bestTbl"></table></div>
-  <p class="fine">きろくは この たんまつの中だけに ほぞんされます。なまえなどは あつめません。サーバーにも おくりません。守備編の きろく（bbdef）には ふれません。</p>
-  <button id="bHistClear" class="big" type="button">ルール編の きろくを けす</button>
+  <div class="panel"><h3>レベルごとの ほし</h3><table class="tbl" id="bestTbl"></table></div>
+  <p class="fine">きろくは この たんまつの中だけに ほぞんされます。なまえなどは あつめません。サーバーにも おくりません。しゅびへんの きろく（bbdef）には ふれません。</p>
+  <button id="bHistClear" class="big" type="button">ルールへんの きろくを けす</button>
 </section>
 
 </div>
@@ -185,7 +191,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 const PASS_RATE = .7;
 const LS_KEY = "bbrules.prog.v1";
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
-const LOCAL_NOTE = "大会や 学年によって、このルールを つかわない（または おしえない）ことが あります。試合の まえに、大会要項や 監督に 確認してね。";
+const LOCAL_NOTE = "たいかいや 学年によって、このルールを つかわない（または おしえない）ことが あります。しあいの まえに、たいかいの ようこうや かんとくに かくにんしてね。";
 
 const LEVELS = [
 {
@@ -217,103 +223,103 @@ const LEVELS = [
       source:"公認野球規則 5.08(a)"},
     {id:"L1-4", type:"choice", field:"none",
       prompt:"アウトが 3こ そろうと、どうなる？",
-      choices:[{id:"a",label:"試合が その 場で おわる"},{id:"b",label:"こうげきと しゅびが いれかわる（チェンジ）"},{id:"c",label:"ストライクが 0に もどるだけ"}],
+      choices:[{id:"a",label:"しあいが その ばで おわる"},{id:"b",label:"こうげきと しゅびが いれかわる（チェンジ）"},{id:"c",label:"ストライクが 0に もどるだけ"}],
       answer:"b",
-      kid:"アウトが 3こで、こうげきする チームと まもる チームが いれかわるよ。これを チェンジと いうよ。試合が すぐに 終わるわけでは ないよ。",
+      kid:"アウトが 3こで、こうげきする チームと まもる チームが いれかわるよ。これを チェンジと いうよ。しあいが すぐに おわる わけでは ないよ。",
       adult:"公認野球規則 5.08(a)。3アウトでそのイニングが終了し、攻守を交代する。試合終了は別規定（9回など）。",
       source:"公認野球規則 5.08(a)"},
     {id:"L1-5", type:"choice", field:"mini",
-      prompt:"2アウトで、うちあがった フライを しゅびの 人が 捕った。どうなる？",
+      prompt:"2アウトで、うちあがった フライを しゅびの 人が とった。どうなる？",
       sit:{outs:2, runners:["2B"], fly:true},
-      choices:[{id:"a",label:"まだ こうげきが つづく"},{id:"b",label:"3アウトで チェンジ"},{id:"c",label:"ランナーは その まま 走って いい"}],
+      choices:[{id:"a",label:"まだ こうげきが つづく"},{id:"b",label:"3アウトで チェンジ"},{id:"c",label:"ランナーは その まま はしって いい"}],
       answer:"b",
-      kid:"2アウトの あとに もう 1こ アウトが ついて、3アウト。捕った 時点で チェンジだよ。",
+      kid:"2アウトの あとに もう 1こ アウトが ついて、3アウト。とった ときに チェンジだよ。",
       adult:"飛球の正規捕球は打者アウト（5.09(a)(1)）。それが第3アウトならイニング終了（5.08(a)）。",
       source:"公認野球規則 5.09(a)(1)、5.08(a)"}
   ]
 },
 {
-  id:"L2", no:"2", title:"ストライクとボール", desc:"三振と フォアボール",
+  id:"L2", no:"2", title:"ストライクとボール", desc:"さんしんと フォアボール",
   qs:[
     {id:"L2-1", type:"choice", field:"count",
       prompt:"ストライクが 3こ になると、どうなる？",
       sit:{balls:0, strikes:3, outs:0},
-      choices:[{id:"a",label:"フォアボール"},{id:"b",label:"三振（さんしん）"},{id:"c",label:"ファウル"}],
+      choices:[{id:"a",label:"フォアボール"},{id:"b",label:"さんしん"},{id:"c",label:"ファウル"}],
       answer:"b",
-      kid:"ストライクが 3こで 三振だよ。キャッチャーが きちんと 捕れば、バッターは アウトに なるよ。",
+      kid:"ストライクが 3こで さんしんだよ。キャッチャーが きちんと とれば、バッターは アウトに なるよ。",
       adult:"定義73「ストライク」。第3ストライクを捕手が正規に捕球すれば打者アウト（5.09(a)(2)）。捕逸時は5.05(a)(2)（振り逃げはレベル8）。",
       source:"公認野球規則 定義73、5.09(a)(2)"},
     {id:"L2-2", type:"choice", field:"count",
       prompt:"ボールが 4こ になると、どうなる？",
       sit:{balls:4, strikes:0, outs:0},
-      choices:[{id:"a",label:"三振"},{id:"b",label:"フォアボール（四球）で 一塁へ"},{id:"c",label:"ファウル"}],
+      choices:[{id:"a",label:"さんしん"},{id:"b",label:"フォアボールで いちるいへ"},{id:"c",label:"ファウル"}],
       answer:"b",
-      kid:"ボールが 4こで フォアボール（四球）。バッターは アウトに ならずに 一塁へ 進めるよ。",
+      kid:"ボールが 4こで フォアボール。バッターは アウトに ならずに いちるいへ すすめるよ。",
       adult:"定義7「ベースオンボールズ（四球）」、5.05(b)(1)。打者に一塁が与えられ、フォースの走者は次塁へ進む。",
       source:"公認野球規則 定義7、5.05(b)(1)"},
     {id:"L2-3", type:"choice", field:"count",
-      prompt:"いま 0ボール 0ストライク。ストライクゾーンを 通った 球を、バッターが 見逃した。カウントは？",
+      prompt:"いま 0ボール 0ストライク。ストライクゾーンを とおった たまを、バッターが みのがした。カウントは？",
       sit:{balls:0, strikes:0, outs:0},
       choices:[{id:"a",label:"1ボール"},{id:"b",label:"1ストライク"},{id:"c",label:"ファウル"}],
       answer:"b",
-      kid:"打てる ところを 通った 球を 見逃すと、ストライクが 1こ つくよ。",
+      kid:"うてる ところを とおった たまを みのがすと、ストライクが 1こ つくよ。",
       adult:"定義73(b)。打者が打たなかった投球で、ボールの一部がストライクゾーンをインフライトで通過したものはストライク。",
       source:"公認野球規則 定義73(b)"},
     {id:"L2-4", type:"choice", field:"count",
-      prompt:"いま 3ボール 1ストライク。つぎに 投げた 球が ボール。どうなる？",
+      prompt:"いま 3ボール 1ストライク。つぎに なげた たまが ボール。どうなる？",
       sit:{balls:3, strikes:1, outs:0},
-      choices:[{id:"a",label:"4ボールで フォアボール"},{id:"b",label:"カウントは 3ボールの まま"},{id:"c",label:"三振"}],
+      choices:[{id:"a",label:"4ボールで フォアボール"},{id:"b",label:"カウントは 3ボールの まま"},{id:"c",label:"さんしん"}],
       answer:"a",
-      kid:"3ボールの つぎの ボールで 4こに なるから、フォアボールだよ。一塁へ いこう！",
+      kid:"3ボールの つぎの ボールで 4こに なるから、フォアボールだよ。いちるいへ いこう！",
       adult:"定義7、5.05(b)(1)。ボール4個で四球となり、打者は走者として一塁へ進む。",
       source:"公認野球規則 定義7、5.05(b)(1)"},
     {id:"L2-5", type:"choice", field:"count",
-      prompt:"いま 0ボール 2ストライク。バッターが 空振りして、キャッチャーは その 球を 捕った。どうなる？",
+      prompt:"いま 0ボール 2ストライク。バッターが からぶりして、キャッチャーは その たまを とった。どうなる？",
       sit:{balls:0, strikes:2, outs:0},
-      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"三振で バッターアウト"},{id:"c",label:"フォアボール"}],
+      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"さんしんで バッターアウト"},{id:"c",label:"フォアボール"}],
       answer:"b",
-      kid:"2ストライクの あとの 空振りは、3こ目の ストライク。キャッチャーが 捕ったから、バッターは アウトだよ。",
+      kid:"2ストライクの あとの からぶりは、3こ目の ストライク。キャッチャーが とったから、バッターは アウトだよ。",
       adult:"定義73(a)（空振りはストライク）。5.09(a)(2) 第3ストライクの正規捕球で打者アウト。",
       source:"公認野球規則 定義73(a)、5.09(a)(2)"}
   ]
 },
 {
-  id:"L3", no:"3", title:"フェアとファウル", desc:"どこに 落ちたら フェア？",
+  id:"L3", no:"3", title:"フェアとファウル", desc:"どこに おちたら フェア？",
   qs:[
     {id:"L3-1", type:"fairfoul", field:"fairfoul",
-      prompt:"打球が ないやの まん中で とまった。フェア？ ファウル？",
+      prompt:"ボールが ないやの まん中で とまった。フェア？ ファウル？",
       sub:"白い ラインの 上も フェアだよ。",
       ff:{pos:[0,78], label:"とまった"},
       answer:"fair",
-      kid:"ダイヤモンドの 中（フェアちいき）で とまった 打球は フェアだよ。白い ファウルラインの 上も フェア。",
+      kid:"ダイヤモンドの 中（フェアちいき）で とまった ボールは フェアだよ。白い ファウルラインの 上も フェア。",
       adult:"定義25(a) 本塁一塁間または本塁三塁間のフェア地域内に止まったもの。定義33 各ファウルラインはファウル地域に含まれない（ライン上はフェア）。",
       source:"公認野球規則 定義25(a)、定義33"},
     {id:"L3-2", type:"fairfoul", field:"fairfoul",
-      prompt:"打球が 一塁線の そと（ファウルがわ）で とまって 止まった。フェア？ ファウル？",
+      prompt:"ボールが いちるいせんの そと（ファウルがわ）で とまって とまった。フェア？ ファウル？",
       ff:{pos:[52,22], label:"とまった"},
       answer:"foul",
-      kid:"一塁と ホームの あいだで、ラインの そとに 出て とまったら ファウルだよ。",
+      kid:"いちるいと ホームの あいだで、ラインの そとに 出て とまったら ファウルだよ。",
       adult:"定義32(a) 本塁一塁間または本塁三塁間のファウル地域に止まったもの。",
       source:"公認野球規則 定義32(a)"},
     {id:"L3-3", type:"fairfoul", field:"fairfoul",
-      prompt:"ゴロが バウンドして、一塁ベースに 当たってから がいやの ほうへ いった。フェア？ ファウル？",
-      ff:{path:[[8,10],[30,34],[63.6,63.6],[88,88]], bounce:[[30,34],[63.6,63.6]], label:"ベースに 当たった", endLabel:"そのあと"},
+      prompt:"ゴロが バウンドして、いちるいベースに あたってから がいやの ほうへ いった。フェア？ ファウル？",
+      ff:{path:[[8,10],[30,34],[63.6,63.6],[88,88]], bounce:[[30,34],[63.6,63.6]], label:"ベースに あたった", endLabel:"そのあと"},
       answer:"fair",
-      kid:"一塁・二塁・三塁の ベースに 当たった 打球は、フェアだよ。ベースの 上を バウンドして こえても フェア。",
+      kid:"いちるい・にるい・さんるいの ベースに あたった ボールは、フェアだよ。ベースの 上を バウンドして こえても フェア。",
       adult:"定義25(c) 一塁、二塁または三塁に触れたもの。同(b) 一塁または三塁をバウンドしながら外野の方へ越える場合に、フェア地域に触れながら（またはその上方空間を）通過したもの。",
       source:"公認野球規則 定義25(b)(c)"},
     {id:"L3-4", type:"fairfoul", field:"fairfoul",
-      prompt:"ゴロが いちど フェアに 落ちたあと、一塁ベースの まえで ファウルがわへ ころがり 出して とまった。フェア？ ファウル？",
-      ff:{path:[[8,12],[32,48],[58,38]], land:[32,48], pos:[58,38], landLabel:"落ちた", label:"とまった"},
+      prompt:"ゴロが いちど フェアに おちた あと、いちるいベースの まえで ファウルがわへ ころがり 出して とまった。フェア？ ファウル？",
+      ff:{path:[[8,12],[32,48],[58,38]], land:[32,48], pos:[58,38], landLabel:"おちた", label:"とまった"},
       answer:"foul",
-      kid:"一塁（や 三塁）を 通る まえに、ファウルがわへ 出て とまったら ファウルだよ。最初に フェアに 落ちても 同じ。",
+      kid:"いちるい（や さんるい）を とおる まえに、ファウルがわへ 出て とまったら ファウルだよ。さいしょに フェアに おちても おなじ。",
       adult:"定義25【原注】一塁（三塁）を通過する前に、触れないでファウル地域へ転じ去った場合はファウル。定義32(a) 本塁一塁間のファウル地域に止まったもの。",
       source:"公認野球規則 定義25【原注】、定義32(a)"},
     {id:"L3-5", type:"fairfoul", field:"fairfoul",
-      prompt:"打球が 一塁を こえた がいやの フェアちいきに 最初に 落ちて、そのあと ファウルがわへ ころがった。フェア？ ファウル？",
-      ff:{path:[[20,24],[80,160],[155,125]], land:[80,160], pos:[155,125], landLabel:"最初に 落ちた", label:"ころがった"},
+      prompt:"ボールが いちるいを こえた がいやの フェアちいきに さいしょに おちて、その あと ファウルがわへ ころがった。フェア？ ファウル？",
+      ff:{path:[[20,24],[80,160],[155,125]], land:[80,160], pos:[155,125], landLabel:"さいしょに おちた", label:"ころがった"},
       answer:"fair",
-      kid:"一塁（や 三塁）を こえてから フェアに 落ちた ボールは、あとから ファウルがわへ 出ても フェアの ままだよ。",
+      kid:"いちるい（や さんるい）を こえてから フェアに おちた ボールは、あとから ファウルがわへ 出ても フェアの ままだよ。",
       adult:"定義25【原注】一塁または三塁を超えた外野のフェア地域に落ちれば、その後ファウル地域にバウンドして出てもフェアボール。",
       source:"公認野球規則 定義25【原注】、定義25(d)"}
   ]
@@ -322,7 +328,7 @@ const LEVELS = [
   id:"L4", no:"4", title:"ファウルとカウント", desc:"2ストライクの あとは？",
   qs:[
     {id:"L4-1", type:"choice", field:"count",
-      prompt:"いま 0ボール 0ストライク。バッターが ファウルを 打った（だれも 捕っていない）。カウントは？",
+      prompt:"いま 0ボール 0ストライク。バッターが ファウルを うった（だれも とっていない）。カウントは？",
       sit:{balls:0, strikes:0, outs:0},
       choices:[{id:"a",label:"0ストライクの まま"},{id:"b",label:"1ストライクに なる"},{id:"c",label:"バッターは アウト"}],
       answer:"b",
@@ -330,125 +336,125 @@ const LEVELS = [
       adult:"定義73(c) 0ストライクまたは1ストライクのとき、打者がファウルしたものはストライク。",
       source:"公認野球規則 定義73(c)"},
     {id:"L4-2", type:"choice", field:"count",
-      prompt:"いま 0ボール 1ストライク。ファウルを 打った（捕っていない）。カウントは？",
+      prompt:"いま 0ボール 1ストライク。ファウルを うった（とっていない）。カウントは？",
       sit:{balls:0, strikes:1, outs:0},
-      choices:[{id:"a",label:"1ストライクの まま"},{id:"b",label:"2ストライクに なる"},{id:"c",label:"三振で アウト"}],
+      choices:[{id:"a",label:"1ストライクの まま"},{id:"b",label:"2ストライクに なる"},{id:"c",label:"さんしんで アウト"}],
       answer:"b",
       kid:"1ストライクの ときの ファウルで、2ストライクに なるよ。",
       adult:"定義73(c)。",
       source:"公認野球規則 定義73(c)"},
     {id:"L4-3", type:"choice", field:"count",
-      prompt:"いま 0ボール 2ストライク。スイングして ファウルを 打った（捕っていない）。どうなる？",
+      prompt:"いま 0ボール 2ストライク。スイングして ファウルを うった（とっていない）。どうなる？",
       sit:{balls:0, strikes:2, outs:0},
-      choices:[{id:"a",label:"3ストライクで 三振"},{id:"b",label:"2ストライクの まま、まだ 打ける"},{id:"c",label:"フォアボール"}],
+      choices:[{id:"a",label:"3ストライクで さんしん"},{id:"b",label:"2ストライクの まま、まだ うてる"},{id:"c",label:"フォアボール"}],
       answer:"b",
-      kid:"2ストライクの あとの ふつうの ファウルでは、ストライクは ふえないよ。まだ 打ける！",
+      kid:"2ストライクの あとの ふつうの ファウルでは、ストライクは ふえないよ。まだ うてる！",
       adult:"定義73(c)は0または1ストライクのときのみ。定義73【注】普通のファウルは2ストライクの後はストライクとして数えられない。",
       source:"公認野球規則 定義73(c)および【注】"},
     {id:"L4-4", type:"choice", field:"count",
-      prompt:"いま 0ボール 2ストライク。バントしたら ファウルに なった（捕っていない）。どうなる？",
+      prompt:"いま 0ボール 2ストライク。バントしたら ファウルに なった（とっていない）。どうなる？",
       sit:{balls:0, strikes:2, outs:0},
-      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"三振で バッターアウト"},{id:"c",label:"フォアボール"}],
+      choices:[{id:"a",label:"2ストライクの まま"},{id:"b",label:"さんしんで バッターアウト"},{id:"c",label:"フォアボール"}],
       answer:"b",
-      kid:"2ストライクの あとで バントして ファウルに なったら、三振で アウトに なるよ。ふつうの スイングの ファウルとは ちがうから 気をつけて。",
+      kid:"2ストライクの あとで バントして ファウルに なったら、さんしんで アウトに なるよ。ふつうの スイングの ファウルとは ちがうから 気をつけて。",
       adult:"定義73(d)および【注】、5.09(a)(4)。バントのファウルは常にストライクに数え、2ストライク後なら打者は三振。フライとして捕えられた場合はフライアウト。",
       source:"公認野球規則 定義73(d)【注】、5.09(a)(4)"},
     {id:"L4-5", type:"choice", field:"mini",
-      prompt:"ファウルの フライを、しゅびの 人が 地上に 落ちる まえに ちゃんと 捕った。どうなる？",
+      prompt:"ファウルの フライを、しゅびの 人が じめんに おちる まえに ちゃんと とった。どうなる？",
       sit:{outs:0, runners:[], foulFly:true},
       choices:[{id:"a",label:"ファウルだから アウトに ならない"},{id:"b",label:"バッターは アウト"},{id:"c",label:"ストライクが 1こ ふえる だけ"}],
       answer:"b",
-      kid:"ファウルの フライでも、地上に 落ちる まえに 捕られたら バッターは アウトだよ。いまの ストライクの かずは かんけいないよ。",
+      kid:"ファウルの フライでも、じめんに おちる まえに とられたら バッターは アウトだよ。いまの ストライクの かずは かんけいないよ。",
       adult:"5.09(a)(1) フェア飛球またはファウル飛球（ファウルチップを除く）が野手に正規に捕らえられた場合、打者アウト。ファウルチップ（定義34）は捕球されればストライクでボールインプレイ。",
       source:"公認野球規則 5.09(a)(1)、定義34"}
   ]
 },
 {
-  id:"L5", no:"5", title:"走る・もどる", desc:"フライの ときは？",
+  id:"L5", no:"5", title:"はしる・もどる", desc:"フライの ときは？",
   qs:[
     {id:"L5-1", type:"choice", field:"mini",
-      prompt:"0アウト、ランナー二塁。フライが あがった。ランナーは いつ 走る？",
+      prompt:"0アウト、ランナー にるい。フライが あがった。ランナーは いつ はしる？",
       sit:{outs:0, runners:["2B"], fly:true},
-      choices:[{id:"a",label:"打った しゅんかんに スタート"},{id:"b",label:"捕るのを みてから（タッチアップ）"},{id:"c",label:"ずっと 走っては いけない"}],
+      choices:[{id:"a",label:"うった しゅんかんに スタート"},{id:"b",label:"とるのを みてから（タッチアップ）"},{id:"c",label:"ずっと はしっては いけない"}],
       answer:"b",
-      kid:"0アウト や 1アウトの フライでは、捕られるかも しれないよ。捕った のを 見てから、自分の 塁に 触れた まま（タッチアップして） つぎの 塁へ 走ろう。",
+      kid:"0アウト や 1アウトの フライでは、とられるかも しれないよ。とった のを 見てから、じぶんの ベースに ふれた まま（タッチアップして） つぎの ベースへ はしろう。",
       adult:"飛球が捕られた後、走者はリタッチしてから進塁する（5.09(c)(1)）。離塁してよいのは、最初の野手が飛球に触れた瞬間から（5.09(a)(1)【原注2】）。早期離塁はアピールでアウトになりうる。",
       source:"公認野球規則 5.09(c)(1)、5.09(a)(1)【原注2】"},
     {id:"L5-2", type:"choice", field:"mini",
-      prompt:"2アウト、ランナー二塁。フライが あがった。ランナーは いつ 走る？",
+      prompt:"2アウト、ランナー にるい。フライが あがった。ランナーは いつ はしる？",
       sit:{outs:2, runners:["2B"], fly:true},
-      choices:[{id:"a",label:"捕るのを みてから"},{id:"b",label:"打った しゅんかんに スタート"},{id:"c",label:"走っては いけない"}],
+      choices:[{id:"a",label:"とるのを みてから"},{id:"b",label:"うった しゅんかんに スタート"},{id:"c",label:"はしっては いけない"}],
       answer:"b",
-      kid:"2アウトでは、捕られたら その 場で チェンジ。だから 打った しゅんかんに スタートして 大丈夫だよ。",
+      kid:"2アウトでは、とられたら その ばで チェンジ。だから うった しゅんかんに スタートして だいじょうぶだよ。",
       adult:"捕球が第3アウトならイニング終了（5.08(a)、5.09(a)(1)）なので、タッチアップの必要は実質なくなる。規則が「2アウトでは必ずスタートせよ」と命じているのではなく、判断の基本。",
       source:"公認野球規則 5.08(a)、5.09(a)(1)（判断の帰結）"},
     {id:"L5-3", type:"choice", field:"mini",
-      prompt:"フライを 捕られた あと、つぎの 塁へ 行くには どうする？",
+      prompt:"フライを とられた あと、つぎの ベースへ いくには どうする？",
       sit:{outs:0, runners:["3B"], fly:true},
-      choices:[{id:"a",label:"そのまま 走って よい"},{id:"b",label:"いちど もといた 塁に もういちど ふれてから"},{id:"c",label:"しんぱんの あいずを 待つ"}],
+      choices:[{id:"a",label:"そのまま はしって よい"},{id:"b",label:"いちど もといた ベースに もういちど ふれてから"},{id:"c",label:"しんぱんの あいずを まつ"}],
       answer:"b",
-      kid:"捕られた あとに 進むときは、自分の いた 塁に もういちど 触れてから 走ろう。これを タッチアップ（リタッチ）と いうよ。",
+      kid:"とられた あとに すすむ ときは、じぶんの いた ベースに もういちど ふれてから はしろう。これを タッチアップ（リタッチ）と いうよ。",
       adult:"5.09(c)(1)。触れ直さずに進むと、守備側のアピール（走者または元の塁への触球）でアウトになりうる。審判はアピールがあるまで宣告しない。",
       source:"公認野球規則 5.09(c)(1)"},
     {id:"L5-4", type:"choice", field:"mini",
-      prompt:"0アウト、ランナー一塁。フライが あがったが、落ちて 捕られなかった。ランナーは？",
+      prompt:"0アウト、ランナー いちるい。フライが あがったが、おちて とられなかった。ランナーは？",
       sit:{outs:0, runners:["1B"], dropFly:true},
-      choices:[{id:"a",label:"塁に もどらなければ いけない"},{id:"b",label:"もどらなくても 進んで よい"},{id:"c",label:"その 場で アウト"}],
+      choices:[{id:"a",label:"ベースに もどらなければ いけない"},{id:"b",label:"もどらなくても すすんで よい"},{id:"c",label:"その ばで アウト"}],
       answer:"b",
-      kid:"捕られなかった フライは、ふつうの ヒットと おなじ。もどらなくても 進んで いいよ。ただし、捕られるかも しれない 危険は あるよ。",
+      kid:"とられなかった フライは、ふつうの ヒットと おなじ。もどらなくても すすんで いいよ。ただし、とられるかも しれない きけんは あるよ。",
       adult:"リタッチ義務は飛球が正規に捕られた場合（5.09(c)(1)）。捕球されなければ、走者は進塁してよい。",
       source:"公認野球規則 5.09(c)(1)"},
     {id:"L5-5", type:"choice", field:"mini",
-      prompt:"1アウト 三塁。がいやフライを 捕られた。三塁ランナーは？",
+      prompt:"1アウト さんるい。が いや フライを とられた。さんるいランナーは？",
       sit:{outs:1, runners:["3B"], fly:true},
-      choices:[{id:"a",label:"捕った あと、三塁に 触れてから 本塁へ 走って よい"},{id:"b",label:"走っては いけない"},{id:"c",label:"捕る まえに スタート しないと だめ"}],
+      choices:[{id:"a",label:"とった あと、さんるいに ふれてから ホームへ はしって よい"},{id:"b",label:"はしっては いけない"},{id:"c",label:"とる まえに スタート しないと だめ"}],
       answer:"a",
-      kid:"がいやフライを 捕られた あとでも、三塁に ふれてから（タッチアップして） ホームへ 走って よいよ。",
+      kid:"がいやフライを とられた あとでも、さんるいに ふれてから（タッチアップして） ホームへ はしって よいよ。",
       adult:"5.09(c)(1)、5.09(a)(1)【原注2】。スタートしてよいのは野手が最初にボールに触れた瞬間から。早すぎるとアピールでアウト。",
       source:"公認野球規則 5.09(c)(1)、5.09(a)(1)【原注2】"}
   ]
 },
 {
-  id:"L6", no:"6", title:"フォースとタッチ", desc:"踏む？ タッチする？",
+  id:"L6", no:"6", title:"フォースとタッチ", desc:"ふむ？ タッチする？",
   qs:[
     {id:"L6-1", type:"choice", field:"mini",
-      prompt:"ランナー一塁。ゴロが 飛んだ。一塁ランナーを アウトに するには？",
+      prompt:"ランナー いちるい。ゴロが とんだ。いちるいランナーを アウトに するには？",
       sit:{outs:0, runners:["1B"], ground:true},
-      choices:[{id:"a",label:"体に タッチ しないと だめ"},{id:"b",label:"ボールを 持って 二塁を 踏めば アウト"},{id:"c",label:"一塁を 踏めば ランナーも アウト"}],
+      choices:[{id:"a",label:"からだに タッチ しないと だめ"},{id:"b",label:"ボールを もって にるいを ふめば アウト"},{id:"c",label:"いちるいを ふめば ランナーも アウト"}],
       answer:"b",
-      kid:"バッターが ランナーに なったから、一塁に いた 人は 二塁へ 行かないと いけないよ。ボールを 持って 二塁を 踏めば アウト。これを フォースアウトと いうよ。タッチでも アウトに できるよ。",
+      kid:"バッターが ランナーに なったから、いちるいに いた 人は にるいへ いかないと いけないよ。ボールを もって にるいを ふめば アウト。これを フォースアウトと いうよ。タッチでも アウトに できるよ。",
       adult:"定義30「フォースプレイ」、5.09(b)(6)。フォースの状態の走者は、本人への触球または次塁への触球でアウト（フォースアウト）。",
       source:"公認野球規則 定義30、5.09(b)(6)"},
     {id:"L6-2", type:"choice", field:"mini",
-      prompt:"ランナーなし。打った バッターを 一塁で アウトに するには？",
+      prompt:"ランナーなし。うった バッターを いちるいで アウトに するには？",
       sit:{outs:0, runners:[], batter:true, ground:true},
-      choices:[{id:"a",label:"バッターの 体に タッチ しないと だめ"},{id:"b",label:"ボールを 持って 一塁を 踏めば アウト"},{id:"c",label:"ホームを 踏めば アウト"}],
+      choices:[{id:"a",label:"バッターの からだに タッチ しないと だめ"},{id:"b",label:"ボールを もって いちるいを ふめば アウト"},{id:"c",label:"ホームを ふめば アウト"}],
       answer:"b",
-      kid:"打った 人は 一塁へ 行かないと いけないよ。一塁に ボールが 先に 着けば アウト。タッチしなくても 大丈夫。",
+      kid:"うった 人は いちるいへ いかないと いけないよ。いちるいに ボールが 先に つけば アウト。タッチしなくても だいじょうぶ。",
       adult:"5.09(a)(10)。フェアボールを打った後（または第3ストライクの後）、一塁に触れる前に本人または一塁に触球されれば打者アウト。規則上の「フォースアウト」は塁上走者への5.09(b)(6)を指すが、一塁を踏んでアウトにできる点は似ている。",
       source:"公認野球規則 5.09(a)(10)"},
     {id:"L6-3", type:"choice", field:"mini",
-      prompt:"ランナー二塁だけ（一塁は 空き）。ゴロが 飛んだ。二塁ランナーを アウトに するには？",
+      prompt:"ランナー にるいだけ（いちるいは 空き）。ゴロが とんだ。にるいランナーを アウトに するには？",
       sit:{outs:0, runners:["2B"], ground:true},
-      choices:[{id:"a",label:"三塁を 踏めば アウト"},{id:"b",label:"ランナーの 体に タッチしないと だめ"},{id:"c",label:"二塁を 踏めば アウト"}],
+      choices:[{id:"a",label:"さんるいを ふめば アウト"},{id:"b",label:"ランナーの からだに タッチしないと だめ"},{id:"c",label:"にるいを ふめば アウト"}],
       answer:"b",
-      kid:"一塁が 空いている ときは、二塁の 人は かならず 三塁へ 行かなくて いいよ。だから 塁を 踏んだ だけでは アウトに ならない。タッチしないと だめだよ。",
+      kid:"いちるいが 空いている ときは、にるいの 人は かならず さんるいへ いかなくて いいよ。だから ベースを ふんだ だけでは アウトに ならない。タッチしないと だめだよ。",
       adult:"フォースは「打者が走者となったために占有権を失った」場合（定義30）。二塁のみの走者に次塁進出義務はない。離塁中の走者は触球でアウト（5.09(b)(4)）。",
       source:"公認野球規則 定義30、5.09(b)(4)"},
     {id:"L6-4", type:"choice", field:"mini",
-      prompt:"ランナー 一塁と 二塁。ゴロが 飛んだ。二塁ランナーは？",
+      prompt:"ランナー いちるいと にるい。ゴロが とんだ。にるいランナーは？",
       sit:{outs:0, runners:["1B","2B"], ground:true},
-      choices:[{id:"a",label:"その 場に いて よい"},{id:"b",label:"三塁へ 進まないといけない"},{id:"c",label:"ホームへ 走らないと だめ"}],
+      choices:[{id:"a",label:"その ばに いて よい"},{id:"b",label:"さんるいへ すすまないといけない"},{id:"c",label:"ホームへ はしらないと だめ"}],
       answer:"b",
-      kid:"うしろの 一塁ランナーも 二塁へ 来るから、二塁の 人は 三塁へ 行かないと いけないよ。ボールを 持って 三塁を 踏めば アウトに できるよ。",
+      kid:"うしろの いちるいランナーも にるいへ くるから、にるいの 人は さんるいへ いかないと いけないよ。ボールを もって さんるいを ふめば アウトに できるよ。",
       adult:"定義30、5.09(b)(6)。一・二塁（または満塁）のゴロでは先行走者にもフォースがかかる。",
       source:"公認野球規則 定義30、5.09(b)(6)"},
     {id:"L6-5", type:"choice", field:"mini",
-      prompt:"1アウトで、ランナーが ぜんぶの るいに いる（まんるい）。ファーストが、バッターを 一塁で アウトに した。二塁へ 走っている 一塁ランナーは？",
+      prompt:"1アウトで、ランナーが ぜんぶの るいに いる（まんるい）。ファーストが、バッターを いちるいで アウトに した。にるいへ はしっている いちるいランナーは？",
       sit:{outs:1, runners:["1B","2B","3B"], ground:true},
-      choices:[{id:"a",label:"まだ フォースだから、二塁を 踏めば アウト"},{id:"b",label:"もう フォースでは ないので、タッチ しないと アウトに できない"},{id:"c",label:"じどうで アウト"}],
+      choices:[{id:"a",label:"まだ フォースだから、にるいを ふめば アウト"},{id:"b",label:"もう フォースでは ないので、タッチ しないと アウトに できない"},{id:"c",label:"じどうで アウト"}],
       answer:"b",
-      kid:"バッターが 一塁で アウトに なったら、一塁ランナーは もう「必ず 二塁へ」とは 言えないよ。だから 二塁を 踏んだ だけでは アウトに ならず、体に タッチしないと だめだよ。",
+      kid:"バッターが いちるいで アウトに なったら、いちるいランナーは もう「かならず にるいへ」とは いえないよ。だから にるいを ふんだ だけでは アウトに ならず、からだに タッチしないと だめだよ。",
       adult:"定義30【原注】および5.09(b)(6)ただし書。後位の走者（ここでは打者）がアウトになるとフォースの状態は解除され、残る走者をアウトにするにはタッグが必要。",
       source:"公認野球規則 定義30【原注】、5.09(b)(6)"}
   ]
@@ -458,39 +464,39 @@ const LEVELS = [
   qs:[
     {id:"L7-1", type:"choice", field:"none",
       prompt:"インフィールドフライを しんぱんが いう のは、どんな とき？",
-      choices:[{id:"a",label:"いつでも、ないやに あがった フライ"},{id:"b",label:"0アウトか 1アウトで、ランナーが 一塁と 二塁、または ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに 捕れる フェアの フライ"},{id:"c",label:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）ときの、ないやの フライ"}],
+      choices:[{id:"a",label:"いつでも、ないやに あがった フライ"},{id:"b",label:"0アウトか 1アウトで、ランナーが いちるいと にるい、または ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フェアの フライ"},{id:"c",label:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）ときの、ないやの フライ"}],
       answer:"b",
-      kid:"0アウト または 1アウトで、ランナーが 一塁と 二塁（または ぜんぶの るい＝まんるい）に いる とき。インフィールダーが ふつうに 捕れる フェアの フライだよ。",
+      kid:"0アウト または 1アウトで、ランナーが いちるいと にるい（または ぜんぶの るい＝まんるい）に いる とき。インフィールダーが ふつうに とれる フェアの フライだよ。",
       adult:"定義「インフィールドフライ」、5.09(a)(5)。投手・捕手と、そのプレイで内野に入って守る外野手も内野手として扱う。ライナーとバントの飛球は除く。",
       source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
     {id:"L7-2", type:"choice", field:"mini",
-      prompt:"0アウト、ランナー一塁だけ。ないやに フライが あがった。インフィールドフライに なる？",
+      prompt:"0アウト、ランナー いちるいだけ。ないやに フライが あがった。インフィールドフライに なる？",
       sit:{outs:0, runners:["1B"], fly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"捕れなかったら なる"}],
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とれなかったら なる"}],
       answer:"b",
-      kid:"ランナーが 一塁 だけの ときは、インフィールドフライに ならないよ。",
+      kid:"ランナーが いちるい だけの ときは、インフィールドフライに ならないよ。",
       adult:"条件は走者一・二塁または満塁。一塁のみ、一・三塁、二・三塁は対象外。",
       source:"公認野球規則 定義「インフィールドフライ」"},
     {id:"L7-3", type:"choice", field:"mini",
-      prompt:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに 捕れる フライが あがった。インフィールドフライに なる？",
+      prompt:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フライが あがった。インフィールドフライに なる？",
       sit:{outs:2, runners:["1B","2B","3B"], fly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"しんぱんが その 場で 決める"}],
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"しんぱんが その ばで きめる"}],
       answer:"b",
-      kid:"2アウトの ときは、インフィールドフライに ならないよ。捕られたら チェンジ。",
+      kid:"2アウトの ときは、インフィールドフライに ならないよ。とられたら チェンジ。",
       adult:"定義は無死か一死に限る。二死では宣告しない。",
       source:"公認野球規則 定義「インフィールドフライ」"},
     {id:"L7-4", type:"choice", field:"mini",
-      prompt:"0アウト 一・二塁。インフィールドフライを しんぱんが いった けど、しゅびの 人が 捕れず、ボールは フェアに 落ちた。バッターは？",
+      prompt:"0アウト いちるい・にるい。インフィールドフライを しんぱんが いった けど、しゅびの 人が とれず、ボールは フェアに おちた。バッターは？",
       sit:{outs:0, runners:["1B","2B"], dropFly:true},
-      choices:[{id:"a",label:"捕れなかったから セーフ"},{id:"b",label:"バッターは アウト。その まま つづき、ランナーは 進んで よい"},{id:"c",label:"ボールが 止まって、ランナーは もどる"}],
+      choices:[{id:"a",label:"とれなかったから セーフ"},{id:"b",label:"バッターは アウト。その まま つづき、ランナーは すすんで よい"},{id:"c",label:"ボールが とまって、ランナーは もどる"}],
       answer:"b",
-      kid:"しんぱんが いったら、捕れなくても バッターは アウトだよ。でも その まま 続くから、ランナーは 自分で かんがえて 進んでも いいよ。進んだ ランナーを アウトに するには タッチしないと だめ。",
+      kid:"しんぱんが いったら、とれなくても バッターは アウトだよ。でも その まま つづくから、ランナーは じぶんで かんがえて すすんでも いいよ。すすんだ ランナーを アウトに するには タッチしないと だめ。",
       adult:"定義「インフィールドフライ」、5.09(a)(5)。ボールインプレイ。打者がアウトのためフォースは解除。捕球されなかったのでリタッチ義務はない。",
       source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
     {id:"L7-5", type:"choice", field:"mini",
-      prompt:"0アウト 一・二塁。バントした ボールが、ないやに 小さな フライに なった。インフィールドフライに なる？",
+      prompt:"0アウト いちるい・にるい。バントした ボールが、ないやに 小さな フライに なった。インフィールドフライに なる？",
       sit:{outs:0, runners:["1B","2B"], buntFly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"捕ったら なる"}],
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とったら なる"}],
       answer:"b",
       kid:"バントの フライや ライナーは、インフィールドフライに ならないよ。",
       adult:"定義「インフィールドフライ」はライナーおよびバントの飛球を除く。バントの小フライを内野手が故意に落とした場合は、別途「故意落球」の規則が問題になり得る（この問題の範囲外）。",
@@ -498,47 +504,47 @@ const LEVELS = [
   ]
 },
 {
-  id:"L8", no:"8", title:"ふりにげ", desc:"3こ目の ストライクを 捕れなかったら",
+  id:"L8", no:"8", title:"ふりにげ", desc:"3こ目の ストライクを とれなかったら",
   local:true,
   qs:[
     {id:"L8-1", type:"choice", field:"mini",
-      prompt:"ランナーなし。2ストライクから 空振りして、キャッチャーが 落とした（捕れなかった）。バッターは？",
+      prompt:"ランナーなし。2ストライクから からぶりして、キャッチャーが おとした（とれなかった）。バッターは？",
       sit:{outs:0, runners:[], dropK:true},
-      choices:[{id:"a",label:"その 場で アウト"},{id:"b",label:"一塁へ 走って よい"},{id:"c",label:"ファウル"}],
+      choices:[{id:"a",label:"その ばで アウト"},{id:"b",label:"いちるいへ はしって よい"},{id:"c",label:"ファウル"}],
       answer:"b",
-      kid:"一塁に ランナーが いなければ、3こ目の ストライクを キャッチャーが 正しく 捕れなかった とき、バッターは 一塁へ 走れるよ。これを ふつう「ふりにげ」と よぶよ。",
+      kid:"いちるいに ランナーが いなければ、3こ目の ストライクを キャッチャーが 正しく とれなかった とき、バッターは いちるいへ はしれるよ。これを ふつう「ふりにげ」と よぶよ。",
       adult:"5.05(a)(2)。俗称「振り逃げ」。打者は走者となり、一塁に触れる前に本人または一塁に触球されればアウト（5.09(a)(10)）。一部の学童大会・低学年では運用しないことがある。",
       source:"公認野球規則 5.05(a)(2)、5.09(a)(10)  ※学童大会により運用差あり"},
     {id:"L8-2", type:"choice", field:"mini",
-      prompt:"0アウト、ランナー一塁。キャッチャーが 3こ目の ストライクを 捕れなかった。バッターは？",
+      prompt:"0アウト、ランナー いちるい。キャッチャーが 3こ目の ストライクを とれなかった。バッターは？",
       sit:{outs:0, runners:["1B"], dropK:true},
-      choices:[{id:"a",label:"一塁へ 走って よい"},{id:"b",label:"バッターは アウト（ふりにげ できない）"},{id:"c",label:"みんな セーフ"}],
+      choices:[{id:"a",label:"いちるいへ はしって よい"},{id:"b",label:"バッターは アウト（ふりにげ できない）"},{id:"c",label:"みんな セーフ"}],
       answer:"b",
-      kid:"0アウト または 1アウトで、一塁に ランナーが いる ときは、キャッチャーが 落としても バッターは アウト。ふりにげは できないよ。",
+      kid:"0アウト または 1アウトで、いちるいに ランナーが いる ときは、キャッチャーが おとしても バッターは アウト。ふりにげは できないよ。",
       adult:"5.09(a)(3)。一・二塁、一・三塁、満塁でも同様（一塁に走者がいるため）。二重プレイを防ぐための規定。大会要項を確認。",
       source:"公認野球規則 5.09(a)(3)  ※学童大会により運用差あり"},
     {id:"L8-3", type:"choice", field:"mini",
-      prompt:"2アウト、ランナー一塁。キャッチャーが 3こ目の ストライクを 捕れなかった。バッターは？",
+      prompt:"2アウト、ランナー いちるい。キャッチャーが 3こ目の ストライクを とれなかった。バッターは？",
       sit:{outs:2, runners:["1B"], dropK:true},
-      choices:[{id:"a",label:"バッターは アウト"},{id:"b",label:"一塁へ 走って よい"},{id:"c",label:"試合が おわる"}],
+      choices:[{id:"a",label:"バッターは アウト"},{id:"b",label:"いちるいへ はしって よい"},{id:"c",label:"しあいが おわる"}],
       answer:"b",
-      kid:"2アウトなら、一塁に ランナーが いても ふりにげ できるよ。まんるいでも 同じ。",
+      kid:"2アウトなら、いちるいに ランナーが いても ふりにげ できるよ。まんるいでも おなじ。",
       adult:"5.05(a)(2)(B) 走者が一塁にいても2アウトのとき、捕手が第3ストライクを捕らえなければ打者は走者となる。大会要項を確認。",
       source:"公認野球規則 5.05(a)(2)  ※学童大会により運用差あり"},
     {id:"L8-4", type:"choice", field:"mini",
-      prompt:"ランナーなし。2ストライク。投げた 球が 地面に バウンドした あと、バッターが 空振りし、キャッチャーが 捕った。バッターは？",
+      prompt:"ランナーなし。2ストライク。なげた たまが じめんに バウンドした あと、バッターが からぶりし、キャッチャーが とった。バッターは？",
       sit:{outs:0, runners:[], bounceK:true},
-      choices:[{id:"a",label:"捕ったから アウト"},{id:"b",label:"正しく 捕った ことには ならないので、一塁へ 走って よい"},{id:"c",label:"ボール"}],
+      choices:[{id:"a",label:"とったから アウト"},{id:"b",label:"正しく とった ことには ならないので、いちるいへ はしって よい"},{id:"c",label:"ボール"}],
       answer:"b",
-      kid:"地面に 触れた あとの 球を 空振りしたら、キャッチャーが 捕っても「正しく 捕った」ことには ならないよ。ランナーなし（または 2アウト）なら、一塁へ 走れるよ。",
+      kid:"じめんに ふれた あとの たまを からぶりしたら、キャッチャーが とっても「正しく とった」ことには ならないよ。ランナーなし（または 2アウト）なら、いちるいへ はしれるよ。",
       adult:"5.09(a)(2)【原注】正規の捕球は、まだ地面に触れていないボールがミットに入っていること。2ストライク後に地面に触れた投球を空振りした場合、捕手がつかんでも捕球とはみなされない（5.05(a)(3)ただし書）。大会要項を確認。",
       source:"公認野球規則 5.09(a)(2)【原注】、5.05(a)(3)ただし書  ※学童大会により運用差あり"},
     {id:"L8-5", type:"choice", field:"mini",
-      prompt:"ふりにげで バッターが 一塁へ 走っている。しゅびは どう アウトに する？",
+      prompt:"ふりにげで バッターが いちるいへ はしっている。しゅびは どう アウトに する？",
       sit:{outs:0, runners:[], batter:true, dropK:true},
-      choices:[{id:"a",label:"何もしなくても アウト"},{id:"b",label:"バッターに タッチするか、ボールを 持って 一塁を 踏む"},{id:"c",label:"二塁を 踏む"}],
+      choices:[{id:"a",label:"なにもしなくても アウト"},{id:"b",label:"バッターに タッチするか、ボールを もって いちるいを ふむ"},{id:"c",label:"にるいを ふむ"}],
       answer:"b",
-      kid:"ふりにげの あとは、ふつうに 一塁へ 走る バッターと おなじ。タッチするか、一塁を 踏めば アウトだよ。",
+      kid:"ふりにげの あとは、ふつうに いちるいへ はしる バッターと おなじ。タッチするか、いちるいを ふめば アウトだよ。",
       adult:"5.09(a)(10)。第3ストライク後、一塁に触れる前に本人または一塁に触球されれば打者アウト。大会要項を確認。",
       source:"公認野球規則 5.09(a)(10)、5.05(a)(2)  ※学童大会により運用差あり"}
   ]
@@ -590,8 +596,12 @@ function setMuted(v){ if(window.__SND) __SND.silence(!!v); }
 
 function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); G.phase=id==="sc-title"?"title":id==="sc-level"?"levels":id==="sc-score"?"score":id==="sc-hist"?"hist":"play"; }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
-function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||"";
-  if(n){ $("pNote").innerHTML="<span class='lb'>おとな向け</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
+const CHARA_DIR="../chara/";
+const CHARA_ALT={greet:"ボールの こが てを ふって いるよ",correct:"ボールの こが とびあがって よろこんでいるよ",wrong:"ボールの こが、おしい、つぎ がんばろう、と いっているよ",clear:"ボールの こが トロフィーを もって よろこんでいるよ"};
+function charaShow(id,kind){ const im=$(id); if(!im) return; im.src=CHARA_DIR+"ball-"+kind+".webp"; im.alt=CHARA_ALT[kind]||""; im.classList.add("on"); }
+function charaHide(id){ const im=$(id); if(im) im.classList.remove("on"); }
+function setPrompt(m,s,n){ charaHide("pChara"); $("pMain").textContent=m||""; $("pSub").textContent=s||"";
+  if(n){ $("pNote").innerHTML="<span class='lb'>おとなむけ</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
   else { $("pNote").textContent=""; $("pNote").classList.remove("on"); }
 }
 
@@ -678,9 +688,9 @@ function drawSituation(sit){
   const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
   (sit.runners||[]).forEach(b=>{
     const p=rpos[b]||BASES[b];
-    drawDot(g,p,"#e8452c","走",12);
+    drawDot(g,p,"#e8452c","ラ",12);
   });
-  if(sit.batter) drawDot(g,[-16,2],"#e8452c","打",12);
+  if(sit.batter) drawDot(g,[-16,2],"#e8452c","バ",12);
   if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
     const bp=sit.foulFly?[70,20]:sit.buntFly?[8,28]:[10,90];
     drawBall(g,bp,7);
@@ -694,7 +704,7 @@ function drawSituation(sit){
     el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
   }
   if(sit.dropK||sit.bounceK){
-    drawDot(g,[0,-16],"#1d4ed8","捕",11);
+    drawDot(g,[0,-16],"#1d4ed8","キ",11);
     drawBall(g,[14,-8],7);
   }
 }
@@ -715,7 +725,7 @@ function drawFairFoul(ff,t){
       const [x,y]=S(p);
       el("circle",{cx:x,cy:y,r:7,fill:"none",stroke:"#fff","stroke-width":1.6},g);
     });
-    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"落ちた",-16);
+    if(ff.land && (t==null||t>.45)) labelAt(g,ff.land,ff.landLabel||"おちた",-16);
   }
   const showBall=t==null||t>=.98||!path;
   const bp=path?(t==null?end:cutPath(path,t==null?1:t).pop()):end;
@@ -762,7 +772,7 @@ function showTitle(){
 }
 function showLevels(){
   const t=totStars();
-  $("lvInfo").innerHTML="5もんちゅう <b>4もん</b> せいかいで クリア（70%）。<br>★は、クリア・ぜんぶせいかい・やりなおしなし で 最大3つ。<br>いま <b>"+t.cleared+"/"+t.total+" クリア　★"+t.stars+"</b>";
+  $("lvInfo").innerHTML="5もんちゅう <b>4もん</b> せいかいで クリア（70%）。<br>★は、クリア・ぜんぶせいかい・やりなおしなし で さいだい3つ。<br>いま <b>"+t.cleared+"/"+t.total+" クリア　★"+t.stars+"</b>";
   const box=$("lvList"); box.replaceChildren();
   LEVELS.forEach(l=>{
     const r=recOf(l.id);
@@ -848,6 +858,7 @@ function submit(ans){
   if(ok) sfxOk(); else sfxBad();
   $("scoreChip").textContent=okCount()+"もん せいかい";
   setPrompt(ok?"せいかい！":"ざんねん…", q.kid, q.adult);
+  charaShow("pChara", ok?"correct":"wrong");
   if(q.type==="fairfoul"){
     $("ffRow").querySelectorAll(".choice").forEach(b=>{
       b.disabled=true;
@@ -912,6 +923,7 @@ function finishLevel(){
     board.appendChild(d);
   });
   $("bRetry").textContent="もういちど チャレンジ";
+  charaShow("rankChara", ev.cl?"clear":"wrong");
   show("sc-score");
 }
 function showHist(){
@@ -939,7 +951,7 @@ $("bHistBack").onclick=()=>showTitle();
 $("bHistClear").onclick=()=>{
   const b=$("bHistClear");
   if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="もういちど おすと きえます";return;}
-  const mute=loadProg().mute; lsSet(LS_KEY,{v:1,st:{},mute:!!mute}); b.dataset.arm="0"; b.textContent="ルール編の きろくを けす"; showHist(); toast("きろくを けしたよ");
+  const mute=loadProg().mute; lsSet(LS_KEY,{v:1,st:{},mute:!!mute}); b.dataset.arm="0"; b.textContent="ルールへんの きろくを けす"; showHist(); toast("きろくを けしたよ");
 };
 $("bMute").onclick=()=>{ actx(); setMuted(true); };
 $("bMute2").onclick=()=>{ actx(); setMuted(true); };
