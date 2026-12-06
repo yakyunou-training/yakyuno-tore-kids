@@ -112,6 +112,17 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #toast.on{display:block}
 #titleStars{margin:8px auto 0;font-size:14px;font-weight:800;color:#8a5a00}
 .homeLink{display:block;margin:8px auto 0;border:0;background:none;color:#3d5167;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;min-height:44px;text-align:center}
+
+.progClear{display:block;margin:18px auto 6px;border:0;background:none;color:#6a7a8b;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+#eraseModal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:33;padding:16px}
+#eraseModal.on{display:flex}
+#eraseModal .box{background:#fff;border-radius:18px;padding:16px 16px 14px;width:min(92vw,360px);text-align:center;box-shadow:0 8px 28px #0004}
+#eraseModal img{display:none;width:96px;height:96px;margin:0 auto 4px;object-fit:contain;pointer-events:none}
+#eraseModal img.on{display:block}
+#eraseModal h3{margin:4px 0 8px;font-size:20px;line-height:1.35;line-break:strict;word-break:keep-all}
+#eraseModal p{margin:0 0 14px;font-size:15px;font-weight:700;line-height:1.55;color:#3d5167;line-break:strict;word-break:keep-all}
+#eraseModal .stack{margin-top:4px}
+#bEraseYes{min-height:52px;border:0;border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:#3d5167;width:100%;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -133,6 +144,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
   <div class="bar"><button class="icon" id="bLvBack" type="button" aria-label="もどる">←</button><div class="ttl">レベルを えらぶ</div></div>
   <div class="panel" id="lvInfo"></div>
   <div id="lvList"></div>
+  <button type="button" id="bProgClear" class="progClear">きろくを けす</button>
 </section>
 
 <section id="sc-play" class="screen">
@@ -184,6 +196,19 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 </section>
 
 </div>
+
+<div id="eraseModal" role="dialog" aria-modal="true" aria-labelledby="eraseTtl" aria-describedby="eraseMsg">
+  <div class="box">
+    <img id="eraseChara" alt="" width="96" height="96" loading="lazy" decoding="async">
+    <h3 id="eraseTtl">ほんとうに けす？</h3>
+    <p id="eraseMsg">ほしや クリアの きろくが きえます。あとから もどせません。</p>
+    <div class="stack">
+      <button type="button" id="bEraseNo" class="big yellow">やめる</button>
+      <button type="button" id="bEraseYes">けす</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 <script src="../snd.js"></script>
 <script>
@@ -600,6 +625,19 @@ const CHARA_DIR="../chara/";
 const CHARA_ALT={greet:"ボールの こが てを ふって いるよ",correct:"ボールの こが とびあがって よろこんでいるよ",wrong:"ボールの こが、おしい、つぎ がんばろう、と いっているよ",clear:"ボールの こが トロフィーを もって よろこんでいるよ"};
 function charaShow(id,kind){ const im=$(id); if(!im) return; im.src=CHARA_DIR+"ball-"+kind+".webp"; im.alt=CHARA_ALT[kind]||""; im.classList.add("on"); }
 function charaHide(id){ const im=$(id); if(im) im.classList.remove("on"); }
+
+function eraseModalOn(){ return $("eraseModal").classList.contains("on"); }
+function openEraseModal(){ charaShow("eraseChara","wrong"); $("eraseModal").classList.add("on"); $("bEraseNo").focus(); }
+function closeEraseModal(){ $("eraseModal").classList.remove("on"); charaHide("eraseChara"); }
+
+function eraseProgress(){
+  const mute=loadProg().mute;
+  lsSet(LS_KEY,{v:1,st:{},mute:!!mute});  // きろくだけ消す。おと の 設定は のこす
+  closeEraseModal();
+  showLevels();
+  toast("きろくを けしたよ");
+}
+
 function setPrompt(m,s,n){ charaHide("pChara"); $("pMain").textContent=m||""; $("pSub").textContent=s||"";
   if(n){ $("pNote").innerHTML="<span class='lb'>おとなむけ</span>"; $("pNote").appendChild(document.createTextNode(n)); $("pNote").classList.add("on"); }
   else { $("pNote").textContent=""; $("pNote").classList.remove("on"); }
@@ -942,6 +980,11 @@ function showHist(){
 /* events */
 $("bStart").onclick=()=>{ actx(); showLevels(); };
 $("bLvBack").onclick=()=>showTitle();
+$("bProgClear").onclick=()=>openEraseModal();
+$("bEraseNo").onclick=()=>closeEraseModal();
+$("bEraseYes").onclick=()=>eraseProgress();
+$("eraseModal").addEventListener("click",e=>{ if(e.target===$("eraseModal")) closeEraseModal(); });
+
 $("bBack").onclick=()=>{ if(G.answered){ /* stay? go levels */ } showLevels(); };
 $("bScoreHome").onclick=()=>showTitle();
 $("bToTitle").onclick=()=>showLevels();
@@ -993,6 +1036,7 @@ window.__RULES={
   answerOf:()=>{const q=curQ();return q?q.answer:null},
   curQ, evalRun,
   state:()=>({phase:G.phase,lid:G.lid,i:G.i,tries:G.tries,answered:G.answered,lastOk:G.lastOk,results:G.results.slice(),screen:[...document.querySelectorAll(".screen.on")].map(s=>s.id),sheet:$("actSheet").classList.contains("on"),ok:okCount()}),
+  openEraseModal, closeEraseModal, eraseProgress, eraseModalOn,
   clearProg:()=>{lsSet(LS_KEY,{v:1,st:{}});},
   loadProg, recOf, starStr, LS_KEY,
   errors:()=>[]
