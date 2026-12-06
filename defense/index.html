@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>野球脳トレーニング 守備編（少年野球）</title>
+<title>やきゅうのうトレーニング しゅびへん（しょうねんやきゅう）</title>
 <style>
 :root{--blue:#1d4ed8;--red:#e8452c;--ink:#10243a;--bg:#eef3f7;--card:#fff;--accent:#ffd23f;--good:#15915a;--bad:#d12828}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -94,6 +94,12 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #timerBar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left center}
 #prompt{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:0 1px 4px #0002;min-height:92px}
 #pMain{font-size:21px;font-weight:800;line-height:1.35;white-space:pre-line;line-break:strict;word-break:keep-all}
+#pChara{float:left;width:64px;height:64px;margin:0 10px 2px 0;display:none;object-fit:contain;pointer-events:none}
+#pChara.on{display:block}
+#prompt::after{content:"";display:block;clear:both}
+#pNote{clear:both}
+#rankChara{display:none;width:96px;height:96px;margin:0 auto 2px;object-fit:contain;pointer-events:none}
+#rankChara.on{display:block}
 #pSub{font-size:14px;line-height:1.5;color:#3d5167;margin-top:4px;line-break:strict;word-break:keep-all}
 #pNote{font-size:13px;font-weight:700;color:#8a5a00;margin-top:6px;display:none;line-height:1.4;line-break:strict;word-break:keep-all}
 #pNote.on{display:block}
@@ -164,9 +170,9 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-title" class="screen on">
   <div class="hero" id="hero" aria-hidden="true">⚾</div>
-  <h1>野球脳トレーニング</h1>
-  <div><span class="edition">守備編</span></div>
-  <p class="soon">走塁編 じゅんびちゅう</p>
+  <h1>やきゅうのうトレーニング</h1>
+  <div><span class="edition">しゅびへん</span></div>
+  <p class="soon">そうるいへん じゅんびちゅう</p>
   <div><span id="teamBadge">🏷 チームのルールで あそぶよ</span></div>
   <div class="lab">むずかしさ</div>
   <div id="diffRow"></div>
@@ -176,14 +182,14 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
   <button id="bRandomAll" class="big yellow" type="button" style="margin-top:8px">おまかせ<span style="display:block;font-size:12px;font-weight:700;color:#5a4700">あそべる ステージから 9もん</span></button>
   <div class="row2"><button id="bHist" type="button">📋 きろく</button><button id="bMute" type="button">♪ おと ON</button></div>
   <a class="homeLink" href="../">🏠 ホームへ</a>
-  <button type="button" id="bPlans">監督・コーチ／保護者の方へ</button>
+  <button type="button" id="bPlans">かんとく・コーチ／ほごしゃの かたへ</button>
 </section>
 
 <section id="sc-level" class="screen">
   <div class="bar"><button class="icon" id="bLvBack" type="button" aria-label="もどる">←</button><div class="ttl" id="lvTtl"></div></div>
   <div class="panel" id="lvInfo"></div>
   <div id="sitList"></div>
-  <button type="button" id="bPlans2" class="plans2">監督・コーチ／保護者の方へ</button>
+  <button type="button" id="bPlans2" class="plans2">かんとく・コーチ／ほごしゃの かたへ</button>
 </section>
 
 <section id="sc-play" class="screen">
@@ -194,13 +200,13 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
     <button class="icon" id="bMute2" type="button" aria-label="おと">♪</button>
   </div>
   <div id="fieldWrap">
-    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="守備位置の図"></svg>
+    <svg id="svg" viewBox="-185 -305 370 333" role="img" aria-label="しゅびばしょの ず"></svg>
     <canvas id="fx"></canvas>
     <div id="sitTag"></div>
     <div id="timerBadge">5</div>
   </div>
   <div id="timerBar"><i id="timerFill"></i></div>
-  <div id="prompt" aria-live="polite"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
+  <div id="prompt" aria-live="polite"><img id="pChara" alt="" width="64" height="64" loading="lazy" decoding="async"><div id="pMain"></div><div id="pSub"></div><div id="pNote"></div></div>
   <button id="bConfirm" type="button">ここ！</button>
 </section>
 
@@ -215,7 +221,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 <section id="sc-score" class="screen">
   <div class="bar"><button class="icon" id="bScoreHome" type="button" aria-label="ホーム">🏠</button><div class="ttl">けっか</div><span style="width:44px;flex:none"></span></div>
-  <div id="rank"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
+  <div id="rank"><img id="rankChara" alt="" width="96" height="96" loading="lazy" decoding="async"><div id="scoreStars"></div><div id="rankPts"></div><div id="rankName"></div><div id="rankMsg"></div><div id="bestLine"></div></div>
   <div id="unlockMsg" role="status"></div>
   <p class="sit" id="scoreSit"></p>
   <div id="board"></div>
@@ -240,33 +246,33 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 <div id="lockModal" role="dialog" aria-label="ステージ1-3から さきについて">
   <div class="box">
     <h3>ここから さきは まだ あそべないよ</h3>
-    <p style="text-align:center">ステージ 1-3 から さきは<br>監督・コーチ向けプラン か<br>保護者向けプラン で あそべるよ</p>
+    <p style="text-align:center">ステージ 1-3 から さきは<br>かんとく・コーチむけ プラン か<br>ほごしゃむけ プラン で あそべるよ</p>
     <div class="stack">
       <button type="button" class="big blue" id="bLockOk">わかった</button>
-      <button type="button" class="adult" id="bLockAdult">監督・コーチ／保護者の方へ</button>
+      <button type="button" class="adult" id="bLockAdult">かんとく・コーチ／ほごしゃの かたへ</button>
     </div>
   </div>
 </div>
-<div id="planModal" role="dialog" aria-label="監督・コーチ／保護者の方へ">
+<div id="planModal" role="dialog" aria-label="かんとく・コーチ／ほごしゃの かたへ">
   <div class="box">
-    <h3>監督・コーチ／保護者の方へ</h3>
+    <h3>かんとく・コーチ／ほごしゃの かたへ</h3>
     <div class="plan">
-      <b>監督・コーチ向けプラン</b>
+      <b>かんとく・コーチむけ プラン</b>
       <ul>
-        <li>チームの約束事設定</li>
-        <li>全ステージ解放</li>
-        <li>選手の成績</li>
-        <li>チーム配布リンク</li>
+        <li>チームの やくそくせってい</li>
+        <li>ぜんぶの ステージ かいほう</li>
+        <li>せんしゅの せいせき</li>
+        <li>チームに くばる リンク</li>
       </ul>
     </div>
     <div class="plan">
-      <b>保護者向けプラン</b>
+      <b>ほごしゃむけ プラン</b>
       <ul>
-        <li>全ステージ解放</li>
-        <li>お子さんの苦手と伸びの記録</li>
+        <li>ぜんぶの ステージ かいほう</li>
+        <li>お子さんの にがてと のびの きろく</li>
       </ul>
     </div>
-    <p class="note">有料プランは準備中です。<br>最新情報は X の <a href="https://x.com/Yakyuno_tore" target="_blank" rel="noopener">@Yakyuno_tore</a> を<br>フォロー＆通知ONでお待ちください</p>
+    <p class="note">ゆうりょうプランは じゅんびちゅうです。<br>さいしんの じょうほうは X の <a href="https://x.com/Yakyuno_tore" target="_blank" rel="noopener">@Yakyuno_tore</a> を<br>フォロー＆ つうちONで おまちください</p>
     <div class="stack"><button type="button" class="big" id="bPlanOk">とじる</button></div>
   </div>
 </div>
@@ -300,146 +306,146 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
 const POS_ORDER = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
-const POS_INFO = { P:["投","ピッチャー"], C:["捕","キャッチャー"], "1B":["一","ファースト"], "2B":["二","セカンド"], "3B":["三","サード"],
-                   SS:["遊","ショート"], LF:["左","レフト"], CF:["中","センター"], RF:["右","ライト"] };
+const POS_INFO = { P:["ピ","ピッチャー"], C:["キ","キャッチャー"], "1B":["一","ファースト"], "2B":["二","セカンド"], "3B":["三","サード"],
+                   SS:["シ","ショート"], LF:["左","レフト"], CF:["中","センター"], RF:["右","ライト"] };
 const BASE_POS = { P:[0,60], C:[0,-14], "1B":[58,88], "2B":[28,112], "3B":[-60,90], SS:[-30,112], LF:[-125,230], CF:[0,265], RF:[125,230] };
 function actors(over, extra){
   const a={}; over=over||{};
   POS_ORDER.forEach(id=>{ a[id]={label:POS_INFO[id][0], name:POS_INFO[id][1], team:"d", pos:(over[id]||BASE_POS[id]).slice()}; });
-  a.R={label:"走",name:"バッターランナー",team:"r",pos:[-14,0]};
+  a.R={label:"ラ",name:"バッターランナー",team:"r",pos:[-14,0]};
   return Object.assign(a, extra||{});
 }
-const R1 = { R1:{label:"走",name:"ランナー",team:"r",pos:[68,60]} };
+const R1 = { R1:{label:"ラ",name:"ランナー",team:"r",pos:[68,60]} };
 const ONE = (id,label,tx,extra)=>Object.assign({id,label,targets:tx},extra||{});
 function actorsNR(over){ const a=actors(over); delete a.R; return a; }   // 打者走者なし（ていいち・フライ用）
 
 const SITUATIONS = [
 {
- id:"s1", no:"①", title:"ランナーなし レフト前ヒット", shortTitle:"レフト前ヒット", desc:"ランナーなし・0アウト",
+ id:"s1", no:"①", title:"ランナーなし レフトまえヒット", shortTitle:"レフトまえヒット", desc:"ランナーなし・0アウト",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[-88,186]],arc:.9}, helpers:[{unless:["LF"],moves:{LF:[[-95,190]]}}] },
  play:{
-  P:{ why:"ピッチャーは 二塁のうしろへバックアップするよ。",
-      variants:[ ONE("backup2b","二塁のうしろへバックアップ",[{pos:[31,95],r:28}]), ONE("mound","マウンドで待つ",[{pos:[0,60],r:24}],{stay:true}) ] },
-  C:{ why:"キャッチャーは まず一塁側へ。抜けたら 本塁にもどるよ。",
-      variants:[ ONE("home","本塁にもどる（のこる）",[{pos:[0,-14],r:24}],{stay:true}), ONE("first","一塁側へ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
-  "1B":{ why:"ファーストは 一塁をおさえて、回ってくるランナーを見るよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
-  "2B":{ why:"セカンドは 二塁ベースに入って、ボールを受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
-  "3B":{ why:"サードは 三塁ベースをおさえて、塁を空けないよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"ショートは 中継に入って、レフトの送球を 二塁へつなぐよ。",
-      variants:[ ONE("cut","中継（レフトと二塁の線の上）",[{pos:[-47,156],r:34}],{line:{a:[-88,186],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁のセカンドへつなごう。",
-        variants:[ {id:"2b",label:"二塁へ",answers:["2B"],bases:["2B"]} ] } },
-  LF:{ why:"レフトは 前に出て、ボールをしっかりとるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継のショートへ、低く強くなげよう。",
-        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]}, {id:"direct",label:"二塁へ直接（ランナーが見えない時）",answers:["2B"],bases:["2B"]} ] } },
+  P:{ why:"ピッチャーは にるいの うしろへ バックアップするよ。",
+      variants:[ ONE("backup2b","にるいの うしろへ バックアップ",[{pos:[31,95],r:28}]), ONE("mound","マウンドで まつ",[{pos:[0,60],r:24}],{stay:true}) ] },
+  C:{ why:"キャッチャーは まず いちるいがわへ。ぬけたら ホームに もどるよ。",
+      variants:[ ONE("home","ホームに もどる（のこる）",[{pos:[0,-14],r:24}],{stay:true}), ONE("first","いちるいがわへ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
+  "1B":{ why:"ファーストは いちるいを おさえて、まわってくる ランナーを 見るよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは にるいベースに 入って、ボールを うけるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは さんるいベースを おさえて、ベースを 空けないよ。", variants:[ ONE("cover","さんるいベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは ちゅうけいに 入って、レフトの スローを にるいへ つなぐよ。",
+      variants:[ ONE("cut","ちゅうけい（レフトと にるいの せんの 上）",[{pos:[-47,156],r:34}],{line:{a:[-88,186],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいしたら、にるいの セカンドへ つなごう。",
+        variants:[ {id:"2b",label:"にるいへ",answers:["2B"],bases:["2B"]} ] } },
+  LF:{ why:"レフトは まえに 出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいの ショートへ、ひくく つよく なげよう。",
+        variants:[ {id:"cut",label:"ショート（ちゅうけい）へ",answers:["SS"],bases:[]}, {id:"direct",label:"にるいへ ちょくせつ（ランナーが 見えない とき）",answers:["2B"],bases:["2B"]} ] } },
   CF:{ why:"センターは レフトのうしろへバックアップするよ。", variants:[ ONE("backup","レフトのうしろ",[{pos:[-100,226],r:36}]) ] },
-  RF:{ why:"ライトは 二塁のうしろへ寄って、送球に備えるよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[48,158],r:40}]) ] }
+  RF:{ why:"ライトは にるいの うしろへ よって、スローに そなえるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[48,158],r:40}]) ] }
  }
 },
 {
- id:"s2", no:"②", title:"ランナーなし ライト前ヒット", shortTitle:"ライト前ヒット", desc:"ランナーなし・0アウト",
+ id:"s2", no:"②", title:"ランナーなし ライトまえヒット", shortTitle:"ライトまえヒット", desc:"ランナーなし・0アウト",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[88,186]],arc:.9}, helpers:[{unless:["RF"],moves:{RF:[[95,190]]}}] },
  play:{
-  P:{ why:"ピッチャーは 二塁のうしろへバックアップ。ファーストが戻れない時は 一塁のカバーへ。",
-      variants:[ ONE("backup2b","二塁のうしろへバックアップ",[{pos:[-31,95],r:28}]), ONE("cover1b","一塁のカバーへ（ファーストが戻れない時）",[{pos:[66,84],r:26}]) ] },
-  C:{ why:"キャッチャーは 一塁のバックアップへ。抜けたら 本塁にもどるよ。",
-      variants:[ ONE("first","一塁のバックアップ",[{pos:[22,-2],r:26}]), ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
-  "1B":{ why:"ファーストは 打球を追ったあと、一塁ベースに入るよ。ランナーとぶつからないように。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
-  "2B":{ why:"セカンドは 中継に入って、ライトの送球を 二塁へつなぐよ。",
-      variants:[ ONE("cut","中継（ライトと二塁の線の上）",[{pos:[47,156],r:34}],{line:{a:[95,190],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁に入ったショートへつなごう。",
-        variants:[ {id:"ss",label:"二塁のショートへ",answers:["SS"],bases:["2B"]} ] } },
-  "3B":{ why:"サードは 三塁にもどるよ。二塁への送球に備えて うしろへ回るチームもあるよ。",
-      variants:[ ONE("cover3b","三塁ベースにもどる",[{pos:[-50,67],r:28}]), ONE("backup2b","二塁送球のバックアップ",[{pos:[-30,104],r:28}]) ] },
-  SS:{ why:"ショートは 二塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 二塁へのボールに備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[-48,158],r:42}]) ] },
+  P:{ why:"ピッチャーは にるいの うしろへ バックアップ。ファーストが もどれない ときは いちるいの カバーへ。",
+      variants:[ ONE("backup2b","にるいの うしろへ バックアップ",[{pos:[-31,95],r:28}]), ONE("cover1b","いちるいの カバーへ（ファーストが もどれない とき）",[{pos:[66,84],r:26}]) ] },
+  C:{ why:"キャッチャーは いちるいの バックアップへ。ぬけたら ホームに もどるよ。",
+      variants:[ ONE("first","いちるいの バックアップ",[{pos:[22,-2],r:26}]), ONE("home","ホームに もどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは ボールを おった あと、いちるいベースに 入るよ。ランナーと ぶつからない ように。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは ちゅうけいに 入って、ライトの スローを にるいへ つなぐよ。",
+      variants:[ ONE("cut","ちゅうけい（ライトと にるいの せんの 上）",[{pos:[47,156],r:34}],{line:{a:[95,190],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいしたら、にるいに 入った ショートへ つなごう。",
+        variants:[ {id:"ss",label:"にるいの ショートへ",answers:["SS"],bases:["2B"]} ] } },
+  "3B":{ why:"サードは さんるいに もどるよ。にるいへの スローに そなえて うしろへ まわる チームも あるよ。",
+      variants:[ ONE("cover3b","さんるいベースに もどる",[{pos:[-50,67],r:28}]), ONE("backup2b","にるいスローの バックアップ",[{pos:[-30,104],r:28}]) ] },
+  SS:{ why:"ショートは にるいベースに 入って、スローを うけるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは にるいへの ボールに そなえて、にるいの うしろへ よるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[-48,158],r:42}]) ] },
   CF:{ why:"センターは ライトのうしろへバックアップするよ。", variants:[ ONE("backup","ライトのうしろ",[{pos:[100,226],r:36}]) ] },
-  RF:{ why:"ライトは 前に出て、ボールをしっかりとるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継のセカンドへ、低く強くなげよう。",
-        variants:[ {id:"cut",label:"セカンド（中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"二塁へ直接（ランナーが見えない時）",answers:["SS"],bases:["2B"]} ] } }
+  RF:{ why:"ライトは まえに 出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいの セカンドへ、ひくく つよく なげよう。",
+        variants:[ {id:"cut",label:"セカンド（ちゅうけい）へ",answers:["2B"],bases:[]}, {id:"direct",label:"にるいへ ちょくせつ（ランナーが 見えない とき）",answers:["SS"],bases:["2B"]} ] } }
  }
 },
 {
- id:"s3", no:"③", title:"ランナー一塁 レフト前ヒット", shortTitle:"一塁ランナー・レフト前", desc:"ランナー一塁・0アウト（三塁へ送球）",
+ id:"s3", no:"③", title:"ランナー いちるい レフトまえヒット", shortTitle:"いちるいランナー・レフトまえ", desc:"ランナー いちるい・0アウト（さんるいへ スロー）",
  actors: actors(null, R1),
  ball:{pos:[0,2]},
  hit:{ dur:1.5, moves:{R:[[32,32]], R1:[[0,127],[-14,136]]}, ball:{path:[[-88,186]],arc:.9}, helpers:[{unless:["LF"],moves:{LF:[[-95,190]]}}] },
  play:{
-  P:{ why:"ピッチャーは レフトからの三塁送球が悪送球になる時に備えて、三塁のうしろへ行くよ。",
-      variants:[ ONE("back3b","三塁のうしろ（悪送球に備える）",[{pos:[-85,40],r:36}]) ] },
-  C:{ why:"キャッチャーは 本塁にもどる（または本塁の前で指示）。一塁側へ行くチームもあるよ。",
-      variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}), ONE("front","本塁の前で指示を出す",[{pos:[0,22],r:24}]), ONE("first","一塁側へ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
-  "1B":{ why:"ファーストは 一塁へ。バッターランナーとぶつからない場所で 送球に備えるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
-  "2B":{ why:"セカンドは 二塁ベースに入るよ。ランナーが大きく回った時の送球に備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
-  "3B":{ why:"サードは 三塁ベースに入って、三塁への送球を受けるよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"ショートは 中継に入るよ。レフトと「三塁」を結ぶ線の上だよ。二塁じゃないよ！",
-      variants:[ ONE("cut","中継（レフトと三塁の線の上）",[{pos:[-79,127],r:30}],{line:{a:[-95,190],b:[-63.6,63.6],r:22,t0:.3,t1:.75}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ランナーは三塁へ向かっているよ。三塁のサードへつなごう。",
-        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
-  LF:{ why:"レフトは 前に出て、ボールをしっかりとるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"三塁へ向かうランナーを止めよう。ショートの中継へ。",
-        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]}, {id:"direct",label:"三塁へ直接（ランナーが見えない時）",answers:["3B"],bases:["3B"]} ] } },
+  P:{ why:"ピッチャーは レフトからの さんるいスローが なげそこないに なる ときに そなえて、さんるいの うしろへ いくよ。",
+      variants:[ ONE("back3b","さんるいの うしろ（なげそこないに そなえる）",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは ホームに もどる（または ホームの まえで しじ）。いちるいがわへ いく チームも あるよ。",
+      variants:[ ONE("home","ホームに もどる",[{pos:[0,-14],r:24}],{stay:true}), ONE("front","ホームの まえで おしえる",[{pos:[0,22],r:24}]), ONE("first","いちるいがわへ（バックアップ）",[{pos:[22,-2],r:26}]) ] },
+  "1B":{ why:"ファーストは いちるいへ。バッターランナーと ぶつからない ばしょで スローに そなえるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは にるいベースに 入るよ。ランナーが 大きく まわった ときの スローに そなえるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは さんるいベースに 入って、さんるいへの スローを うけるよ。", variants:[ ONE("cover","さんるいベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは ちゅうけいに 入るよ。レフトと「さんるい」を むすぶ せんの 上だよ。にるいじゃ ないよ！",
+      variants:[ ONE("cut","ちゅうけい（レフトと さんるいの せんの 上）",[{pos:[-79,127],r:30}],{line:{a:[-95,190],b:[-63.6,63.6],r:22,t0:.3,t1:.75}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ランナーは さんるいへ むかっているよ。さんるいの サードへ つなごう。",
+        variants:[ {id:"3b",label:"さんるいへ",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"レフトは まえに 出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-95,190],r:32},{pos:[-88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"さんるいへ むかう ランナーを とめよう。ショートの ちゅうけいへ。",
+        variants:[ {id:"cut",label:"ショート（ちゅうけい）へ",answers:["SS"],bases:[]}, {id:"direct",label:"さんるいへ ちょくせつ（ランナーが 見えない とき）",answers:["3B"],bases:["3B"]} ] } },
   CF:{ why:"センターは レフトのうしろへバックアップするよ。", variants:[ ONE("backup","レフトのうしろ",[{pos:[-100,226],r:36}]) ] },
-  RF:{ why:"ライトは 二塁へのボールに備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[48,158],r:40}]) ] }
+  RF:{ why:"ライトは にるいへの ボールに そなえて、にるいの うしろへ よるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[48,158],r:40}]) ] }
  }
 },
 {
- id:"s4", no:"④", title:"左中間を破る二塁打（ダブルカット）", shortTitle:"左中間・ダブルカット", desc:"ランナーなし・三塁へ中継ふたり",
+ id:"s4", no:"④", title:"レフトと センターの あいだを やぶる ツーベース（ダブルカット）", shortTitle:"レフトと センターの あいだ・ダブルカット", desc:"ランナーなし・さんるいへ ちゅうけい ふたり",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.9, moves:{R:[[63.6,63.6],[36,100]]}, ball:{path:[[-52,226]],arc:1.4},
        helpers:[{unless:["LF","CF"],moves:{CF:[[-60,232]],LF:[[-98,240]]}}] },
  play:{
-  P:{ why:"ピッチャーは 三塁送球のバックアップに行くよ。三塁のうしろだよ。", variants:[ ONE("back3b","三塁のうしろ",[{pos:[-85,40],r:36}]) ] },
-  C:{ why:"キャッチャーは 本塁の前に出て、みんなに声で指示するよ。", variants:[ ONE("front","本塁の前で指示を出す",[{pos:[0,24],r:26}]) ] },
-  "1B":{ why:"ファーストは バッターが一塁をふんだのを見てから、二塁のほうへ向かうよ。", variants:[ ONE("follow","二塁のほうへ（ランナーのあとを追う）",[{pos:[6,118],r:30}]) ] },
-  "2B":{ why:"セカンドは ふたりめの中継。ショートとサードの間に入るよ。",
-      variants:[ ONE("cut2","ふたりめの中継（ショートと三塁の間）",[{pos:[-62,122],r:32}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.5,t1:.82}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ふたりめの中継は、三塁のサードへつなぐよ。",
-        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
-  "3B":{ why:"サードは 三塁ベースにもどって、送球を受けるよ。中継の位置の指示も出すよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"ショートは ひとりめの中継。アウトフィールダーに近いほうで、三塁との線の上に入るよ。",
-      variants:[ ONE("cut1","ひとりめの中継（アウトフィールダーの近く）",[{pos:[-62,185],r:34}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.15,t1:.5}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ひとりめの中継は、ふたりめのセカンドへつなぐよ。",
-        variants:[ {id:"2nd",label:"セカンド（ふたりめの中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"三塁へ直接（サードの指示で）",answers:["3B"],bases:["3B"]} ] } },
-  LF:{ why:"先に着いたほうが 打球をとるよ。とらないほうは 声で送球先を伝えるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：声で送球先を伝える",[{pos:[-98,238],r:40}],{noThrow:true}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく 低く、中継のショートへ。",
-        variants:[ {id:"cut",label:"ショート（ひとりめの中継）へ",answers:["SS"],bases:[]} ] } },
-  CF:{ why:"先に着いたほうが 打球をとるよ。とらないほうは 声で送球先を伝えるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：声で送球先を伝える",[{pos:[-24,250],r:38}],{noThrow:true}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく 低く、中継のショートへ。",
-        variants:[ {id:"cut",label:"ショート（ひとりめの中継）へ",answers:["SS"],bases:[]} ] } },
-  RF:{ why:"ライトは 二塁への送球に備えて、二塁のうしろへ寄るよ。", variants:[ ONE("backup","二塁のうしろへ寄る",[{pos:[40,150],r:42}]) ] }
+  P:{ why:"ピッチャーは さんるいスローの バックアップに いくよ。さんるいの うしろだよ。", variants:[ ONE("back3b","さんるいの うしろ",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは ホームの まえに 出て、みんなに こえで おしえるよ。", variants:[ ONE("front","ホームの まえで おしえる",[{pos:[0,24],r:26}]) ] },
+  "1B":{ why:"ファーストは バッターが いちるいを ふんだのを 見てから、にるいの ほうへ むかうよ。", variants:[ ONE("follow","にるいの ほうへ（ランナーの あとを おう）",[{pos:[6,118],r:30}]) ] },
+  "2B":{ why:"セカンドは ふたりめの ちゅうけい。ショートと サードの あいだに 入るよ。",
+      variants:[ ONE("cut2","ふたりめの ちゅうけい（ショートと さんるいの あいだ）",[{pos:[-62,122],r:32}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.5,t1:.82}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ふたりめの ちゅうけいは、さんるいの サードへ つなぐよ。",
+        variants:[ {id:"3b",label:"さんるいへ",answers:["3B"],bases:["3B"]} ] } },
+  "3B":{ why:"サードは さんるいベースに もどって、スローを うけるよ。ちゅうけいの ばしょの しじも 出すよ。", variants:[ ONE("cover","さんるいベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは ひとりめの ちゅうけい。アウトフィールダーに ちかい ほうで、さんるいとの せんの 上に 入るよ。",
+      variants:[ ONE("cut1","ひとりめの ちゅうけい（アウトフィールダーの ちかく）",[{pos:[-62,185],r:34}],{line:{a:[-60,232],b:[-63.6,63.6],r:22,t0:.15,t1:.5}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ひとりめの ちゅうけいは、ふたりめの セカンドへ つなぐよ。",
+        variants:[ {id:"2nd",label:"セカンド（ふたりめの ちゅうけい）へ",answers:["2B"],bases:[]}, {id:"direct",label:"さんるいへ ちょくせつ（サードの しじで）",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"先に ついた ほうが ボールを とるよ。とらない ほうは こえで なげる さきを つたえるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：こえで なげる さきを つたえる",[{pos:[-98,238],r:40}],{noThrow:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく ひくく、ちゅうけいの ショートへ。",
+        variants:[ {id:"cut",label:"ショート（ひとりめの ちゅうけい）へ",answers:["SS"],bases:[]} ] } },
+  CF:{ why:"先に ついた ほうが ボールを とるよ。とらない ほうは こえで なげる さきを つたえるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-60,232],r:36}]), ONE("call","とらない：こえで なげる さきを つたえる",[{pos:[-24,250],r:38}],{noThrow:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"すばやく ひくく、ちゅうけいの ショートへ。",
+        variants:[ {id:"cut",label:"ショート（ひとりめの ちゅうけい）へ",answers:["SS"],bases:[]} ] } },
+  RF:{ why:"ライトは にるいへの スローに そなえて、にるいの うしろへ よるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[40,150],r:42}]) ] }
  }
 },
 {
- id:"s5", no:"⑤", title:"ランナー一塁 送りバント", shortTitle:"送りバント", desc:"ランナー一塁・0アウト（一塁側にバント）", lead:"バント！",
+ id:"s5", no:"⑤", title:"ランナー いちるい おくりバント", shortTitle:"おくりバント", desc:"ランナー いちるい・0アウト（いちるいがわに バント）", lead:"バント！",
  actors: actors({ "1B":[56,70], "2B":[26,104], "3B":[-48,80], SS:[-22,114] }, R1),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[16,16]], R1:[[50,90]]}, ball:{path:[[14,44]],arc:.1}, helpers:[] },
  play:{
   P:{ why:"ピッチャーは ダッシュして、バントのボールをとるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[14,44],r:22}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"まずは 一塁でアウト。二塁は 100%アウトにできる時だけだよ。",
-        variants:[ {id:"1b",label:"一塁へ（まよったら一塁）",answers:["2B"],bases:["1B"]}, {id:"2b",label:"二塁へ（100%自信がある時だけ）",answers:["SS"],bases:["2B"]} ] } },
-  C:{ why:"キャッチャーは 本塁の前に出て、投げる先を大きな声で指示するよ。三塁のカバーへ行くチームもあるよ。",
-      variants:[ ONE("front","本塁の前で指示を出す",[{pos:[0,22],r:24}]), ONE("cover3b","三塁のカバーへ",[{pos:[-48,70],r:26}]) ] },
-  "1B":{ why:"ファーストは 前に出るけど、ピッチャーの送球のじゃまにならない所へよけるよ。", variants:[ ONE("clear","前に出て、よける",[{pos:[30,76],r:24}]) ] },
-  "2B":{ why:"セカンドは 一塁ベースに入って、ピッチャーの送球を受けるよ。", variants:[ ONE("cover1b","一塁ベースカバー",[{pos:[54,70],r:26}]) ] },
-  "3B":{ why:"サードは バントを見きわめて前に出る。とらなかったら 三塁にもどるよ。三塁が空かないように！",
-      variants:[ ONE("cover3b","三塁ベースにもどる",[{pos:[-50,67],r:26}]), ONE("cover_home","本塁カバー（キャッチャーが三塁へ行った時）",[{pos:[0,8],r:22}]) ] },
-  SS:{ why:"ショートは 二塁ベースに入って、二塁への送球に備えるよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[-6,121],r:24}]) ] },
-  LF:{ why:"レフトは 二塁送球が悪送球の時に備えて前へ。三塁への送球にも備えるよ。", variants:[ ONE("backup","二塁・三塁のバックアップ",[{pos:[-55,148],r:44}]) ] },
-  CF:{ why:"センターは 二塁送球のバックアップに、二塁のうしろへ行くよ。", variants:[ ONE("backup","二塁のうしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 一塁送球のバックアップに、一塁のうしろへ行くよ。", variants:[ ONE("backup","一塁のうしろ",[{pos:[92,78],r:42}]) ] }
+      variants:[ ONE("field","ボールを とる",[{pos:[14,44],r:22}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"まずは いちるいで アウト。にるいは 100%アウトに できる ときだけだよ。",
+        variants:[ {id:"1b",label:"いちるいへ（まよったら いちるい）",answers:["2B"],bases:["1B"]}, {id:"2b",label:"にるいへ（100%じしんが ある ときだけ）",answers:["SS"],bases:["2B"]} ] } },
+  C:{ why:"キャッチャーは ホームの まえに 出て、なげる 先を 大きな こえで おしえるよ。さんるいの カバーへ いく チームも あるよ。",
+      variants:[ ONE("front","ホームの まえで おしえる",[{pos:[0,22],r:24}]), ONE("cover3b","さんるいの カバーへ",[{pos:[-48,70],r:26}]) ] },
+  "1B":{ why:"ファーストは まえに 出るけど、ピッチャーの スローの じゃまに ならない ところへ よけるよ。", variants:[ ONE("clear","まえに 出て、よける",[{pos:[30,76],r:24}]) ] },
+  "2B":{ why:"セカンドは いちるいベースに 入って、ピッチャーの スローを うけるよ。", variants:[ ONE("cover1b","いちるいベースカバー",[{pos:[54,70],r:26}]) ] },
+  "3B":{ why:"サードは バントを 見きわめて まえに 出る。とらなかったら さんるいに もどるよ。さんるいが 空かない ように！",
+      variants:[ ONE("cover3b","さんるいベースに もどる",[{pos:[-50,67],r:26}]), ONE("cover_home","ホームカバー（キャッチャーが さんるいへ いった とき）",[{pos:[0,8],r:22}]) ] },
+  SS:{ why:"ショートは にるいベースに 入って、にるいへの スローに そなえるよ。", variants:[ ONE("cover2b","にるいベースカバー",[{pos:[-6,121],r:24}]) ] },
+  LF:{ why:"レフトは にるいスローが なげそこないの ときに そなえて まえへ。さんるいへの スローにも そなえるよ。", variants:[ ONE("backup","にるい・さんるいの バックアップ",[{pos:[-55,148],r:44}]) ] },
+  CF:{ why:"センターは にるいスローの バックアップに、にるいの うしろへ いくよ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは いちるいスローの バックアップに、いちるいの うしろへ いくよ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[92,78],r:42}]) ] }
  }
 },
 {
@@ -448,108 +454,108 @@ const SITUATIONS = [
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[-76,104]],arc:.1}, helpers:[] },
  play:{
-  P:{ why:"ピッチャーは サードの一塁送球の じゃまにならない所へ よけるよ。ボールから目をはなさない！",
-      variants:[ ONE("off_low","ホーム寄りによける",[{pos:[0,38],r:22}]), ONE("off_high","二塁寄りによける",[{pos:[0,106],r:20}]) ] },
-  C:{ why:"キャッチャーは 一塁のうしろへ。悪送球やファンブルに備えるよ。", variants:[ ONE("backup1b","一塁のうしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 一塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは 二塁ベースに入る、または 一塁のバックアップへ。チームの約束事で決まるよ。",
-      variants:[ ONE("cover2b","二塁ベースに入る",[{pos:[8,120],r:24}]), ONE("backup1b","一塁のバックアップ",[{pos:[80,80],r:28}]) ] },
-  "3B":{ why:"サードは ボールをとって 一塁へ。間に合わないと思ったら 投げないよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-76,104],r:26}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"サードゴロは 一塁へ投げてアウトにするよ。",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  SS:{ why:"ショートは サードに近づいてカバー。ファンブルしたら ひろって一塁へ。二塁カバーのチームもあるよ。",
-      variants:[ ONE("near3b","サードに近づいてカバー",[{pos:[-48,102],r:28}]), ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 打球がぬけてくる時に備えて 前へ。そのあと二塁送球のバックアップだよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-85,165],r:44}]) ] },
-  CF:{ why:"センターは 二塁送球が悪送球になる時に備えて、二塁のうしろへ。", variants:[ ONE("backup","二塁のうしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 一塁送球の悪送球に備えて、一塁のうしろへ行くよ。", variants:[ ONE("backup","一塁のうしろ",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは サードの いちるいスローの じゃまに ならない ところへ よけるよ。ボールから目をはなさない！",
+      variants:[ ONE("off_low","ホームの ほうに よける",[{pos:[0,38],r:22}]), ONE("off_high","にるいの ほうに よける",[{pos:[0,106],r:20}]) ] },
+  C:{ why:"キャッチャーは いちるいの うしろへ。なげそこないや ファンブルに そなえるよ。", variants:[ ONE("backup1b","いちるいの うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは いちるいベースに 入って、スローを うけるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは にるいベースに 入る、または いちるいの バックアップへ。チームの やくそくで きまるよ。",
+      variants:[ ONE("cover2b","にるいベースに 入る",[{pos:[8,120],r:24}]), ONE("backup1b","いちるいの バックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは ボールをとって いちるいへ。まにあわないと おもったら なげないよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-76,104],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"サードゴロは いちるいへ なげて アウトにするよ。",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  SS:{ why:"ショートは サードに ちかづいて カバー。ファンブルしたら ひろって いちるいへ。にるいカバーの チームも あるよ。",
+      variants:[ ONE("near3b","サードに ちかづいて カバー",[{pos:[-48,102],r:28}]), ONE("cover2b","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは ボールが ぬけてくる ときに そなえて まえへ。その あと にるいスローの バックアップだよ。", variants:[ ONE("backup","まえへ（バックアップ）",[{pos:[-85,165],r:44}]) ] },
+  CF:{ why:"センターは にるいスローが なげそこないに なる ときに そなえて、にるいの うしろへ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは いちるいスローの なげそこないに そなえて、いちるいの うしろへ いくよ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[100,95],r:44}]) ] }
  }
 },
 /* ───────── レベル1：きほん ───────── */
 {
- id:"b0", type:"home", no:"", title:"ていいち クイズ", shortTitle:"ていいち", desc:"いつもの 守る場所に もどろう（9もん）",
+ id:"b0", type:"home", no:"", title:"ていいち クイズ", shortTitle:"ていいち", desc:"いつもの まもる ばしょに もどろう（9もん）",
  scramble:true, noBall:true,
  actors: actorsNR(),
  ball:{pos:[0,2]},
  hit:{ dur:0, noHit:true, moves:{}, ball:{path:[[0,2]]}, helpers:[] },
- ask:(a)=>["キミは「"+a.name+"」！\nいつもの 守る場所に もどろう","コマを ひっぱって、ていいちに おいてね"],
+ ask:(a)=>["キミは「"+a.name+"」！\nいつもの まもる ばしょに もどろう","コマを ひっぱって、ていいちに おいてね"],
  play:{
-  P:{ why:"ピッチャーは 内野のまんなかの マウンドに立って、ホームのほうを 向くよ。",
+  P:{ why:"ピッチャーは ないやの まんなかの マウンドに立って、ホームのほうを むくよ。",
       variants:[ ONE("home","マウンド",[{pos:BASE_POS.P,r:20}]) ] },
-  C:{ why:"キャッチャーは ホームの うしろ。しゃがんで、ぜんぶの 球を とるよ。",
+  C:{ why:"キャッチャーは ホームの うしろ。しゃがんで、ぜんぶの たまを とるよ。",
       variants:[ ONE("home","ホームの うしろ",[{pos:BASE_POS.C,r:18}]) ] },
-  "1B":{ why:"ファーストは 一塁の近く、内野の右がわだよ。", variants:[ ONE("home","一塁の近く",[{pos:BASE_POS["1B"],r:24}]) ] },
-  "2B":{ why:"セカンドは 一塁と二塁の あいだ、内野の右がわだよ。", variants:[ ONE("home","一・二塁の あいだ",[{pos:BASE_POS["2B"],r:24}]) ] },
-  "3B":{ why:"サードは 三塁の近く、内野の左がわだよ。", variants:[ ONE("home","三塁の近く",[{pos:BASE_POS["3B"],r:24}]) ] },
-  SS:{ why:"ショートは 二塁と三塁の あいだ、内野の左がわだよ。", variants:[ ONE("home","二・三塁の あいだ",[{pos:BASE_POS.SS,r:24}]) ] },
-  LF:{ why:"レフトは サードと ショートの うしろ、外野の左がわだよ。", variants:[ ONE("home","外野の左",[{pos:BASE_POS.LF,r:34}]) ] },
-  CF:{ why:"センターは 外野の まんなか、二塁の うしろだよ。", variants:[ ONE("home","外野の まんなか",[{pos:BASE_POS.CF,r:34}]) ] },
-  RF:{ why:"ライトは ファーストと セカンドの うしろ、外野の右がわだよ。", variants:[ ONE("home","外野の右",[{pos:BASE_POS.RF,r:34}]) ] }
+  "1B":{ why:"ファーストは いちるいの ちかく、ないやの 右がわだよ。", variants:[ ONE("home","いちるいの ちかく",[{pos:BASE_POS["1B"],r:24}]) ] },
+  "2B":{ why:"セカンドは いちるいと にるいの あいだ、ないやの 右がわだよ。", variants:[ ONE("home","いちるい・にるいの あいだ",[{pos:BASE_POS["2B"],r:24}]) ] },
+  "3B":{ why:"サードは さんるいの ちかく、ないやの 左がわだよ。", variants:[ ONE("home","さんるいの ちかく",[{pos:BASE_POS["3B"],r:24}]) ] },
+  SS:{ why:"ショートは にるいと さんるいの あいだ、ないやの 左がわだよ。", variants:[ ONE("home","にるい・さんるいの あいだ",[{pos:BASE_POS.SS,r:24}]) ] },
+  LF:{ why:"レフトは サードと ショートの うしろ、がいやの 左がわだよ。", variants:[ ONE("home","がいやの 左",[{pos:BASE_POS.LF,r:34}]) ] },
+  CF:{ why:"センターは がいやの まんなか、にるいの うしろだよ。", variants:[ ONE("home","がいやの まんなか",[{pos:BASE_POS.CF,r:34}]) ] },
+  RF:{ why:"ライトは ファーストと セカンドの うしろ、がいやの 右がわだよ。", variants:[ ONE("home","がいやの 右",[{pos:BASE_POS.RF,r:34}]) ] }
  }
 },
 {
- id:"s7", no:"", title:"ランナーなし ピッチャーゴロ", shortTitle:"ピッチャーゴロ", desc:"ランナーなし・0アウト（どこへ行く？どこへ投げる？）", lead:"ピッチャーゴロ！",
+ id:"s7", no:"", title:"ランナーなし ピッチャーゴロ", shortTitle:"ピッチャーゴロ", desc:"ランナーなし・0アウト（どこへ いく？どこへ なげる？）", lead:"ピッチャーゴロ！",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[4,58]],arc:.1}, helpers:[] },
  play:{
-  P:{ why:"ピッチャーは あわてず ボールを とって、一塁へ なげるよ。ちょっと はじいても 間に合うよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[4,58],r:22}],{stay:true}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ピッチャーゴロは 一塁へ なげて アウトだよ。",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  C:{ why:"キャッチャーは 一塁の うしろへ。悪送球や ファンブルに 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 一塁ベースに入って、送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは ピッチャーが とりそこなった時に 備えて ボールの近くへ。ピッチャーが とったら 一塁の バックアップへ 行くチームもあるよ。",
-      variants:[ ONE("near_p","ピッチャーの近くで カバー",[{pos:[18,86],r:22}]), ONE("backup1b","一塁の バックアップ",[{pos:[80,80],r:28}]) ] },
-  "3B":{ why:"サードは ピッチャーが 三塁がわに はじく時に 備えて、ピッチャーに 近づくよ。", variants:[ ONE("near_p","ピッチャーに 近づく",[{pos:[-36,76],r:28}]) ] },
-  SS:{ why:"ショートは ピッチャーが とりそこなった時に 備えて カバー。悪送球で バッターが二塁へ向かう時は 二塁ベースに入るよ。",
-      variants:[ ONE("near_p","ピッチャーの近くで カバー",[{pos:[-14,82],r:26}]), ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 悪送球のあとの 二塁への送球に 備えて、前に出て 二塁のほうへ寄るよ。", variants:[ ONE("backup","二塁送球の バックアップ",[{pos:[-45,158],r:44}]) ] },
-  CF:{ why:"センターは ピッチャーの 横を ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","前へ・二塁の うしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 一塁への送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは あわてず ボールを とって、いちるいへ なげるよ。ちょっと はじいても まにあうよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[4,58],r:22}],{stay:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ピッチャーゴロは いちるいへ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  C:{ why:"キャッチャーは いちるいの うしろへ。なげそこないや ファンブルに そなえるよ。", variants:[ ONE("backup1b","いちるいの うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは いちるいベースに 入って、スローを うけるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは ピッチャーが とりそこなった ときに そなえて ボールの ちかくへ。ピッチャーが とったら いちるいの バックアップへ いく チームも あるよ。",
+      variants:[ ONE("near_p","ピッチャーの ちかくで カバー",[{pos:[18,86],r:22}]), ONE("backup1b","いちるいの バックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは ピッチャーが さんるい がわに はじく ときに そなえて、ピッチャーに ちかづくよ。", variants:[ ONE("near_p","ピッチャーに ちかづく",[{pos:[-36,76],r:28}]) ] },
+  SS:{ why:"ショートは ピッチャーが とりそこなった ときに そなえて カバー。なげそこないで バッターが にるいへ むかう ときは にるいベースに 入るよ。",
+      variants:[ ONE("near_p","ピッチャーの ちかくで カバー",[{pos:[-14,82],r:26}]), ONE("cover2b","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは なげそこないの あとの にるいへの スローに そなえて、まえに 出て にるいの ほうへ よるよ。", variants:[ ONE("backup","にるいスローの バックアップ",[{pos:[-45,158],r:44}]) ] },
+  CF:{ why:"センターは ピッチャーの よこを ぬける ボールに そなえて まえへ。その あと にるいスローの バックアップだよ。", variants:[ ONE("backup","まえへ・にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは いちるいへの スローが それた ときに そなえて、いちるいの うしろへ いくよ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[100,95],r:44}]) ] }
  }
 },
 {
- id:"s8", no:"", title:"ランナーなし ショートゴロ", shortTitle:"ショートゴロ", desc:"ランナーなし・0アウト（どこへ行く？どこへ投げる？）", lead:"ショートゴロ！",
+ id:"s8", no:"", title:"ランナーなし ショートゴロ", shortTitle:"ショートゴロ", desc:"ランナーなし・0アウト（どこへ いく？どこへ なげる？）", lead:"ショートゴロ！",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[-52,98]],arc:.1}, helpers:[] },
  play:{
-  P:{ why:"ピッチャーは とくに カバーは ないよ。打球を おいかけたあと、一塁の バックアップに 行くチームもあるよ。",
-      variants:[ ONE("mound","マウンドで 待つ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","一塁の バックアップ",[{pos:[88,84],r:28}]) ] },
-  C:{ why:"キャッチャーは 一塁の うしろへ。ショートの 悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 一塁ベースに入って、ショートの送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは 悪送球で バッターが二塁へ向かう時に 備えて、二塁ベースに入るよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
-  "3B":{ why:"サードは ショートに 近づいて 打球処理の カバー。または、三塁ベースに入る チームもあるよ。",
-      variants:[ ONE("near_ss","ショートに 近づく",[{pos:[-62,106],r:24}]), ONE("cover3b","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"ショートは 打球を さばいて 一塁へ。一塁まで 遠いから あわてない！ 間に合わない時は 投げないよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[-52,98],r:26}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ショートゴロは 一塁へ なげて アウトだよ。",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  LF:{ why:"レフトは ショートを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-50,158],r:44}]) ] },
-  CF:{ why:"センターは ショートを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 一塁への送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは とくに カバーは ないよ。ボールを おいかけた あと、いちるいの バックアップに いく チームも あるよ。",
+      variants:[ ONE("mound","マウンドで まつ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","いちるいの バックアップ",[{pos:[88,84],r:28}]) ] },
+  C:{ why:"キャッチャーは いちるいの うしろへ。ショートの なげそこないに そなえるよ。", variants:[ ONE("backup1b","いちるいの うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは いちるいベースに 入って、ショートの スローを うけるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは なげそこないで バッターが にるいへ むかう ときに そなえて、にるいベースに 入るよ。", variants:[ ONE("cover2b","にるいベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは ショートに ちかづいて ボールを とる カバー。または、さんるいベースに 入る チームもあるよ。",
+      variants:[ ONE("near_ss","ショートに ちかづく",[{pos:[-62,106],r:24}]), ONE("cover3b","さんるいベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは ボールを さばいて いちるいへ。いちるいまで とおいから あわてない！ まにあわない ときは なげないよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[-52,98],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ショートゴロは いちるいへ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  LF:{ why:"レフトは ショートを ぬける ボールに そなえて まえへ。その あと にるいスローの バックアップだよ。", variants:[ ONE("backup","まえへ（バックアップ）",[{pos:[-50,158],r:44}]) ] },
+  CF:{ why:"センターは ショートを ぬける ボールに そなえて まえへ。その あと にるいスローの バックアップだよ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは いちるいへの スローが それた ときに そなえて、いちるいの うしろへ いくよ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[100,95],r:44}]) ] }
  }
 },
 {
- id:"s9", no:"", title:"ランナーなし セカンドゴロ", shortTitle:"セカンドゴロ", desc:"ランナーなし・0アウト（どこへ行く？どこへ投げる？）", lead:"セカンドゴロ！",
+ id:"s9", no:"", title:"ランナーなし セカンドゴロ", shortTitle:"セカンドゴロ", desc:"ランナーなし・0アウト（どこへ いく？どこへ なげる？）", lead:"セカンドゴロ！",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[10,100]],arc:.1}, helpers:[] },
  play:{
-  P:{ why:"ピッチャーは 一塁方向の 打球は 一塁ベースカバーに 向かうのが 基本。ファーストが ベースに入る時は ぶつからないようにね。",
-      variants:[ ONE("toward1b","一塁のほうへ（カバーに備える）",[{pos:[46,84],r:30}]) ] },
-  C:{ why:"キャッチャーは 一塁の うしろへ。セカンドの 悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 一塁ベースに入って、セカンドの送球を受けるよ。（一・二塁間の打球なら 自分で とりに行くよ）", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは 打球を さばいて 一塁へ。少しくらい はじいても 間に合うから あわてない！",
-      variants:[ ONE("field","打球を とる",[{pos:[10,100],r:24}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"セカンドゴロは 一塁へ なげて アウトだよ。",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  "3B":{ why:"サードは とくに カバーは ないよ。三塁ベースの 近くで 待つよ。", variants:[ ONE("wait","三塁の近くで 待つ",[{pos:[-58,80],r:26}],{stay:true}) ] },
-  SS:{ why:"ショートは セカンドの悪送球で バッターが二塁へ向かう時に 備えて、二塁ベースに入るよ。", variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 悪送球の あとの 二塁への送球に 備えて、前に出るよ。", variants:[ ONE("backup","二塁送球の バックアップ",[{pos:[-40,150],r:44}]) ] },
-  CF:{ why:"センターは セカンドを ぬける打球に 備えて 前へ。そのあと 二塁送球の バックアップだよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは セカンドを ぬける打球に 備えたあと、一塁への送球が それた時に 備えて 一塁の うしろへ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは いちるいの ほうの ボールは いちるいベースカバーに むかうのが きほん。ファーストが ベースに 入る ときは ぶつからないようにね。",
+      variants:[ ONE("toward1b","いちるいの ほうへ（カバーに そなえる）",[{pos:[46,84],r:30}]) ] },
+  C:{ why:"キャッチャーは いちるいの うしろへ。セカンドの なげそこないに そなえるよ。", variants:[ ONE("backup1b","いちるいの うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは いちるいベースに 入って、セカンドの スローを うけるよ。（いちるい・にるいの あいだの ボールなら じぶんで とりに いくよ）", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは ボールを さばいて いちるいへ。すこしくらい はじいても まにあうから あわてない！",
+      variants:[ ONE("field","ボールを とる",[{pos:[10,100],r:24}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"セカンドゴロは いちるいへ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  "3B":{ why:"サードは とくに カバーは ないよ。さんるいベースの ちかくで まつよ。", variants:[ ONE("wait","さんるいの ちかくで まつ",[{pos:[-58,80],r:26}],{stay:true}) ] },
+  SS:{ why:"ショートは セカンドの なげそこないで バッターが にるいへ むかう ときに そなえて、にるいベースに 入るよ。", variants:[ ONE("cover2b","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは なげそこないの あとの にるいへの スローに そなえて、まえに 出るよ。", variants:[ ONE("backup","にるいスローの バックアップ",[{pos:[-40,150],r:44}]) ] },
+  CF:{ why:"センターは セカンドを ぬける ボールに そなえて まえへ。その あと にるいスローの バックアップだよ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは セカンドを ぬける ボールに そなえた あと、いちるいへの スローが それた ときに そなえて いちるいの うしろへ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[100,95],r:44}]) ] }
  }
 },
 {
@@ -558,142 +564,142 @@ const SITUATIONS = [
  ball:{pos:[0,2]},
  hit:{ dur:0, noHit:true, moves:{}, ball:{path:[[0,2]]}, helpers:[] },
  cases:[
-  { id:"k_1b", short:"一塁の うしろ", label:"一塁の うしろに 高いフライ", spot:[86,104], answers:["2B"],
-    why:"一塁の うしろの フライは セカンドが ゆうせん。ファーストと ライトは ゆずられるまで おいかけるよ。" },
-  { id:"k_3b", short:"三塁の うしろ", label:"三塁の うしろに 高いフライ", spot:[-84,108], answers:["SS"],
-    why:"三塁の うしろの フライは ショートが ゆうせん。サードと レフトは ゆずられるまで おいかけるよ。" },
-  { id:"k_lc", short:"左中間（あさい）", label:"左中間に あさい フライ", spot:[-48,176], answers:["CF"],
-    why:"内野と外野の あいだは アウトフィールダーが ゆうせん。アウトフィールダーの中では センターが いちばん ゆうせんだよ。" },
-  { id:"k_cf", short:"センター前", label:"センターの前に あさい フライ", spot:[8,166], answers:["CF"],
-    why:"センターの 前の あさいフライは センターが ゆうせん。ショートと セカンドは ゆずられるまで おいかけるよ。" },
-  { id:"k_rc", short:"右中間（あさい）", label:"右中間に あさい フライ", spot:[58,184], answers:["CF"],
-    why:"右中間は センターが ゆうせん。ライトと セカンドは ゆずられるまで おいかけるよ。" },
-  { id:"k_lf", short:"レフト前", label:"レフトの前に あさい フライ", spot:[-100,170], answers:["LF"],
-    why:"内野と外野の あいだは アウトフィールダーが ゆうせん。前に走るアウトフィールダーのほうが とりやすいし、声を出すのも アウトフィールダーだよ。" },
-  { id:"k_p", short:"マウンドの 上", label:"ピッチャーの 上に 高いフライ", spot:[0,66], answers:["SS","3B","2B","1B"],
-    why:"ピッチャーには とらせないよ。インフィールダーが 大きな声で「オーライ！」と言った人が とるよ。（だれが とるかは チームの 約束で 決まるよ）" },
-  { id:"k_c", short:"ホームの 真上", label:"ホームの 真上に 高いフライ", spot:[4,14], answers:["C"],
-    why:"ホームの まわりの 真上の フライは キャッチャーが とるよ。" }
+  { id:"k_1b", short:"いちるいの うしろ", label:"いちるいの うしろに たかい フライ", spot:[86,104], answers:["2B"],
+    why:"いちるいの うしろの フライは セカンドが ゆうせん。ファーストと ライトは ゆずられるまで おいかけるよ。" },
+  { id:"k_3b", short:"さんるいの うしろ", label:"さんるいの うしろに たかい フライ", spot:[-84,108], answers:["SS"],
+    why:"さんるいの うしろの フライは ショートが ゆうせん。サードと レフトは ゆずられるまで おいかけるよ。" },
+  { id:"k_lc", short:"レフトと センターの あいだ（あさい）", label:"レフトと センターの あいだに あさい フライ", spot:[-48,176], answers:["CF"],
+    why:"ないやと がいやの あいだは アウトフィールダーが ゆうせん。アウトフィールダーの中では センターが いちばん ゆうせんだよ。" },
+  { id:"k_cf", short:"センターまえ", label:"センターの まえに あさい フライ", spot:[8,166], answers:["CF"],
+    why:"センターの まえの あさいフライは センターが ゆうせん。ショートと セカンドは ゆずられるまで おいかけるよ。" },
+  { id:"k_rc", short:"ライトと センターの あいだ（あさい）", label:"ライトと センターの あいだに あさい フライ", spot:[58,184], answers:["CF"],
+    why:"ライトと センターの あいだは センターが ゆうせん。ライトと セカンドは ゆずられるまで おいかけるよ。" },
+  { id:"k_lf", short:"レフトまえ", label:"レフトの まえに あさい フライ", spot:[-100,170], answers:["LF"],
+    why:"ないやと がいやの あいだは アウトフィールダーが ゆうせん。まえに はしる アウトフィールダーの ほうが とりやすいし、こえを 出すのも アウトフィールダーだよ。" },
+  { id:"k_p", short:"マウンドの 上", label:"ピッチャーの 上に たかい フライ", spot:[0,66], answers:["SS","3B","2B","1B"],
+    why:"ピッチャーには とらせないよ。インフィールダーが 大きな こえで「オーライ！」と いった 人が とるよ。（だれが とるかは チームの やくそくで きまるよ）" },
+  { id:"k_c", short:"ホームの まうえ", label:"ホームの まうえに たかい フライ", spot:[4,14], answers:["C"],
+    why:"ホームの まわりの まうえの フライは キャッチャーが とるよ。" }
  ]
 },
 /* ───────── レベル3：ランナーあり（新） ───────── */
 {
- id:"s10", no:"", title:"ランナー一塁 ショートゴロ（ゲッツー）", shortTitle:"ゲッツー（6-4-3）", desc:"ランナー一塁・0アウト（二塁→一塁で ダブルプレー）", lead:"強いショートゴロ！ ゲッツーだ！",
+ id:"s10", no:"", title:"ランナー いちるい ショートゴロ（ゲッツー）", shortTitle:"ゲッツー（6-4-3）", desc:"ランナー いちるい・0アウト（にるい→いちるいで ダブルプレー）", lead:"つよい ショートゴロ！ ゲッツーだ！",
  actors: actors(null, R1),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]], R1:[[36,96]]}, ball:{path:[[-48,104]],arc:.1}, helpers:[] },
  play:{
-  P:{ why:"ピッチャーは とくに カバーは ないよ。打球を おいかけたあと、一塁の バックアップに 行くチームもあるよ。",
-      variants:[ ONE("mound","マウンドで 待つ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","一塁の バックアップ",[{pos:[88,84],r:28}]) ] },
-  C:{ why:"キャッチャーは 送球する塁を ジェスチャーと 大きな声で 指示するよ。そのあと 一塁の うしろへ バックアップに 行くチームもあるよ。",
-      variants:[ ONE("front","本塁の前で 指示を出す",[{pos:[0,22],r:24}]), ONE("backup1b","一塁の うしろ（バックアップ）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 一塁ベースに入って、セカンドからの 送球を受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは 二塁ベースに入って ショートの送球を受け、ベースをふんだら すぐ 一塁へ なげるよ。（6-4-3）",
-      variants:[ ONE("cover2b","二塁ベースカバー",[{pos:[4,123],r:22}]) ],
-      throwTo:{ prompt:"二塁を ふんだら、つぎは どこ？", why:"二塁でアウトにしたら、一塁へ なげて ダブルプレー！",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  "3B":{ why:"サードは まず 打球に 反応。とどかない時は 一塁ランナーが 三塁を ねらうから 三塁ベースに入るよ。",
-      variants:[ ONE("cover3b","三塁ベースカバー",[{pos:[-50,67],r:28}]), ONE("near_ss","ショートに 近づく",[{pos:[-62,106],r:24}]) ] },
-  SS:{ why:"ショートは 打球を とって、二塁ベースに入った セカンドへ すばやく なげるよ。センター寄りに 投げると セカンドが 一塁へ 投げにくいから 注意！",
-      variants:[ ONE("field","打球を とる",[{pos:[-50,102],r:26}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ゲッツーは まず 二塁へ。（ゆるい打球や 遠い時は 一塁へ なげて まず ひとつ アウト）",
-        variants:[ {id:"2b",label:"二塁へ（セカンドに）",answers:["2B"],bases:["2B"]} ] } },
-  LF:{ why:"レフトは ショートを ぬける打球に 備えて 前へ。そのあと 三塁への送球に 備えるよ。", variants:[ ONE("backup","前へ（バックアップ）",[{pos:[-60,150],r:44}]) ] },
-  CF:{ why:"センターは ショートを ぬける打球に 備えたあと、二塁送球の バックアップに 二塁の うしろへ行くよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 二塁への送球が それた時や セカンドが はじいた時に 備えて、二塁の うしろへ 寄るよ。", variants:[ ONE("backup","二塁の うしろへ寄る",[{pos:[40,150],r:42}]) ] }
+  P:{ why:"ピッチャーは とくに カバーは ないよ。ボールを おいかけた あと、いちるいの バックアップに いく チームも あるよ。",
+      variants:[ ONE("mound","マウンドで まつ",[{pos:[0,60],r:24}],{stay:true}), ONE("backup1b","いちるいの バックアップ",[{pos:[88,84],r:28}]) ] },
+  C:{ why:"キャッチャーは スローする ベースを ジェスチャーと 大きな こえで おしえるよ。その あと いちるいの うしろへ バックアップに いく チームも あるよ。",
+      variants:[ ONE("front","ホームの まえで おしえる",[{pos:[0,22],r:24}]), ONE("backup1b","いちるいの うしろ（バックアップ）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは いちるいベースに 入って、セカンドからの スローを うけるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは にるいベースに 入って ショートの スローを うけ、ベースを ふんだら すぐ いちるいへ なげるよ。（6-4-3）",
+      variants:[ ONE("cover2b","にるいベースカバー",[{pos:[4,123],r:22}]) ],
+      throwTo:{ prompt:"にるいを ふんだら、つぎは どこ？", why:"にるいで アウトにしたら、いちるいへ なげて ダブルプレー！",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  "3B":{ why:"サードは まず ボールを みて すぐ うごく。とどかない ときは いちるいランナーが さんるいを ねらうから さんるいベースに 入るよ。",
+      variants:[ ONE("cover3b","さんるいベースカバー",[{pos:[-50,67],r:28}]), ONE("near_ss","ショートに ちかづく",[{pos:[-62,106],r:24}]) ] },
+  SS:{ why:"ショートは ボールを とって、にるいベースに 入った セカンドへ すばやく なげるよ。センターの ほうに なげると セカンドが いちるいへ なげにくいから きをつけて！",
+      variants:[ ONE("field","ボールを とる",[{pos:[-50,102],r:26}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ゲッツーは まず にるいへ。（ゆるい ボールや とおい ときは いちるいへ なげて まず ひとつ アウト）",
+        variants:[ {id:"2b",label:"にるいへ（セカンドに）",answers:["2B"],bases:["2B"]} ] } },
+  LF:{ why:"レフトは ショートを ぬける ボールに そなえて まえへ。その あと さんるいへの スローに そなえるよ。", variants:[ ONE("backup","まえへ（バックアップ）",[{pos:[-60,150],r:44}]) ] },
+  CF:{ why:"センターは ショートを ぬける ボールに そなえた あと、にるいスローの バックアップに にるいの うしろへ いくよ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは にるいへの スローが それた ときや セカンドが はじいた ときに そなえて、にるいの うしろへ よるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[40,150],r:42}]) ] }
  }
 },
 
 /* ───────── v7 追加：ポジションごとの ステージ用（s11〜s14）。出典・理由は README_ja.md「v7」 ───────── */
 {
- id:"s11", no:"", title:"ランナーなし ファーストゴロ", shortTitle:"ファーストゴロ", desc:"ランナーなし・0アウト（ピッチャーが一塁カバー）", lead:"ファーストゴロ！",
+ id:"s11", no:"", title:"ランナーなし ファーストゴロ", shortTitle:"ファーストゴロ", desc:"ランナーなし・0アウト（ピッチャーが いちるいカバー）", lead:"ファーストゴロ！",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[66,100]],arc:.1}, helpers:[{unless:["1B"],moves:{"1B":[[66,100]]}}] },
  play:{
-  P:{ why:"ピッチャーは 一塁ベースの カバーへ。ファーストが 打球をとったら、ベースに入って 送球を受けるよ。",
-      variants:[ ONE("cover1b","一塁ベースカバー（ファウルライン ぞい）",[{pos:[60,76],r:26}]) ] },
-  C:{ why:"キャッチャーは 一塁の うしろへ。悪送球に 備えるよ。", variants:[ ONE("backup1b","一塁の うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
-  "1B":{ why:"ファーストは 打球を とって、ベースに入った ピッチャーへ なげるよ。（ベースに近い時は 自分でベースをふんでもOK）",
-      variants:[ ONE("field","打球を とる",[{pos:[66,100],r:28}],{stay:true}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ファーストが 打球を とったら、一塁に入った ピッチャーへ トスか 送球だよ。",
-        variants:[ {id:"p",label:"一塁に入った ピッチャーへ",answers:["P"],bases:["1B"]} ] } },
-  "2B":{ why:"セカンドは まず 打球に 近づいて カバー。つぎに 二塁ベース。ファーストが ひろえない時は 一塁カバーへ。",
-      variants:[ ONE("near_ball","打球の 近くで カバー",[{pos:[46,102],r:26}]), ONE("cover2b","二塁ベースカバー",[{pos:[8,120],r:24}]) ] },
-  "3B":{ why:"サードは 三塁ベースの 近くで 待つよ。", variants:[ ONE("stay3b","三塁ベースの 近くで 待つ",[{pos:[-50,67],r:30}],{stay:true}) ] },
-  SS:{ why:"ショートは 二塁ベースに入って、ボールに 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 二塁への ボールに 備えて、二塁のほうへ 寄るよ。", variants:[ ONE("backup","二塁の うしろへ寄る",[{pos:[-48,158],r:42}]) ] },
-  CF:{ why:"センターは ライトの うしろ側へ 動く か、二塁の うしろで バックアップに 入るよ。",
-      variants:[ ONE("backup2b","二塁の うしろ",[{pos:[0,170],r:44}]), ONE("behind_rf","ライトの うしろ側へ",[{pos:[95,175],r:44}]) ] },
-  RF:{ why:"ライトは 前に出て、一塁への 送球が それた時の バックアップに 入るよ。", variants:[ ONE("backup","一塁の うしろ（バックアップ）",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは いちるいベースの カバーへ。ファーストが ボールを とったら、ベースに 入って スローを うけるよ。",
+      variants:[ ONE("cover1b","いちるいベースカバー（ファウルライン ぞい）",[{pos:[60,76],r:26}]) ] },
+  C:{ why:"キャッチャーは いちるいの うしろへ。なげそこないに そなえるよ。", variants:[ ONE("backup1b","いちるいの うしろ（ファウルゾーン）",[{pos:[84,58],r:30}]) ] },
+  "1B":{ why:"ファーストは ボールを とって、ベースに入った ピッチャーへ なげるよ。（ベースに ちかい ときは じぶんで ベースを ふんでもOK）",
+      variants:[ ONE("field","ボールを とる",[{pos:[66,100],r:28}],{stay:true}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ファーストが ボールを とったら、いちるいに 入った ピッチャーへ トスか スローだよ。",
+        variants:[ {id:"p",label:"いちるいに 入った ピッチャーへ",answers:["P"],bases:["1B"]} ] } },
+  "2B":{ why:"セカンドは まず ボールに ちかづいて カバー。つぎに にるいベース。ファーストが ひろえない ときは いちるいカバーへ。",
+      variants:[ ONE("near_ball","ボールの ちかくで カバー",[{pos:[46,102],r:26}]), ONE("cover2b","にるいベースカバー",[{pos:[8,120],r:24}]) ] },
+  "3B":{ why:"サードは さんるいベースの ちかくで まつよ。", variants:[ ONE("stay3b","さんるいベースの ちかくで まつ",[{pos:[-50,67],r:30}],{stay:true}) ] },
+  SS:{ why:"ショートは にるいベースに 入って、ボールに そなえるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは にるいへの ボールに そなえて、にるいの ほうへ よるよ。", variants:[ ONE("backup","にるいの うしろへ よる",[{pos:[-48,158],r:42}]) ] },
+  CF:{ why:"センターは ライトの うしろがわへ うごく か、にるいの うしろで バックアップに 入るよ。",
+      variants:[ ONE("backup2b","にるいの うしろ",[{pos:[0,170],r:44}]), ONE("behind_rf","ライトの うしろがわへ",[{pos:[95,175],r:44}]) ] },
+  RF:{ why:"ライトは まえに 出て、いちるいへの スローが それた ときの バックアップに 入るよ。", variants:[ ONE("backup","いちるいの うしろ（バックアップ）",[{pos:[100,95],r:44}]) ] }
  }
 },
 {
- id:"s12", no:"", title:"ランナーなし センター前ヒット", shortTitle:"センター前ヒット", desc:"ランナーなし・0アウト（打球は 二塁がわ）",
+ id:"s12", no:"", title:"ランナーなし センターまえヒット", shortTitle:"センターまえヒット", desc:"ランナーなし・0アウト（ボールは にるいがわ）",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.5, moves:{R:[[32,32]]}, ball:{path:[[14,192]],arc:.9}, helpers:[{unless:["CF"],moves:{CF:[[16,198]]}}] },
  play:{
-  P:{ why:"ピッチャーは センターからの 二塁送球の バックアップへ。二塁ベースの うしろ（本塁がわ）に 入るよ。",
-      variants:[ ONE("backup2b","二塁の うしろ（バックアップ）",[{pos:[2,98],r:28}]) ] },
-  C:{ why:"キャッチャーは ボールが 外野へ ぬけたら 本塁に もどるよ。", variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
-  "1B":{ why:"ファーストは 一塁を おさえて、回ってくるランナーを 見るよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
-  "2B":{ why:"打球が 二塁がわの 時は セカンドが 中継に入るよ。センターと 二塁を 結ぶ線の 上だよ。",
-      variants:[ ONE("cut","中継（センターと二塁の線の上）",[{pos:[3,158],r:30}],{line:{a:[16,198],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継したら、二塁に入った ショートへ つなごう。",
-        variants:[ {id:"ss",label:"二塁の ショートへ",answers:["SS"],bases:["2B"]} ] } },
-  "3B":{ why:"サードは 三塁に もどるよ。", variants:[ ONE("cover3b","三塁ベースに もどる",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"打球が 二塁がわの 時は ショートが 二塁ベースに入って、送球を 受けるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
+  P:{ why:"ピッチャーは センターからの にるいスローの バックアップへ。にるいベースの うしろ（ホームがわ）に 入るよ。",
+      variants:[ ONE("backup2b","にるいの うしろ（バックアップ）",[{pos:[2,98],r:28}]) ] },
+  C:{ why:"キャッチャーは ボールが がいやへ ぬけたら ホームに もどるよ。", variants:[ ONE("home","ホームに もどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは いちるいを おさえて、まわってくる ランナーを 見るよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"ボールが にるい がわの ときは セカンドが ちゅうけいに 入るよ。センターと にるいを むすぶ せんの 上だよ。",
+      variants:[ ONE("cut","ちゅうけい（センターと にるいの せんの 上）",[{pos:[3,158],r:30}],{line:{a:[16,198],b:[0,127.3],r:22,t0:.28,t1:.78}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいしたら、にるいに 入った ショートへ つなごう。",
+        variants:[ {id:"ss",label:"にるいの ショートへ",answers:["SS"],bases:["2B"]} ] } },
+  "3B":{ why:"サードは さんるいに もどるよ。", variants:[ ONE("cover3b","さんるいベースに もどる",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ボールが にるい がわの ときは ショートが にるいベースに 入って、スローを うけるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
   LF:{ why:"レフトは センターの うしろへ バックアップするよ。", variants:[ ONE("backup","センターの うしろ",[{pos:[-32,244],r:40}]) ] },
-  CF:{ why:"センターは 前に出て、ボールを しっかり とるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[16,198],r:32},{pos:[14,192],r:28}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"中継の セカンドへ、低く強く なげよう。ランナーが 見えない時は 二塁へ 直接でもいいよ。",
-        variants:[ {id:"cut",label:"セカンド（中継）へ",answers:["2B"],bases:[]}, {id:"direct",label:"二塁へ直接（ランナーが見えない時）",answers:["SS"],bases:["2B"]} ] } },
+  CF:{ why:"センターは まえに 出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[16,198],r:32},{pos:[14,192],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ちゅうけいの セカンドへ、ひくく つよく なげよう。ランナーが 見えない ときは にるいへ ちょくせつでも いいよ。",
+        variants:[ {id:"cut",label:"セカンド（ちゅうけい）へ",answers:["2B"],bases:[]}, {id:"direct",label:"にるいへ ちょくせつ（ランナーが 見えない とき）",answers:["SS"],bases:["2B"]} ] } },
   RF:{ why:"ライトは センターの うしろへ バックアップするよ。", variants:[ ONE("backup","センターの うしろ",[{pos:[58,244],r:40}]) ] }
  }
 },
 {
- id:"s13", no:"", title:"ランナー一塁 ライト前ヒット", shortTitle:"一塁ランナー・ライト前", desc:"ランナー一塁・0アウト（三塁へ送球）",
+ id:"s13", no:"", title:"ランナー いちるい ライトまえヒット", shortTitle:"いちるいランナー・ライトまえ", desc:"ランナー いちるい・0アウト（さんるいへ スロー）",
  actors: actors(null, R1),
  ball:{pos:[0,2]},
  hit:{ dur:1.5, moves:{R:[[32,32]], R1:[[0,127],[-14,136]]}, ball:{path:[[88,186]],arc:.9}, helpers:[{unless:["RF"],moves:{RF:[[95,190]]}}] },
  play:{
-  P:{ why:"ピッチャーは ライトからの 三塁送球が 悪送球になる時に 備えて、三塁の うしろへ 行くよ。",
-      variants:[ ONE("back3b","三塁のうしろ（悪送球に備える）",[{pos:[-85,40],r:36}]) ] },
-  C:{ why:"キャッチャーは 本塁にもどって、ランナーを 見ながら 指示を出すよ。", variants:[ ONE("home","本塁にもどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
-  "1B":{ why:"ファーストは 一塁へ。バッターランナーと ぶつからない場所で 送球に 備えるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[50,70],r:30}]) ] },
-  "2B":{ why:"セカンドは 二塁ベースに入るよ。バッターランナーが 二塁を ねらった時の 送球に 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[8,120],r:26}]) ] },
-  "3B":{ why:"サードは 三塁ベースに入って、三塁への 送球を 受けるよ。", variants:[ ONE("cover","三塁ベースカバー",[{pos:[-50,67],r:28}]) ] },
-  SS:{ why:"ショートは 中継に入るよ。ライトと「三塁」を 結ぶ線の 上だよ。二塁じゃないよ！",
-      variants:[ ONE("cut","中継（ライトと三塁の線の上）",[{pos:[0,114],r:26}],{line:{a:[95,190],b:[-63.6,63.6],r:22,t0:.45,t1:.8}}) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"ランナーは 三塁へ 向かっているよ。三塁の サードへ つなごう。",
-        variants:[ {id:"3b",label:"三塁へ",answers:["3B"],bases:["3B"]} ] } },
-  LF:{ why:"レフトは 三塁への ボールに 備えて、三塁の ほうへ 寄るよ。", variants:[ ONE("backup","三塁の ほうへ寄る",[{pos:[-100,100],r:42}]) ] },
+  P:{ why:"ピッチャーは ライトからの さんるいスローが なげそこないに なる ときに そなえて、さんるいの うしろへ いくよ。",
+      variants:[ ONE("back3b","さんるいの うしろ（なげそこないに そなえる）",[{pos:[-85,40],r:36}]) ] },
+  C:{ why:"キャッチャーは ホームに もどって、ランナーを 見ながら おしえるよ。", variants:[ ONE("home","ホームに もどる",[{pos:[0,-14],r:24}],{stay:true}) ] },
+  "1B":{ why:"ファーストは いちるいへ。バッターランナーと ぶつからない ばしょで スローに そなえるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[50,70],r:30}]) ] },
+  "2B":{ why:"セカンドは にるいベースに 入るよ。バッターランナーが にるいを ねらった ときの スローに そなえるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[8,120],r:26}]) ] },
+  "3B":{ why:"サードは さんるいベースに 入って、さんるいへの スローを うけるよ。", variants:[ ONE("cover","さんるいベースカバー",[{pos:[-50,67],r:28}]) ] },
+  SS:{ why:"ショートは ちゅうけいに 入るよ。ライトと「さんるい」を むすぶ せんの 上だよ。にるいじゃ ないよ！",
+      variants:[ ONE("cut","ちゅうけい（ライトと さんるいの せんの 上）",[{pos:[0,114],r:26}],{line:{a:[95,190],b:[-63.6,63.6],r:22,t0:.45,t1:.8}}) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"ランナーは さんるいへ むかっているよ。さんるいの サードへ つなごう。",
+        variants:[ {id:"3b",label:"さんるいへ",answers:["3B"],bases:["3B"]} ] } },
+  LF:{ why:"レフトは さんるいへの ボールに そなえて、さんるいの ほうへ よるよ。", variants:[ ONE("backup","さんるいの ほうへ よる",[{pos:[-100,100],r:42}]) ] },
   CF:{ why:"センターは ライトの うしろへ バックアップするよ。", variants:[ ONE("backup","ライトの うしろ",[{pos:[100,236],r:36}]) ] },
-  RF:{ why:"ライトは 前に出て、ボールを しっかり とるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"三塁へ 向かう ランナーを 止めよう。ショートの 中継へ、低く強く なげよう。",
-        variants:[ {id:"cut",label:"ショート（中継）へ",answers:["SS"],bases:[]} ] } }
+  RF:{ why:"ライトは まえに 出て、ボールを しっかり とるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[95,190],r:32},{pos:[88,186],r:28}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"さんるいへ むかう ランナーを とめよう。ショートの ちゅうけいへ、ひくく つよく なげよう。",
+        variants:[ {id:"cut",label:"ショート（ちゅうけい）へ",answers:["SS"],bases:[]} ] } }
  }
 },
 {
- id:"s14", no:"", title:"ランナーなし キャッチャーゴロ", shortTitle:"キャッチャーゴロ", desc:"ランナーなし・0アウト（本塁の まえの ゴロ）", lead:"キャッチャーゴロ！",
+ id:"s14", no:"", title:"ランナーなし キャッチャーゴロ", shortTitle:"キャッチャーゴロ", desc:"ランナーなし・0アウト（ホームの まえの ゴロ）", lead:"キャッチャーゴロ！",
  actors: actors(),
  ball:{pos:[0,2]},
  hit:{ dur:1.0, moves:{R:[[28,28]]}, ball:{path:[[6,12]],arc:.1}, helpers:[{unless:["C"],moves:{C:[[6,12]]}}] },
  play:{
-  P:{ why:"ピッチャーは 前に出て、キャッチャーが ファンブルした時に 備えるよ。", variants:[ ONE("forward","前に出て カバー",[{pos:[3,38],r:24}]) ] },
-  C:{ why:"キャッチャーは マスクを とって ボールを ひろい、ベースラインを さけて 一塁へ なげるよ。",
-      variants:[ ONE("field","打球を とる",[{pos:[6,12],r:20}]) ],
-      throwTo:{ prompt:"ボールは どこに なげる？", why:"キャッチャーゴロは 一塁へ なげて アウトだよ。",
-        variants:[ {id:"1b",label:"一塁へ",answers:["1B"],bases:["1B"]} ] } },
-  "1B":{ why:"ファーストは 一塁ベースに入って、送球を 受けるよ。", variants:[ ONE("cover","一塁ベースカバー",[{pos:[52,70],r:26}]) ] },
-  "2B":{ why:"セカンドは 一塁送球が それた時に 備えて、一塁の バックアップへ 行くよ。", variants:[ ONE("backup1b","一塁の バックアップ",[{pos:[80,80],r:28}]) ] },
-  "3B":{ why:"サードは キャッチャーが ファンブルした時に 備えて、ピッチャーと 同じように 前へ 出るよ。", variants:[ ONE("forward","前に出て カバー",[{pos:[-34,56],r:26}]) ] },
-  SS:{ why:"ショートは 二塁ベースに入って、ボールに 備えるよ。", variants:[ ONE("cover","二塁ベースカバー",[{pos:[6,121],r:26}]) ] },
-  LF:{ why:"レフトは 二塁送球に 備えて、前に出て 二塁の ほうへ 寄るよ。", variants:[ ONE("backup","二塁の ほうへ寄る",[{pos:[-40,150],r:44}]) ] },
-  CF:{ why:"センターは 二塁の うしろへ 寄って、バックアップするよ。", variants:[ ONE("backup","二塁の うしろ",[{pos:[0,170],r:44}]) ] },
-  RF:{ why:"ライトは 一塁への 送球が それた時に 備えて、一塁の うしろへ 行くよ。", variants:[ ONE("backup","一塁の うしろ",[{pos:[100,95],r:44}]) ] }
+  P:{ why:"ピッチャーは まえに 出て、キャッチャーが ファンブルした ときに そなえるよ。", variants:[ ONE("forward","まえに 出て カバー",[{pos:[3,38],r:24}]) ] },
+  C:{ why:"キャッチャーは マスクを とって ボールを ひろい、ベースラインを さけて いちるいへ なげるよ。",
+      variants:[ ONE("field","ボールを とる",[{pos:[6,12],r:20}]) ],
+      throwTo:{ prompt:"ボールは どこに なげる？", why:"キャッチャーゴロは いちるいへ なげて アウトだよ。",
+        variants:[ {id:"1b",label:"いちるいへ",answers:["1B"],bases:["1B"]} ] } },
+  "1B":{ why:"ファーストは いちるいベースに 入って、スローを うけるよ。", variants:[ ONE("cover","いちるいベースカバー",[{pos:[52,70],r:26}]) ] },
+  "2B":{ why:"セカンドは いちるいスローが それた ときに そなえて、いちるいの バックアップへ いくよ。", variants:[ ONE("backup1b","いちるいの バックアップ",[{pos:[80,80],r:28}]) ] },
+  "3B":{ why:"サードは キャッチャーが ファンブルした ときに そなえて、ピッチャーと おなじ ように まえへ 出るよ。", variants:[ ONE("forward","まえに 出て カバー",[{pos:[-34,56],r:26}]) ] },
+  SS:{ why:"ショートは にるいベースに 入って、ボールに そなえるよ。", variants:[ ONE("cover","にるいベースカバー",[{pos:[6,121],r:26}]) ] },
+  LF:{ why:"レフトは にるいスローに そなえて、まえに 出て にるいの ほうへ よるよ。", variants:[ ONE("backup","にるいの ほうへ よる",[{pos:[-40,150],r:44}]) ] },
+  CF:{ why:"センターは にるいの うしろへ よって、バックアップするよ。", variants:[ ONE("backup","にるいの うしろ",[{pos:[0,170],r:44}]) ] },
+  RF:{ why:"ライトは いちるいへの スローが それた ときに そなえて、いちるいの うしろへ いくよ。", variants:[ ONE("backup","いちるいの うしろ",[{pos:[100,95],r:44}]) ] }
  }
 },
 
@@ -726,7 +732,7 @@ SITUATIONS.filter(s=>s.type==="fly").forEach(s=>{
 
 
 const DIFFS = {
-  easy:  { label:"はじめて", sub:"タイマーなし・広い", sec:0, zone:1.35 },
+  easy:  { label:"はじめて", sub:"タイマーなし・ひろい", sec:0, zone:1.35 },
   normal:{ label:"ふつう",   sub:"5びょう",           sec:5, zone:1.0 },
   hard:  { label:"チャレンジ", sub:"3びょう・せまい",   sec:3, zone:0.7 }
 };
@@ -778,7 +784,7 @@ let COACH = sanitizeCoach(lsGet(LS.coach,{v:1}));
 function sanitizeCoach(o){
   const out={v:1};
   if(!o||typeof o!=="object") return out;
-  if(o.u===1||o.u===true) out.u=1;   // 全ステージ解放
+  if(o.u===1||o.u===true) out.u=1;   // ぜんぶの ステージ かいほう
   for(const key of ["p","t"]){
     if(!o[key]||typeof o[key]!=="object") continue;
     for(const sid in o[key]){
@@ -839,7 +845,7 @@ function effVariants(sid,pos){
   const cus=COACH.c&&COACH.c[sid]&&COACH.c[sid][pos];
   if(cus){
     const start=SIT_BY_ID[sid].actors[pos].pos;
-    return [{id:"custom",label:"チームの場所",targets:[{pos:[cus[0],cus[1]],r:cus[2]}],stay:dist([cus[0],cus[1]],start)<12}];
+    return [{id:"custom",label:"チームの ばしょ",targets:[{pos:[cus[0],cus[1]],r:cus[2]}],stay:dist([cus[0],cus[1]],start)<12}];
   }
   const pick=COACH.p&&COACH.p[sid]&&COACH.p[sid][pos];
   return pick?rule.variants.filter(v=>v.id===pick):rule.variants;
@@ -960,7 +966,11 @@ function judgeThrow(sid,pid,pick,positions){
 
 function show(id){ closeActionSheet(); document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); window.scrollTo(0,0); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2600); }
-function setPrompt(m,s,n){ $("pMain").textContent=m||""; $("pSub").textContent=s||""; $("pNote").textContent=n||""; $("pNote").classList.toggle("on",!!n); }
+const CHARA_DIR="../chara/";
+const CHARA_ALT={greet:"ボールの こが てを ふって いるよ",correct:"ボールの こが とびあがって よろこんでいるよ",wrong:"ボールの こが、おしい、つぎ がんばろう、と いっているよ",clear:"ボールの こが トロフィーを もって よろこんでいるよ"};
+function charaShow(id,kind){ const im=$(id); if(!im) return; im.src=CHARA_DIR+"ball-"+kind+".webp"; im.alt=CHARA_ALT[kind]||""; im.classList.add("on"); }
+function charaHide(id){ const im=$(id); if(im) im.classList.remove("on"); }
+function setPrompt(m,s,n){ charaHide("pChara"); $("pMain").textContent=m||""; $("pSub").textContent=s||""; $("pNote").textContent=n||""; $("pNote").classList.toggle("on",!!n); }
 function setConfirm(label,cls,enabled){ const b=$("bConfirm"); b.textContent=label; b.className=cls||""; b.disabled=enabled===false; }
 /* ---- ステージと進み具合（この端末の localStorage だけ）。bbdef.posprog.v1：st["POS|sid"]={cl,stars,ok,n,t,tries,m?}
    旧 bbdef.prog.v1（v6の場面ごとの記録）は 消さずに残し、1回だけ「その場面を せいかい70%いじょうで クリア済み」を ★1で ひきつぐ ---- */
@@ -984,7 +994,7 @@ function stageRec(pos,idx){ const sid=STAGES[pos][idx]; return loadPP().st[pos+"
 function stageStat(pos,idx){ const r=stageRec(pos,idx); return {pos,idx,sid:STAGES[pos][idx],cleared:!!(r&&r.cl),stars:r&&r.cl?(r.stars||1):0}; }
 function stageUnlocked(pos,idx){
   if(idx<0||idx>=STAGES[pos].length) return false;
-  if(FREE_BUILD&&idx>=FREE_MAX_STAGE) return false;      /* 無料版：u:1 も 無視 */
+  if(FREE_BUILD&&idx>=FREE_MAX_STAGE) return false;      /* 無料版：u:1 も むし */
   return idx===0||unlockAll()||stageStat(pos,idx-1).cleared;
 }
 function posStat(pos){ const n=STAGES[pos].length; let c=0,st=0; for(let i=0;i<n;i++){ const x=stageStat(pos,i); if(x.cleared){c++;st+=x.stars;} } return {pos,total:n,cleared:c,stars:st}; }
@@ -1027,7 +1037,7 @@ function showHist(){
   const h=loadHist(), bt=$("bestTbl"); bt.replaceChildren();
   POS_ORDER.forEach(pos=>{
     const ps=posStat(pos), tr=document.createElement("tr");
-    tr.innerHTML="<td></td><td class='r'></td>"; tr.children[0].textContent=POS_INFO[pos][0]+" "+POS_INFO[pos][1];
+    tr.innerHTML="<td></td><td class='r'></td>"; tr.children[0].textContent=POS_INFO[pos][1];
     tr.children[1].textContent=ps.cleared+"/"+ps.total+" クリア　★"+ps.stars; bt.appendChild(tr);
   });
   const fr=loadPP().st["fly|f1"], ft=document.createElement("tr"); ft.innerHTML="<td></td><td class='r'></td>"; ft.children[0].textContent="⚾ フライの れんしゅう"; ft.children[1].textContent=fr&&fr.cl?starStr(fr.stars||1):"まだ"; bt.appendChild(ft);
@@ -1082,7 +1092,7 @@ function lockTap(pos,idx){
 function openStages(pos){
   G.pickPos=pos; const list=$("sitList"); list.replaceChildren();
   const ps=posStat(pos), p=loadPP();
-  $("lvTtl").textContent=POS_INFO[pos][1]+"（"+POS_INFO[pos][0]+"）　ステージ";
+  $("lvTtl").textContent=POS_INFO[pos][1]+"　ステージ";
   $("lvInfo").innerHTML="<b></b><br><span></span>";
   $("lvInfo").querySelector("b").textContent=ps.cleared+"/"+ps.total+" クリア　★"+ps.stars;
   $("lvInfo").querySelector("span").textContent="1-1 から じゅんばんに あそぼう。クリアすると つぎの ステージが ひらくよ。むずかしさ："+DIFFS[G.diff].label;
@@ -1137,7 +1147,7 @@ function startQuestion(opts){
   if(G.sit.scramble){ G.pos[G.pid]=scrambleStart(G.pid); G.start=G.pos[G.pid].slice(); }
   $("progress").textContent=(G.i+1)+" / "+G.queue.length; $("scoreChip").textContent=G.score+"てん";
   $("sitTag").textContent=stageTag();
-  setPrompt("打球が とぶよ…","よく見ていてね"); setConfirm("ここ！","",false);
+  setPrompt("ボールが とぶよ…","よく見ていてね"); setConfirm("ここ！","",false);
   $("timerBadge").className=""; $("timerBar").className="";
   G.phase="hit"; G.focus=[G.pid]; render();
   if((opts&&opts.skipHit)||G.fast||G.sit.hit.noHit){ endHit(); return; }
@@ -1166,7 +1176,7 @@ function endHit(){
   if(G.sit.hit.noHit) G.trails=[];
   G.phase="ask"; G.moved=false;
   const a=G.sit.actors[G.pid];
-  const ap=G.sit.ask?G.sit.ask(a):[(G.sit.lead||"打った！")+"\nキミ（"+a.name+"）は どこへいく？","コマを ひっぱって うごかしてね"];
+  const ap=G.sit.ask?G.sit.ask(a):[(G.sit.lead||"うった！")+"\nキミ（"+a.name+"）は どこへいく？","コマを ひっぱって うごかしてね"];
   setPrompt(ap[0],ap[1]);
   setConfirm("ここ！","",true); G.focus=[G.pid]; startTimer(); render();
 }
@@ -1180,8 +1190,8 @@ function startTimer(){
 function stopTimer(){ G.timerOn=false; $("timerBadge").className=""; $("timerBar").className=""; }
 
 function teamNote(variants,all){
-  if(all.length>1&&variants.length>1) return "チームの約束事に合わせよう（"+variants.map(v=>v.label).join(" ／ ")+"）";
-  if(variants.length===1&&variants[0].id==="custom") return "チームのルール：監督が決めた場所";
+  if(all.length>1&&variants.length>1) return "チームの やくそくに あわせよう（"+variants.map(v=>v.label).join(" ／ ")+"）";
+  if(variants.length===1&&variants[0].id==="custom") return "チームの ルール：かんとくが きめた ばしょ";
   if(all.length>1&&variants.length===1) return "チームのルール：「"+variants[0].label+"」";
   return "";
 }
@@ -1205,7 +1215,7 @@ function startFly(){
   $("sitTag").textContent=stageTag();
   G.phase="fly"; G.focus=[]; G.targetsShow=[];
   const ids=effVariants(G.sid,c.id), note=teamNote(ids,G.sit.play[c.id].variants);
-  setPrompt("高く あがった！\n"+c.label,"だれが とる？ とると おもう人を タップしてね",note);
+  setPrompt("たかく あがった！\n"+c.label,"だれが とる？ とると おもう人を タップしてね",note);
   setConfirm("この人！","",false);
   $("timerBadge").className=""; $("timerBar").className="";
   sfxHit(); startTimer(); render();
@@ -1238,7 +1248,7 @@ function confirmFly(){
   G.phase="result"; G._afterThrow=true; G._last={j:{grade:ok?"ok":"ng",variant:{id:pick||""}},pts};
   if(ok){sfxOk();burst(true)} else sfxBad();
   const names=ids.map(a=>POS_INFO[a][1]);
-  setPrompt(ok?"ナイス！  +100てん":(pick?"ざんねん…  0てん":"じかんぎれ…  0てん"),(ok?"":"せいかいは「"+names.join("」か「")+"」。 ")+c.why,teamNote(vs,G.sit.play[c.id].variants));
+  setPrompt(ok?"ナイス！  +100てん":(pick?"ざんねん…  0てん":"じかんぎれ…  0てん"),(ok?"":"せいかいは「"+names.join("」か「")+"」。 ")+c.why,teamNote(vs,G.sit.play[c.id].variants)); charaShow("pChara",ok?"correct":"wrong");
   setConfirm("つぎへ",ok?"good":"bad",false);
   G.focus=ids.slice(); G.targetsShow=[{pos:c.spot,r:14,ok:true}];
   const first=ids[0], after=()=>openActionSheet();
@@ -1320,7 +1330,7 @@ function confirmMove(){
   const rule=j.rule;
   const why=j.grade==="ok"?rule.why:(j.still?"まだ うごいていないよ！ せいかいは ここだよ。 ":"せいかいは ここだよ。 ")+rule.why;
   const note=teamNote(j.variants,rule.variants);
-  setPrompt(label+"  "+(pts>0?("+"+pts+"てん"+bonus):"0てん"),why,note);
+  setPrompt(label+"  "+(pts>0?("+"+pts+"てん"+bonus):"0てん"),why,note); charaShow("pChara",j.grade==="ok"?"correct":"wrong");
   const pending=isThrowPending();
   if(!pending){ recordMoveResult(); G._afterThrow=true; }
   setConfirm(pending?"ボールを なげる":"つぎへ",j.grade==="ng"?"bad":"good",pending);
@@ -1354,7 +1364,7 @@ function goAfterResult(){
 function startThrow(th,rec){
   bits=[]; sizeFx();
   G.phase="throw"; G.throwPick=null; G._throwRec=rec; G._throw=th; G.focus=[G.pid]; G.targetsShow=[];
-  setPrompt(th.prompt||"ボールは どこに なげる？","なげたい相手か、塁を タップしてね",teamNote(th.variants,th.all));
+  setPrompt(th.prompt||"ボールは どこに なげる？","なげたい あいてか、ベースを タップしてね",teamNote(th.variants,th.all));
   setConfirm("きめた！","",false); render();
 }
 function pickThrowAt(f){
@@ -1374,8 +1384,8 @@ function confirmThrow(){
   rec.throwGrade=ok?"ok":"ng"; rec.throwPts=ok?50:0; G.score+=rec.throwPts; $("scoreChip").textContent=G.score+"てん";
   G.phase="result"; G._afterThrow=true;
   const note=teamNote(th.variants,th.all);
-  if(ok){sfxThrow();burst(true);setPrompt("ナイス！  +50てん",th.why||"",note);setConfirm("つぎへ","good",false)}
-  else {sfxBad();setPrompt("ざんねん…  0てん","せいかいは：「"+th.variants.map(v=>v.label).join("」か「")+"」。 "+(th.why||""),note);setConfirm("つぎへ","bad",false)}
+  if(ok){sfxThrow();burst(true);setPrompt("ナイス！  +50てん",th.why||"",note);charaShow("pChara","correct");setConfirm("つぎへ","good",false)}
+  else {sfxBad();setPrompt("ざんねん…  0てん","せいかいは：「"+th.variants.map(v=>v.label).join("」か「")+"」。 "+(th.why||""),note);charaShow("pChara","wrong");setConfirm("つぎへ","bad",false)}
   const ans=[]; th.variants.forEach(v=>v.answers.forEach(a=>ans.push(a)));
   G.focus=[G.pid,...ans];
   G.targetsShow=[]; th.variants.forEach(v=>(v.bases||[]).forEach(b=>G.targetsShow.push({pos:BASES[b],r:16,ok:true})));
@@ -1386,9 +1396,9 @@ function nextQuestion(){ G._afterThrow=false; G.i++; if(G.i>=G.queue.length) sho
 
 function rankOf(results){
   const n=results.length||1, oks=results.filter(r=>r.grade==="ok"||r.grade==="near").length, ratio=oks/n;
-  if(ratio>=.89||(n>=8&&oks>=8)) return {name:"プロ級",msg:"すばらしい！ プロみたいだよ！",color:"#c49a00"};
-  if(ratio>=.55) return {name:"レギュラー",msg:"いい感じ！ この調子でいこう！",color:"#1d4ed8"};
-  return {name:"練習あるのみ",msg:"大丈夫。もういちど動いてみよう！",color:"#d12828"};
+  if(ratio>=.89||(n>=8&&oks>=8)) return {name:"プロきゅう",msg:"すばらしい！ プロみたいだよ！",color:"#c49a00"};
+  if(ratio>=.55) return {name:"レギュラー",msg:"いい かんじ！ この ちょうしで いこう！",color:"#1d4ed8"};
+  return {name:"れんしゅう あるのみ",msg:"だいじょうぶ。もう いちど うごいてみよう！",color:"#d12828"};
 }
 function showScore(preset){
   if(typeof closeActionSheet==="function") closeActionSheet();
@@ -1416,13 +1426,14 @@ function showScore(preset){
     const ev=evalStage(G.results); stars=ev.stars;
     rk=[{name:"れんしゅう あるのみ",color:"#d12828",msg:"もういちど チャレンジ！ ヒントを よんでみよう。"},
         {name:"ベンチ入り",color:"#c49a00",msg:"クリア！ 「ぴったり」と 「やりなおし なし」で ★を ふやそう。"},
-        {name:"レギュラー級",color:"#1d4ed8",msg:"クリア！ あと ★1つ！"},
-        {name:"プロ級",color:"#15915a",msg:"ぴったり＆やりなおし なしで クリア！ かんぺき！"}][stars];
+        {name:"レギュラーきゅう",color:"#1d4ed8",msg:"クリア！ あと ★1つ！"},
+        {name:"プロきゅう",color:"#15915a",msg:"ぴったり＆やりなおし なしで クリア！ かんぺき！"}][stars];
   } else {
     const oks=G.results.filter(r=>r.grade!=="ng").length, n=G.results.length||1, pct=oks/n;
     stars=pct>=.7?1+(pct>=.8?1:0)+(pct>=.9?1:0):0;
   }
   $("scoreStars").textContent=starStr(stars);
+  charaShow("rankChara", stars>0?"clear":"wrong");
   if(!preset && window.__SND){ const evS=isStage?evalStage(G.results):null; __SND.celebrate(stars, isStage?!!(evS&&evS.cl):stars>0); }
   $("rankName").textContent=rk.name; $("rankName").style.color=rk.color; $("rankPts").textContent=G.score+"てん"; $("rankMsg").textContent=rk.msg;
   let line="", res=null, sres=null;
@@ -1448,10 +1459,10 @@ function showScore(preset){
     $("bRetry").textContent=txt; $("bRetry").dataset.act=act;
     $("bMissed").classList.remove("on");
     if(!preset&&sres&&sres.newClear){
-      if(FREE_BUILD&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","すごい！ ここまで クリアしたよ。1-3 から さきは 監督・コーチ向けプラン か 保護者向けプラン で あそべるよ。");
+      if(FREE_BUILD&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","すごい！ ここまで クリアしたよ。1-3 から さきは かんとく・コーチむけ プラン か ほごしゃむけ プラン で あそべるよ。");
       else if(nx<len) addMsg("🎉 1-"+(nx+1)+" かいほう！","1-"+(idx+1)+"「"+(KID_NAME[G.sid]||"")+"」を クリア！ つぎは 1-"+(nx+1)+"「"+(KID_NAME[STAGES[pos][nx]]||"")+"」に ちょうせん！");
       else addMsg("🏆 "+POS_INFO[pos][1]+"の ぜんぶの ステージ クリア！","すごい！ ほかの ポジションにも ちょうせんしよう。");
-    } else if(!preset&&FREE_BUILD&&cl&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","1-3 から さきは 監督・コーチ向けプラン か 保護者向けプラン で あそべるよ。");
+    } else if(!preset&&FREE_BUILD&&cl&&nx>=FREE_MAX_STAGE&&nx<len) addMsg("🎉 1-"+(idx+1)+" クリア！","1-3 から さきは かんとく・コーチむけ プラン か ほごしゃむけ プラン で あそべるよ。");
   } else {
     $("bRetry").textContent="もういちど チャレンジ"; $("bRetry").dataset.act="retry";
     const misses=G.results.filter(r=>r.grade==="ng"||r.throwGrade==="ng");
