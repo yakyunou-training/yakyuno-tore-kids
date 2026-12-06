@@ -65,7 +65,8 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #posList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .posCard{min-height:92px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #b9c7d4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;position:relative}
 .posCard:active{transform:translateY(2px);box-shadow:none}
-.posCard .lb{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
+.posCard .lb{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px;white-space:nowrap}
+.posCard .lb.wide{font-size:13px;letter-spacing:-0.07em}
 .posCard b{font-size:13px;line-height:1.2}
 .posCard small{font-size:11px;font-weight:700;color:#3d5167;line-height:1.2}
 .posCard .done{color:#c78c00}
@@ -123,6 +124,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #bMissed.on{display:block}
 #bToTitle.tertiary{background:transparent;box-shadow:none;min-height:52px;text-decoration:underline;text-underline-offset:3px;color:#3d5167;font-size:16px}
 .plabel{font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;font-size:14px;pointer-events:none}
+.plabel.wide{font-size:9px;letter-spacing:-0.5px}
 #sc-score{text-align:center;padding-top:8px;overflow:auto}
 #scoreActions{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(#eef3f700,#eef3f7 18px,#eef3f7);padding:18px 10px calc(12px + env(safe-area-inset-bottom));}
 #scoreActions .inner,#scoreActions{max-width:520px;margin:0 auto}
@@ -131,7 +133,8 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #sc-score .sit{font-size:14px;font-weight:700;color:#3d5167;margin:0 0 10px}
 #board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 #board .cell{background:#fff;border-radius:14px;padding:8px 4px;box-shadow:0 2px 0 #b9c7d4}
-#board .lb{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center}
+#board .lb{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#board .lb.wide{font-size:11px;letter-spacing:-0.08em}
 #board .mark{font-size:26px;font-weight:800;line-height:1.1;margin:2px 0}
 #board .pts{font-size:12px;font-weight:700;color:#3d5167}
 #board .st{font-size:10px;color:#6b7c8e}
@@ -151,6 +154,17 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #toast.on{display:block}
 #bPlans{display:none;margin:14px auto 4px;border:0;background:none;color:#3d5167;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;min-height:44px}
 #bPlans.on{display:block}
+
+.progClear{display:block;margin:18px auto 6px;border:0;background:none;color:#6a7a8b;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+#eraseModal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:33;padding:16px}
+#eraseModal.on{display:flex}
+#eraseModal .box{background:#fff;border-radius:18px;padding:16px 16px 14px;width:min(92vw,360px);text-align:center;box-shadow:0 8px 28px #0004}
+#eraseModal img{display:none;width:96px;height:96px;margin:0 auto 4px;object-fit:contain;pointer-events:none}
+#eraseModal img.on{display:block}
+#eraseModal h3{margin:4px 0 8px;font-size:20px;line-height:1.35;line-break:strict;word-break:keep-all}
+#eraseModal p{margin:0 0 14px;font-size:15px;font-weight:700;line-height:1.55;color:#3d5167;line-break:strict;word-break:keep-all}
+#eraseModal .stack{margin-top:4px}
+#bEraseYes{min-height:52px;border:0;border-radius:12px;background:transparent;font-size:16px;font-weight:800;color:#3d5167;width:100%;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
 #lockModal,#planModal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:32;padding:16px}
 #lockModal.on,#planModal.on{display:flex}
 #lockModal .box,#planModal .box{background:#fff;border-radius:18px;padding:16px 16px 14px;width:min(92vw,360px);text-align:left;box-shadow:0 8px 28px #0004;max-height:min(86vh,560px);overflow:auto}
@@ -190,6 +204,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
   <div class="panel" id="lvInfo"></div>
   <div id="sitList"></div>
   <button type="button" id="bPlans2" class="plans2">かんとく・コーチ／ほごしゃの かたへ</button>
+  <button type="button" id="bProgClear" class="progClear">きろくを けす</button>
 </section>
 
 <section id="sc-play" class="screen">
@@ -240,6 +255,19 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
   <button id="bHistClear" class="big" type="button">きろくを ぜんぶ けす</button>
 </section>
 
+</div>
+
+
+<div id="eraseModal" role="dialog" aria-modal="true" aria-labelledby="eraseTtl" aria-describedby="eraseMsg">
+  <div class="box">
+    <img id="eraseChara" alt="" width="96" height="96" loading="lazy" decoding="async">
+    <h3 id="eraseTtl">ほんとうに けす？</h3>
+    <p id="eraseMsg">ほしや クリアの きろくが きえます。あとから もどせません。</p>
+    <div class="stack">
+      <button type="button" id="bEraseNo" class="big yellow">やめる</button>
+      <button type="button" id="bEraseYes">けす</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -306,8 +334,9 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
 const POS_ORDER = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
-const POS_INFO = { P:["ピ","ピッチャー"], C:["キ","キャッチャー"], "1B":["一","ファースト"], "2B":["二","セカンド"], "3B":["三","サード"],
-                   SS:["シ","ショート"], LF:["左","レフト"], CF:["中","センター"], RF:["右","ライト"] };
+const POS_INFO = { P:["ピ","ピッチャー"], C:["キ","キャッチャー"], "1B":["ファ","ファースト"], "2B":["セカ","セカンド"], "3B":["サ","サード"],
+                   SS:["シ","ショート"], LF:["レ","レフト"], CF:["セン","センター"], RF:["ライ","ライト"] };
+function setMark(el,text){ const s=text||""; el.textContent=s; el.classList.toggle("wide",s.length===2); }
 const BASE_POS = { P:[0,60], C:[0,-14], "1B":[58,88], "2B":[28,112], "3B":[-60,90], SS:[-30,112], LF:[-125,230], CF:[0,265], RF:[125,230] };
 function actors(over, extra){
   const a={}; over=over||{};
@@ -905,7 +934,7 @@ function drawPlayerTo(g,a,p,o){
   o=o||{}; const [x,y]=S(p), r=o.mine&&o.big?R_PLAYER+2:R_PLAYER;
   el("circle",{cx:x+1.5,cy:y+2,r,fill:"#0004"},g);
   el("circle",{cx:x,cy:y,r,fill:a.team==="r"?"#e8452c":(o.mine?"#1a3fd6":"#1d4ed8"),stroke:o.mine?"#ffd23f":"#fff","stroke-width":o.mine?3.4:2},g);
-  const t=el("text",{x,y:y+.5,class:"plabel"},g);t.textContent=a.label;
+  const t=el("text",{x,y:y+.5,class:(a.label&&a.label.length===2)?"plabel wide":"plabel"},g);t.textContent=a.label;
   if(o.pulse) el("circle",{cx:x,cy:y,r:r+8,fill:"none",stroke:"#ffd23f","stroke-width":2,opacity:".7"},g);
 }
 const svg=$("svg");
@@ -970,6 +999,19 @@ const CHARA_DIR="../chara/";
 const CHARA_ALT={greet:"ボールの こが てを ふって いるよ",correct:"ボールの こが とびあがって よろこんでいるよ",wrong:"ボールの こが、おしい、つぎ がんばろう、と いっているよ",clear:"ボールの こが トロフィーを もって よろこんでいるよ"};
 function charaShow(id,kind){ const im=$(id); if(!im) return; im.src=CHARA_DIR+"ball-"+kind+".webp"; im.alt=CHARA_ALT[kind]||""; im.classList.add("on"); }
 function charaHide(id){ const im=$(id); if(im) im.classList.remove("on"); }
+
+function eraseModalOn(){ return $("eraseModal").classList.contains("on"); }
+function openEraseModal(){ charaShow("eraseChara","wrong"); $("eraseModal").classList.add("on"); $("bEraseNo").focus(); }
+function closeEraseModal(){ $("eraseModal").classList.remove("on"); charaHide("eraseChara"); }
+
+function eraseProgress(){
+  lsDel(LS.posprog); lsDel(LS.prog);   // 星・クリア・解放。旧progも消さないと ひきつぎで もどる
+  closeEraseModal();
+  buildTitle();
+  if(G.pickPos) openStages(G.pickPos);
+  toast("きろくを けしたよ");
+}
+
 function setPrompt(m,s,n){ charaHide("pChara"); $("pMain").textContent=m||""; $("pSub").textContent=s||""; $("pNote").textContent=n||""; $("pNote").classList.toggle("on",!!n); }
 function setConfirm(label,cls,enabled){ const b=$("bConfirm"); b.textContent=label; b.className=cls||""; b.disabled=enabled===false; }
 /* ---- ステージと進み具合（この端末の localStorage だけ）。bbdef.posprog.v1：st["POS|sid"]={cl,stars,ok,n,t,tries,m?}
@@ -1079,7 +1121,7 @@ function buildPosList(){
   POS_ORDER.forEach(pos=>{
     const ps=posStat(pos), b=document.createElement("button"); b.type="button"; b.className="posCard"; b.dataset.pos=pos;
     b.innerHTML='<span class="lb"></span><b></b><small></small>';
-    b.querySelector(".lb").textContent=POS_INFO[pos][0]; b.querySelector("b").textContent=POS_INFO[pos][1];
+    setMark(b.querySelector(".lb"),POS_INFO[pos][0]); b.querySelector("b").textContent=POS_INFO[pos][1];
     const sm=b.querySelector("small"); sm.textContent=ps.cleared+"/"+ps.total+" クリア"; if(ps.cleared===ps.total) sm.classList.add("done");
     b.onclick=()=>{ actx(); openStages(pos); };
     box.appendChild(b);
@@ -1415,7 +1457,7 @@ function showScore(preset){
     const cell=document.createElement("div"); cell.className="cell";
     const mark=r.grade==="ok"?"○":r.grade==="near"?"△":"×";
     cell.innerHTML='<div class="lb"></div><div class="mark"></div><div class="pts"></div><div class="st"></div>';
-    cell.querySelector(".lb").textContent=r.lb||a.label; cell.querySelector(".mark").textContent=mark;
+    setMark(cell.querySelector(".lb"),r.lb||a.label); cell.querySelector(".mark").textContent=mark;
     cell.querySelector(".mark").style.color=mark==="○"?"#15915a":mark==="△"?"#c49a00":"#d12828";
     cell.querySelector(".pts").textContent=(r.pts+(r.throwPts||0))+"てん"+(r.throwGrade?(r.throwGrade==="ok"?" なげ○":" なげ×"):"");
     cell.querySelector(".st").textContent=G.mode==="random"?(KID_NAME[r.sid]||SIT_BY_ID[r.sid].shortTitle):(r.st||"");
@@ -1572,6 +1614,11 @@ $("bRandomAll").onclick=()=>{ actx(); startRandom(); };
 $("bFly").onclick=()=>{ actx(); G.pickPos=null; startAll("f1"); };
 $("bPlans2").onclick=()=>openPlanModal();
 $("bLvBack").onclick=()=>{ buildTitle(); show("sc-title"); };
+$("bProgClear").onclick=()=>openEraseModal();
+$("bEraseNo").onclick=()=>closeEraseModal();
+$("bEraseYes").onclick=()=>eraseProgress();
+$("eraseModal").addEventListener("click",e=>{ if(e.target===$("eraseModal")) closeEraseModal(); });
+
 $("bMute").onclick=()=>{ actx(); setMuted(true); };
 $("bMute2").onclick=()=>{ actx(); setMuted(true); };
 $("bHist").onclick=showHist;
@@ -1644,6 +1691,8 @@ window.__GAME={
   stages:pos=>STAGES[pos].map((sid,i)=>Object.assign(stageStat(pos,i),{unlocked:stageUnlocked(pos,i)})),
   stageIds:pos=>STAGES[pos].slice(), allStages:()=>JSON.parse(JSON.stringify(STAGES)),
   progress:()=>loadPP(), progClear:()=>{lsDel(LS.posprog);lsDel(LS.prog);buildTitle()},
+  openEraseModal, closeEraseModal, eraseProgress, eraseModalOn,
+
   startStage:(p,i,o)=>startStage(p,i,o&&o.skipHit?{skipHit:true}:undefined), stageUnlocked, posStat, lockTap,
   setUnlockAll:v=>{ if(v) COACH.u=1; else delete COACH.u; saveCoach(); buildTitle(); },
   flyCases:sid=>SIT_BY_ID[sid].cases.map(c=>({id:c.id,answers:c.answers,eff:effVariants(sid,c.id).map(v=>v.id)})),
