@@ -216,6 +216,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 const PASS_RATE = .7;
 const LS_KEY = "bbrules.prog.v1";
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
+const FIELD_VB = "-185 -305 370 333";
 const LOCAL_NOTE = "たいかいや 学年によって、このルールを つかわない（または おしえない）ことが あります。しあいの まえに、たいかいの ようこうや かんとくに かくにんしてね。";
 
 const LEVELS = [
@@ -272,7 +273,7 @@ const LEVELS = [
       choices:[{id:"a",label:"フォアボール"},{id:"b",label:"さんしん"},{id:"c",label:"ファウル"}],
       answer:"b",
       kid:"ストライクが 3こで さんしんだよ。キャッチャーが きちんと とれば、バッターは アウトに なるよ。",
-      adult:"定義73「ストライク」。第3ストライクを捕手が正規に捕球すれば打者アウト（5.09(a)(2)）。捕逸時は5.05(a)(2)（振り逃げはレベル8）。",
+      adult:"定義73「ストライク」。第3ストライクを捕手が正規に捕球すれば打者アウト（5.09(a)(2)）。捕逸時は5.05(a)(2)（振り逃げはレベル11）。",
       source:"公認野球規則 定義73、5.09(a)(2)"},
     {id:"L2-2", type:"choice", field:"count",
       prompt:"ボールが 4こ になると、どうなる？",
@@ -309,7 +310,52 @@ const LEVELS = [
   ]
 },
 {
-  id:"L3", no:"3", title:"フェアとファウル", desc:"どこに おちたら フェア？",
+  id:"L9", no:"3", title:"ストライクゾーン", desc:"どこまでが ストライク？",
+  qs:[
+    {id:"L9-1", type:"choice", field:"zone",
+      prompt:"ストライクゾーンの たかさは、どこから どこまで？",
+      sit:{zone:"height"},
+      choices:[{id:"a",label:"むね あたりから ひざの した まで"},{id:"b",label:"あたまから あしの さきまで"},{id:"c",label:"かたから ひざの あたりまで"}],
+      answer:"a",
+      kid:"たかさは、かた と ズボンの まん中（むね あたり）から、ひざの した まで だよ。たかすぎる たまや、ひくすぎる たまは ボールだよ。",
+      adult:"定義「ストライクゾーン」。上限は、打者の肩の上部とユニフォームのズボンの上部との中間点に引いた水平ライン。下限は、膝頭の下部のライン。左右はホームプレートの幅で決まる五角柱の空間。打者の姿勢は、打つための準備をしたときの姿勢で決める。",
+      source:"公認野球規則 定義「ストライクゾーン」"},
+    {id:"L9-2", type:"choice", field:"zone",
+      prompt:"たかさは ゾーンの 中。たまが ホームベースの はしっこ（かど）の 上を とおった。ストライク？ ボール？",
+      sit:{zone:"corner"},
+      choices:[{id:"a",label:"ストライク"},{id:"b",label:"ボール"},{id:"c",label:"デッドボール"}],
+      answer:"a",
+      kid:"ホームベースの はしっこの 上を とおった たまも、ゾーンの 中。ストライクだよ。たまの いちぶでも ゾーンに かかれば ストライク。",
+      adult:"ストライクゾーンは本塁上の五角柱の空間で、左右はホームプレートの幅（定義「ストライクゾーン」）。投球の一部でもこの空間をインフライトで通過すればストライク（定義73(b)）なので、プレートの角（はし）の上を通った投球もストライク。",
+      source:"公認野球規則 定義「ストライクゾーン」、定義73(b)"},
+    {id:"L9-3", type:"choice", field:"zone",
+      prompt:"たまが じめんに ワンバウンドしてから、ストライクゾーンを とおった。ストライク？ ボール？",
+      sit:{zone:"bounce"},
+      choices:[{id:"a",label:"ストライク"},{id:"b",label:"ボール"},{id:"c",label:"ファウル"}],
+      answer:"b",
+      kid:"じめんに ワンバウンドした たまは、その あと ゾーンを とおっても ボールだよ。ストライクに なるのは、じめんに つく まえに ゾーンを とおった とき。",
+      adult:"ストライクになるのは、投球がインフライト（地面に触れる前）でゾーンを通過した場合（定義73(b)）。地面に触れた投球は、その後ゾーンを通ってもストライクにならない。打者がワンバウンドの投球を打った場合は、打った打球として扱われる。",
+      source:"公認野球規則 定義73(b)"},
+    {id:"L9-4", type:"choice", field:"zone",
+      prompt:"バットを ふっていない ときに、たまが バッターの からだに あたった。バッターは よけようと していた。どうなる？",
+      sit:{zone:"hbp"},
+      choices:[{id:"a",label:"デッドボールで いちるいへ すすむ"},{id:"b",label:"ストライクに なる"},{id:"c",label:"バッターは アウト"}],
+      answer:"a",
+      kid:"バットを ふらずに、よけようと していたのに たまが からだに あたったら デッドボール。バッターは いちるいへ すすめるよ。",
+      adult:"5.05(b)(2)、5.06(c)(1)。打とうとしない投球が打者に触れたらボールデッドで、打者に一塁が与えられる。ただし、ゾーンの中で当たった場合や、打者が避けようとしなかった場合は、一塁は与えられずストライクになる（5.05(b)(2)(A)(B)）。",
+      source:"公認野球規則 5.05(b)(2)、5.06(c)(1)"},
+    {id:"L9-5", type:"choice", field:"zone",
+      prompt:"ストライクゾーンの そとの たまを、バットを ふって からぶりした。どうなる？",
+      sit:{zone:"swing"},
+      choices:[{id:"a",label:"ボール"},{id:"b",label:"ストライク"},{id:"c",label:"デッドボール"}],
+      answer:"b",
+      kid:"ゾーンの そとの たまは、みのがせば ボール。でも バットを ふって からぶりしたら ストライクだよ。",
+      adult:"定義73(a)。打者が打とうとして空振りした投球は、ゾーンの内外に関係なくストライク。",
+      source:"公認野球規則 定義73(a)"}
+  ]
+},
+{
+  id:"L3", no:"4", title:"フェアとファウル", desc:"どこに おちたら フェア？",
   qs:[
     {id:"L3-1", type:"fairfoul", field:"fairfoul",
       prompt:"ボールが ないやの まん中で とまった。フェア？ ファウル？",
@@ -320,7 +366,7 @@ const LEVELS = [
       adult:"定義25(a) 本塁一塁間または本塁三塁間のフェア地域内に止まったもの。定義33 各ファウルラインはファウル地域に含まれない（ライン上はフェア）。",
       source:"公認野球規則 定義25(a)、定義33"},
     {id:"L3-2", type:"fairfoul", field:"fairfoul",
-      prompt:"ボールが いちるいせんの そと（ファウルがわ）で とまって とまった。フェア？ ファウル？",
+      prompt:"ボールが いちるいせんの そと（ファウルがわ）で おちて とまった。フェア？ ファウル？",
       ff:{pos:[52,22], label:"とまった"},
       answer:"foul",
       kid:"いちるいと ホームの あいだで、ラインの そとに 出て とまったら ファウルだよ。",
@@ -350,7 +396,7 @@ const LEVELS = [
   ]
 },
 {
-  id:"L4", no:"4", title:"ファウルとカウント", desc:"2ストライクの あとは？",
+  id:"L4", no:"5", title:"ファウルとカウント", desc:"2ストライクの あとは？",
   qs:[
     {id:"L4-1", type:"choice", field:"count",
       prompt:"いま 0ボール 0ストライク。バッターが ファウルを うった（だれも とっていない）。カウントは？",
@@ -395,7 +441,97 @@ const LEVELS = [
   ]
 },
 {
-  id:"L5", no:"5", title:"はしる・もどる", desc:"フライの ときは？",
+  id:"L10", no:"6", title:"タイム", desc:"「タイム！」は だれが いう？",
+  qs:[
+    {id:"L10-1", type:"choice", field:"mini",
+      prompt:"ランナーが じぶんで「タイム！」と いった。プレーは とまる？",
+      sit:{scene:"timeCall", outs:0},
+      choices:[{id:"a",label:"とまる"},{id:"b",label:"とまらない。しんぱんが いってから とまる"},{id:"c",label:"チェンジに なる"}],
+      answer:"b",
+      kid:"ランナーや しゅびの 人が「タイム！」と いっただけでは、プレーは とまらないよ。しんぱんが「タイム」と いってから とまるよ。その まえに ベースを はなれると、タッチで アウトに なる ことが あるよ。",
+      adult:"定義15「ボールデッド」および5.02、5.06(c)。ボールデッドになるのは審判が宣告（タイムなど）したとき。プレーヤーの「タイム」の申し出だけでは停止しない。タイムを認めるかは審判の判断。",
+      source:"公認野球規則 定義15、5.02、5.06(c)"},
+    {id:"L10-2", type:"choice", field:"mini",
+      prompt:"ランナーが にるいの ベースの 上に いる とき、くつひもが ほどけた。どうする？",
+      sit:{scene:"timeShoe", outs:1},
+      choices:[{id:"a",label:"ベースを ふんだ まま、しんぱんに タイムを おねがいする"},{id:"b",label:"ベースを はなれて、ひもを むすぶ"},{id:"c",label:"じぶんで「タイム」と いって ベースを はなれる"}],
+      answer:"a",
+      kid:"ベースを ふんだ まま、しんぱんに「タイムを ください」と おねがいしよう。しんぱんが いう まえに ベースを はなれると、タッチで アウトに なる ことが あるよ。",
+      adult:"走者が塁を離れる前に、審判のタイム宣告が必要。自分で「タイム」と言っただけではボールデッドにならない。",
+      source:"公認野球規則 定義15、5.06(c)"},
+    {id:"L10-3", type:"choice", field:"mini",
+      prompt:"しんぱんが「タイム！」と いった あと、ランナーが ベースから はなれて タッチされた。どうなる？",
+      sit:{scene:"timeAfter", outs:0},
+      choices:[{id:"a",label:"アウトに ならない"},{id:"b",label:"アウトに なる"},{id:"c",label:"チェンジに なる"}],
+      answer:"a",
+      kid:"しんぱんが「タイム！」と いった あとは、ボールデッド（プレーが とまって いる）。ベースから はなれて タッチされても、アウトに ならないよ。",
+      adult:"タイム宣告後はボールデッドで、その間のプレイは原則として認められない。5.06(c)。",
+      source:"公認野球規則 定義15、5.06(c)"},
+    {id:"L10-4", type:"choice", field:"mini",
+      prompt:"タイムの あと、しあいを もういちど はじめる あいずは？",
+      sit:{scene:"timePlay", outs:0},
+      choices:[{id:"a",label:"しんぱんが「プレイ！」と いう"},{id:"b",label:"ピッチャーが ボールを もつ"},{id:"c",label:"ランナーが はしりだす"}],
+      answer:"a",
+      kid:"しんぱんが「プレイ！」と いったら、しあいが また はじまるよ。それまで ボールデッドだよ。",
+      adult:"ボールデッドの後、投手が投手板を踏んでボールを持ち、審判が「プレイ」を宣告するとボールインプレイになる（5.11、定義14）。",
+      source:"公認野球規則 5.11、定義14"},
+    {id:"L10-5", type:"choice", field:"mini",
+      prompt:"ピッチャーに ボールが もどった。じどうで タイムに なる？",
+      sit:{scene:"timePitcher", outs:0},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない。しんぱんが いうまで プレーは つづく"},{id:"c",label:"チェンジに なる"}],
+      answer:"b",
+      kid:"ピッチャーに ボールが もどっても、じどうでは タイムに ならないよ。しんぱんが「タイム」と いうまで、プレーは つづいて いるよ。",
+      adult:"投手がボールを持っただけではボールデッドにならない。走者は引き続き進塁でき、守備側もアウトにできる。タイムは審判の宣告による。",
+      source:"公認野球規則 定義15、5.06(c)"}
+  ]
+},
+{
+  id:"L11", no:"7", title:"かけぬけ・ベースのルール", desc:"いちるいは かけぬけて いい？",
+  qs:[
+    {id:"L11-1", type:"choice", field:"mini",
+      prompt:"うった バッターが、いちるいを ぜんそくりょくで かけぬけた。だいじょうぶ？",
+      sit:{scene:"over1"},
+      choices:[{id:"a",label:"だいじょうぶ。その あと ファウルがわへ もどると よい"},{id:"b",label:"だめ。すぐに とまらないと アウト"},{id:"c",label:"にるいまで いかないと アウト"}],
+      answer:"a",
+      kid:"いちるいは、ぜんそくりょくで かけぬけても だいじょうぶだよ。かけぬけた あとは、ファウルがわへ まがって もどると あんぜんだよ。",
+      adult:"5.09(b)(11)（旧5.09(b)(4)例外）。打者走者は一塁をオーバーラン（駆け抜け）しても、すぐに帰塁すればアウトにならない。二塁へ向かう動作をすると触球でアウトになりうる。",
+      source:"公認野球規則 5.09(b)(11)"},
+    {id:"L11-2", type:"choice", field:"mini",
+      prompt:"にるいや さんるいを、かけぬけても だいじょうぶ？",
+      sit:{scene:"over2"},
+      choices:[{id:"a",label:"だいじょうぶ"},{id:"b",label:"だめ。ベースから はなれると タッチで アウト"},{id:"c",label:"ホームまで かけぬけて よい"}],
+      answer:"b",
+      kid:"かけぬけて いいのは いちるいだけ。にるいや さんるいで ベースから はなれると、タッチで アウトに なるよ。ベースの 上で とまろう。",
+      adult:"駆け抜けが認められるのは一塁だけ（5.09(b)(11)）。二塁・三塁で離塁した走者は、触球されればアウト（5.09(b)(4)）。",
+      source:"公認野球規則 5.09(b)(4)、5.09(b)(11)"},
+    {id:"L11-3", type:"choice", field:"mini",
+      prompt:"いちるいを かけぬけた あと、にるいへ いこうと して フェアがわへ うごいた。どうなる？",
+      sit:{scene:"over1turn"},
+      choices:[{id:"a",label:"タッチされたら アウトに なる"},{id:"b",label:"いつでも セーフ"},{id:"c",label:"ファウルに なる"}],
+      answer:"a",
+      kid:"いちるいを かけぬけた あと、にるいへ いく つもりで フェアがわへ うごくと、ボールを もった しゅびに タッチされたら アウトだよ。",
+      adult:"5.09(b)(11)。一塁を駆け抜けた打者走者でも、二塁へ向かう動作（意思）を示した場合は、触球されればアウトになりうる。",
+      source:"公認野球規則 5.09(b)(11)"},
+    {id:"L11-4", type:"choice", field:"mini",
+      prompt:"ランナーが にるいの ベースを ふみわすれて、とおりすぎた。どうなる？",
+      sit:{scene:"missed"},
+      choices:[{id:"a",label:"もどって ふみなおさないと、アウトに なる ことが ある"},{id:"b",label:"とおりすぎても セーフ"},{id:"c",label:"その ばで じどうで アウト"}],
+      answer:"a",
+      kid:"ベースを ふみわすれたら、もどって ふみなおそう。ふみなおさないと、しゅびが「ふんで いない！」と うったえたら（アピール）、アウトに なる ことが あるよ。",
+      adult:"走者は各塁に触れる義務がある。塁の踏み忘れ（空過）は、守備側のアピールでアウト（5.09(c)(2)）。自動的にアウトにはならない。",
+      source:"公認野球規則 5.09(c)(2)"},
+    {id:"L11-5", type:"choice", field:"mini",
+      prompt:"うしろの ランナーが、まえの ランナーを おいこして しまった。どうなる？",
+      sit:{scene:"passing"},
+      choices:[{id:"a",label:"おいこした ランナーが アウト"},{id:"b",label:"おいこされた ランナーが アウト"},{id:"c",label:"ふたりとも セーフ"}],
+      answer:"a",
+      kid:"まえの ランナーを おいこした ほうの ランナーが アウトだよ。じゅんばんを まもって はしろう。",
+      adult:"5.09(b)(9)。後位の走者が前位のまだアウトになっていない走者を追い越した場合、追い越した走者がアウトになる。",
+      source:"公認野球規則 5.09(b)(9)"}
+  ]
+},
+{
+  id:"L5", no:"8", title:"はしる・もどる", desc:"フライの ときは？",
   qs:[
     {id:"L5-1", type:"choice", field:"mini",
       prompt:"0アウト、ランナー にるい。フライが あがった。ランナーは いつ はしる？",
@@ -430,7 +566,7 @@ const LEVELS = [
       adult:"リタッチ義務は飛球が正規に捕られた場合（5.09(c)(1)）。捕球されなければ、走者は進塁してよい。",
       source:"公認野球規則 5.09(c)(1)"},
     {id:"L5-5", type:"choice", field:"mini",
-      prompt:"1アウト さんるい。が いや フライを とられた。さんるいランナーは？",
+      prompt:"1アウト さんるい。がいや フライを とられた。さんるいランナーは？",
       sit:{outs:1, runners:["3B"], fly:true},
       choices:[{id:"a",label:"とった あと、さんるいに ふれてから ホームへ はしって よい"},{id:"b",label:"はしっては いけない"},{id:"c",label:"とる まえに スタート しないと だめ"}],
       answer:"a",
@@ -440,7 +576,7 @@ const LEVELS = [
   ]
 },
 {
-  id:"L6", no:"6", title:"フォースとタッチ", desc:"ふむ？ タッチする？",
+  id:"L6", no:"9", title:"フォースとタッチ", desc:"ふむ？ タッチする？",
   qs:[
     {id:"L6-1", type:"choice", field:"mini",
       prompt:"ランナー いちるい。ゴロが とんだ。いちるいランナーを アウトに するには？",
@@ -485,51 +621,52 @@ const LEVELS = [
   ]
 },
 {
-  id:"L7", no:"7", title:"インフィールドフライ", desc:"インフィールドフライの とくべつな ルール",
+  id:"L12", no:"10", title:"とうるい", desc:"タッチで アウト？",
   qs:[
-    {id:"L7-1", type:"choice", field:"none",
-      prompt:"インフィールドフライを しんぱんが いう のは、どんな とき？",
-      choices:[{id:"a",label:"いつでも、ないやに あがった フライ"},{id:"b",label:"0アウトか 1アウトで、ランナーが いちるいと にるい、または ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フェアの フライ"},{id:"c",label:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）ときの、ないやの フライ"}],
+    {id:"L12-1", type:"choice", field:"mini",
+      prompt:"とうるいを している ランナーを、アウトに するには？",
+      sit:{scene:"stealTag"},
+      choices:[{id:"a",label:"ボールを もって ベースを ふむ だけ"},{id:"b",label:"ボールを もって ランナーに タッチする"},{id:"c",label:"ピッチャーが ボールを もてば アウト"}],
       answer:"b",
-      kid:"0アウト または 1アウトで、ランナーが いちるいと にるい（または ぜんぶの るい＝まんるい）に いる とき。インフィールダーが ふつうに とれる フェアの フライだよ。",
-      adult:"定義「インフィールドフライ」、5.09(a)(5)。投手・捕手と、そのプレイで内野に入って守る外野手も内野手として扱う。ライナーとバントの飛球は除く。",
-      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
-    {id:"L7-2", type:"choice", field:"mini",
-      prompt:"0アウト、ランナー いちるいだけ。ないやに フライが あがった。インフィールドフライに なる？",
-      sit:{outs:0, runners:["1B"], fly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とれなかったら なる"}],
-      answer:"b",
-      kid:"ランナーが いちるい だけの ときは、インフィールドフライに ならないよ。",
-      adult:"条件は走者一・二塁または満塁。一塁のみ、一・三塁、二・三塁は対象外。",
-      source:"公認野球規則 定義「インフィールドフライ」"},
-    {id:"L7-3", type:"choice", field:"mini",
-      prompt:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フライが あがった。インフィールドフライに なる？",
-      sit:{outs:2, runners:["1B","2B","3B"], fly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"しんぱんが その ばで きめる"}],
-      answer:"b",
-      kid:"2アウトの ときは、インフィールドフライに ならないよ。とられたら チェンジ。",
-      adult:"定義は無死か一死に限る。二死では宣告しない。",
-      source:"公認野球規則 定義「インフィールドフライ」"},
-    {id:"L7-4", type:"choice", field:"mini",
-      prompt:"0アウト いちるい・にるい。インフィールドフライを しんぱんが いった けど、しゅびの 人が とれず、ボールは フェアに おちた。バッターは？",
-      sit:{outs:0, runners:["1B","2B"], dropFly:true},
-      choices:[{id:"a",label:"とれなかったから セーフ"},{id:"b",label:"バッターは アウト。その まま つづき、ランナーは すすんで よい"},{id:"c",label:"ボールが とまって、ランナーは もどる"}],
-      answer:"b",
-      kid:"しんぱんが いったら、とれなくても バッターは アウトだよ。でも その まま つづくから、ランナーは じぶんで かんがえて すすんでも いいよ。すすんだ ランナーを アウトに するには タッチしないと だめ。",
-      adult:"定義「インフィールドフライ」、5.09(a)(5)。ボールインプレイ。打者がアウトのためフォースは解除。捕球されなかったのでリタッチ義務はない。",
-      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
-    {id:"L7-5", type:"choice", field:"mini",
-      prompt:"0アウト いちるい・にるい。バントした ボールが、ないやに 小さな フライに なった。インフィールドフライに なる？",
-      sit:{outs:0, runners:["1B","2B"], buntFly:true},
-      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とったら なる"}],
-      answer:"b",
-      kid:"バントの フライや ライナーは、インフィールドフライに ならないよ。",
-      adult:"定義「インフィールドフライ」はライナーおよびバントの飛球を除く。バントの小フライを内野手が故意に落とした場合は、別途「故意落球」の規則が問題になり得る（この問題の範囲外）。",
-      source:"公認野球規則 定義「インフィールドフライ」"}
+      kid:"とうるいは フォースでは ないよ。ボールを もって ベースを ふんだ だけでは アウトに ならない。ボールを もって、ランナーの からだに タッチしよう。",
+      adult:"盗塁はフォースプレイではない。塁を離れている走者は、ボールを持った野手に触球されてアウト（5.09(b)(4)）。塁に触球しただけではアウトにならない。",
+      source:"公認野球規則 5.09(b)(4)、定義30"},
+    {id:"L12-2", type:"choice", field:"mini",
+      prompt:"ランナーが とうるいを している とちゅうで、バッターが ファウルを うった。ランナーは？",
+      sit:{scene:"stealFoul"},
+      choices:[{id:"a",label:"もとの ベースに もどる"},{id:"b",label:"つぎの ベースへ すすむ"},{id:"c",label:"アウトに なる"}],
+      answer:"a",
+      kid:"ファウルに なったら、その たまは やりなおし。とうるいの とちゅうの ランナーは、もといた ベースに もどるよ。",
+      adult:"ファウルボール（捕えられなかったもの）はボールデッド。走者は投球当時に占有していた塁に戻る（定義32、5.06(c)）。",
+      source:"公認野球規則 定義32、5.06(c)"},
+    {id:"L12-3", type:"choice", field:"mini",
+      prompt:"ベースから はなれて いた ランナーに、ピッチャーから けんせいきゅうが きた。ランナーは どうする？",
+      sit:{scene:"pickoff"},
+      choices:[{id:"a",label:"タッチされる まえに ベースに もどる"},{id:"b",label:"そのまま つぎの ベースへ はしる"},{id:"c",label:"ベースから はなれた まま まつ"}],
+      answer:"a",
+      kid:"けんせいきゅうが きたら、タッチされる まえに ベースへ もどろう。ベースに ついて いれば、タッチされても アウトに ならないよ。",
+      adult:"離塁中の走者は触球でアウト（5.09(b)(4)）。触球される前に帰塁すればアウトにならない。",
+      source:"公認野球規則 5.09(b)(4)"},
+    {id:"L12-4", type:"choice", field:"mini",
+      prompt:"キャッチャーが たまを うしろに そらした。ランナーは どう できる？",
+      sit:{scene:"passedBall"},
+      choices:[{id:"a",label:"つぎの ベースへ すすめる"},{id:"b",label:"かならず もとの ベースに もどる"},{id:"c",label:"その ばで アウト"}],
+      answer:"a",
+      kid:"キャッチャーが たまを うしろに そらしたら、ランナーは つぎの ベースへ すすめるよ。すすむか どうかは、ようすを みて きめよう。",
+      adult:"捕逸・後逸はボールインプレイ。走者は自分の危険で進塁できる。必ず進む義務はない。",
+      source:"公認野球規則 5.06(b)(1)、定義「捕逸」"},
+    {id:"L12-5", type:"choice", field:"mini",
+      prompt:"とうるいは、どの ベースからでも できる？",
+      sit:{scene:"stealAny"},
+      choices:[{id:"a",label:"いちるい・にるい・さんるい、どこからでも できる"},{id:"b",label:"いちるいからだけ できる"},{id:"c",label:"さんるいからだけ できる"}],
+      answer:"a",
+      kid:"とうるいは、いちるいからでも、にるいからでも、さんるいからでも できるよ。つぎの ベースを ねらって はしるんだよ。",
+      adult:"走者は一塁・二塁・三塁のいずれからでも、次塁への盗塁を試みることができる。リードの可否や制限は大会・学年のローカルルールによるため、ここでは扱わない。",
+      source:"公認野球規則 定義「盗塁」"}
   ]
 },
 {
-  id:"L8", no:"8", title:"ふりにげ", desc:"3こ目の ストライクを とれなかったら",
+  id:"L8", no:"11", title:"ふりにげ", desc:"3こ目の ストライクを とれなかったら",
   local:true,
   qs:[
     {id:"L8-1", type:"choice", field:"mini",
@@ -572,6 +709,50 @@ const LEVELS = [
       kid:"ふりにげの あとは、ふつうに いちるいへ はしる バッターと おなじ。タッチするか、いちるいを ふめば アウトだよ。",
       adult:"5.09(a)(10)。第3ストライク後、一塁に触れる前に本人または一塁に触球されれば打者アウト。大会要項を確認。",
       source:"公認野球規則 5.09(a)(10)、5.05(a)(2)  ※学童大会により運用差あり"}
+  ]
+},
+{
+  id:"L7", no:"12", title:"インフィールドフライ", desc:"とくべつな ルール",
+  qs:[
+    {id:"L7-1", type:"choice", field:"none",
+      prompt:"インフィールドフライを しんぱんが いう のは、どんな とき？",
+      choices:[{id:"a",label:"いつでも、ないやに あがった フライ"},{id:"b",label:"0アウトか 1アウトで、ランナーが いちるいと にるい、または ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フェアの フライ"},{id:"c",label:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）ときの、ないやの フライ"}],
+      answer:"b",
+      kid:"0アウト または 1アウトで、ランナーが いちるいと にるい（または ぜんぶの るい＝まんるい）に いる とき。インフィールダーが ふつうに とれる フェアの フライだよ。",
+      adult:"定義「インフィールドフライ」、5.09(a)(5)。投手・捕手と、そのプレイで内野に入って守る外野手も内野手として扱う。ライナーとバントの飛球は除く。",
+      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
+    {id:"L7-2", type:"choice", field:"mini",
+      prompt:"0アウト、ランナー いちるいだけ。ないやに フライが あがった。インフィールドフライに なる？",
+      sit:{outs:0, runners:["1B"], fly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とれなかったら なる"}],
+      answer:"b",
+      kid:"ランナーが いちるい だけの ときは、インフィールドフライに ならないよ。",
+      adult:"条件は走者一・二塁または満塁。一塁のみ、一・三塁、二・三塁は対象外。",
+      source:"公認野球規則 定義「インフィールドフライ」"},
+    {id:"L7-3", type:"choice", field:"mini",
+      prompt:"2アウトで、ランナーが ぜんぶの るいに いる（まんるい）。インフィールダーが ふつうに とれる フライが あがった。インフィールドフライに なる？",
+      sit:{outs:2, runners:["1B","2B","3B"], fly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"しんぱんが その ばで きめる"}],
+      answer:"b",
+      kid:"2アウトの ときは、インフィールドフライに ならないよ。とられたら チェンジ。",
+      adult:"定義は無死か一死に限る。二死では宣告しない。",
+      source:"公認野球規則 定義「インフィールドフライ」"},
+    {id:"L7-4", type:"choice", field:"mini",
+      prompt:"0アウト いちるい・にるい。インフィールドフライを しんぱんが いった けど、しゅびの 人が とれず、ボールは フェアに おちた。バッターは？",
+      sit:{outs:0, runners:["1B","2B"], dropFly:true},
+      choices:[{id:"a",label:"とれなかったから セーフ"},{id:"b",label:"バッターは アウト。その まま つづき、ランナーは すすんで よい"},{id:"c",label:"ボールが とまって、ランナーは もどる"}],
+      answer:"b",
+      kid:"しんぱんが いったら、とれなくても バッターは アウトだよ。でも その まま つづくから、ランナーは じぶんで かんがえて すすんでも いいよ。すすんだ ランナーを アウトに するには タッチしないと だめ。",
+      adult:"定義「インフィールドフライ」、5.09(a)(5)。ボールインプレイ。打者がアウトのためフォースは解除。捕球されなかったのでリタッチ義務はない。",
+      source:"公認野球規則 定義「インフィールドフライ」、5.09(a)(5)"},
+    {id:"L7-5", type:"choice", field:"mini",
+      prompt:"0アウト いちるい・にるい。バントした ボールが、ないやに 小さな フライに なった。インフィールドフライに なる？",
+      sit:{outs:0, runners:["1B","2B"], buntFly:true},
+      choices:[{id:"a",label:"なる"},{id:"b",label:"ならない"},{id:"c",label:"とったら なる"}],
+      answer:"b",
+      kid:"バントの フライや ライナーは、インフィールドフライに ならないよ。",
+      adult:"定義「インフィールドフライ」はライナーおよびバントの飛球を除く。バントの小フライを内野手が故意に落とした場合は、別途「故意落球」の規則が問題になり得る（この問題の範囲外）。",
+      source:"公認野球規則 定義「インフィールドフライ」"}
   ]
 }
 ];
@@ -658,6 +839,7 @@ function saveLevel(lid,results,tries){
 
 /* ---------- field ---------- */
 function drawFieldBase(svgEl){
+  svgEl.setAttribute("viewBox",FIELD_VB);
   svgEl.replaceChildren();
   const defs=el("defs",{},svgEl);
   const clip=el("clipPath",{id:"fairClip"},defs);
@@ -719,14 +901,15 @@ function countHud(g,sit){
   $("sitTag").textContent=parts.join("　");
 }
 function drawSituation(sit){
+  sit=sit||{};
+  if(sit.scene){ drawScene(sit); return; }
   const svg=$("svg");
   const g=drawFieldBase(svg);
-  sit=sit||{};
   countHud(g,sit);
   const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
   (sit.runners||[]).forEach(b=>{
     const p=rpos[b]||BASES[b];
-    drawDot(g,p,"#e8452c","ラ",12);
+    drawDot(g,p,"#e8452c","R",12);
   });
   if(sit.batter) drawDot(g,[-16,2],"#e8452c","バ",12);
   if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
@@ -742,8 +925,332 @@ function drawSituation(sit){
     el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
   }
   if(sit.dropK||sit.bounceK){
-    drawDot(g,[0,-16],"#1d4ed8","キ",11);
+    drawDot(g,[0,-16],"#1d4ed8","C",11);
     drawBall(g,[14,-8],7);
+  }
+}
+
+
+/* ---------- あたらしい レベルの ず（タイム・かけぬけ・とうるい） ---------- */
+function sceneDot(g,p,fill,label,r){
+  r=r||11; const [x,y]=S(p);
+  el("circle",{cx:x+1.5,cy:y+2,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill,stroke:"#fff","stroke-width":2},g);
+  if(label){ const t=el("text",{x,y:y+.5,class:"plabel"},g); t.textContent=label;
+    if(label.length>1){ t.setAttribute("font-size","9.5"); t.setAttribute("letter-spacing","-.3"); } }
+}
+function sceneArrow(g,pts,color){
+  color=color||"#ffd23f";
+  const a=S(pts[pts.length-2]), b=S(pts[pts.length-1]);
+  const an=Math.atan2(b[1]-a[1],b[0]-a[0]), L=12, w=6.5;
+  const tip=[b[0]+Math.cos(an)*2, b[1]+Math.sin(an)*2];
+  const back=[tip[0]-Math.cos(an)*L, tip[1]-Math.sin(an)*L];
+  const cut=pts.slice(0,-1).map(S).concat([back]);
+  const dl=cut.map((p,i)=>(i?"L":"M")+" "+p.join(" ")).join(" ");
+  el("path",{d:dl,fill:"none",stroke:"#fff","stroke-width":6,opacity:".45","stroke-linecap":"round","stroke-linejoin":"round"},g);
+  el("path",{d:dl,fill:"none",stroke:color,"stroke-width":3,"stroke-dasharray":"6 4","stroke-linecap":"round","stroke-linejoin":"round"},g);
+  const p1=[back[0]-Math.sin(an)*w, back[1]+Math.cos(an)*w], p2=[back[0]+Math.sin(an)*w, back[1]-Math.cos(an)*w];
+  el("polygon",{points:[tip,p1,p2].map(q=>q.join(",")).join(" "),fill:color,stroke:"#fff","stroke-width":1.2,"stroke-linejoin":"round"},g);
+}
+function bubble(g,p,text,opt){
+  opt=opt||{};
+  const [x,y]=S(p);
+  const fs=opt.fs||13, tw=text.length*fs+18, h=fs+12;
+  const bg=el("g",{},g);
+  if(opt.tail){
+    const [tx,ty]=S(opt.tail);
+    el("line",{x1:x,y1:y,x2:tx,y2:ty,stroke:"#10243a","stroke-width":1.4},bg);
+  }
+  el("rect",{x:x-tw/2,y:y-h/2,width:tw,height:h,rx:h/2,fill:opt.fill||"#ffffffee",stroke:"#10243a","stroke-width":1.6},bg);
+  const t=el("text",{x,y:y+.5,class:"flabel","font-size":String(fs)},bg);
+  t.textContent=text; t.setAttribute("font-weight","800");
+}
+function mark(g,p,text,color){
+  const [x,y]=S(p);
+  const t=el("text",{x,y:y+.5,class:"flabel","font-size":"24"},g);
+  t.textContent=text; t.setAttribute("font-weight","900"); t.setAttribute("fill",color);
+  t.setAttribute("stroke","#fff"); t.setAttribute("stroke-width","3"); t.setAttribute("paint-order","stroke");
+}
+const RED="#e8452c", BLUE="#1d4ed8", WHT="#ffffff";
+function drawScene(sit){
+  const svg=$("svg");
+  const g=drawFieldBase(svg);
+  countHud(g,sit);
+  const sc=sit.scene;
+  if(sc==="timeCall"){
+    sceneDot(g,[70,58],RED,"R",12);
+    bubble(g,[112,122],"タイム！",{tail:[80,70]});
+  } else if(sc==="timeShoe"){
+    sceneDot(g,[0,140],RED,"R",12);
+    bubble(g,[-88,206],"くつひもが ほどけた");
+    bubble(g,[92,206],"しんぱんに おねがい");
+  } else if(sc==="timeAfter"){
+    bubble(g,[0,250],"しんぱん「タイム！」",{fill:"#fff3c4"});
+    sceneDot(g,[84,86],RED,"R",12);
+    sceneDot(g,[108,66],BLUE,"2B",11);
+  } else if(sc==="timePlay"){
+    bubble(g,[0,250],"しんぱん「プレイ！」",{fill:"#d9f5e2"});
+    sceneDot(g,[0,60.5],BLUE,"P",11);
+    sceneDot(g,[70,58],RED,"R",12);
+    sceneDot(g,[-16,-16],BLUE,"C",11);
+  } else if(sc==="timePitcher"){
+    sceneDot(g,[0,60.5],BLUE,"P",11);
+    sceneArrow(g,[[44,6],[14,50]]);
+    sceneDot(g,[70,58],RED,"R",12);
+    sceneDot(g,[-16,-16],BLUE,"C",11);
+    bubble(g,[-104,150],"タイム？");
+  } else if(sc==="over1"){
+    sceneArrow(g,[[40,20],[63.6,63.6],[88,106]]);
+    sceneDot(g,[92,114],RED,"バ",12);
+    bubble(g,[124,180],"かけぬけた");
+  } else if(sc==="over2"){
+    sceneArrow(g,[[44,112],[6,146]]);
+    sceneDot(g,[0,156],RED,"R",12);
+    bubble(g,[92,214],"かけぬけて いい？");
+  } else if(sc==="over1turn"){
+    sceneArrow(g,[[40,20],[63.6,63.6],[88,100],[70,130]]);
+    sceneDot(g,[64,138],RED,"バ",12);
+    sceneDot(g,[84,64],BLUE,"1B",11);
+    bubble(g,[-40,160],"にるいへ いく？");
+  } else if(sc==="missed"){
+    sceneArrow(g,[[52,92],[8,140],[-36,170]]);
+    sceneDot(g,[-44,176],RED,"R",12);
+    mark(g,[24,150],"？","#e8452c");
+    bubble(g,[104,104],"ふんで ない？");
+  } else if(sc==="passing"){
+    sceneArrow(g,[[58,44],[40,86],[-40,104]]);
+    sceneDot(g,[-14,146],RED,"R",12);
+    sceneDot(g,[-46,102],RED,"R",12);
+    bubble(g,[44,166],"まえの ランナー",{fs:11,tail:[-14,146]});
+    bubble(g,[-104,60],"おいこした ランナー",{fs:11,tail:[-50,94]});
+    
+  } else if(sc==="stealTag"){
+    sceneArrow(g,[[62,74],[-2,128]]);
+    sceneDot(g,[18,116],RED,"R",12);
+    sceneDot(g,[-18,142],BLUE,"SS",11);
+    sceneDot(g,[-16,-16],BLUE,"C",11);
+    sceneArrow(g,[[-10,-8],[-16,124]],WHT);
+  } else if(sc==="stealFoul"){
+    sceneArrow(g,[[62,74],[40,98]]);
+    sceneDot(g,[34,102],RED,"R",12);
+    sceneArrow(g,[[28,94],[62,70]],WHT);
+    sceneDot(g,[-16,2],RED,"バ",12);
+    drawBall(g,[64,14],7);
+    bubble(g,[118,40],"ファウル");
+  } else if(sc==="pickoff"){
+    sceneDot(g,[0,60.5],BLUE,"P",11);
+    sceneDot(g,[94,50],RED,"R",12);
+    sceneArrow(g,[[6,56],[76,50]]);
+    sceneArrow(g,[[90,58],[68,66]],WHT);
+    sceneDot(g,[62,74],BLUE,"1B",11);
+    bubble(g,[-96,120],"けんせい！");
+  } else if(sc==="passedBall"){
+    sceneDot(g,[-16,-16],BLUE,"C",11);
+    sceneDot(g,[0,60.5],BLUE,"P",11);
+    sceneArrow(g,[[2,50],[0,4],[-4,-50]]);
+    drawBall(g,[-5,-60],7);
+    sceneDot(g,[70,58],RED,"R",12);
+    sceneArrow(g,[[66,74],[8,128]],WHT);
+    bubble(g,[84,-56],"そらした！");
+  } else if(sc==="stealAny"){
+    sceneDot(g,[70,58],RED,"R",12);
+    sceneDot(g,[0,140],RED,"R",12);
+    sceneDot(g,[-70,58],RED,"R",12);
+    sceneArrow(g,[[62,76],[12,124]]);
+    sceneArrow(g,[[-12,124],[-62,76]]);
+    sceneArrow(g,[[-64,44],[-12,2]]);
+  }
+}
+
+/* ---------- ストライクゾーンの ず（キャッチャーから 見た ところ） ---------- */
+function zpill(g,x,y,text,opt){
+  opt=opt||{};
+  const fs=opt.fs||13, tw=text.length*fs+16, h=fs+9;
+  const bg=el("g",{},g);
+  el("rect",{x:x-tw/2,y:y-h/2+1.5,width:tw,height:h,rx:h/2,fill:"#0003"},bg);
+  el("rect",{x:x-tw/2,y:y-h/2,width:tw,height:h,rx:h/2,fill:opt.fill||"#ffffff",stroke:opt.stroke||"#10243a","stroke-width":1.5},bg);
+  const t=el("text",{x,y:y+.5,class:"flabel","font-size":String(fs)},bg);
+  t.textContent=text; t.setAttribute("font-weight","800"); t.setAttribute("fill",opt.color||"#10243a");
+  return bg;
+}
+function zball(g,x,y,r){
+  r=r||9;
+  el("circle",{cx:x+1.2,cy:y+1.8,r,fill:"#0004"},g);
+  el("circle",{cx:x,cy:y,r,fill:"#fff",stroke:"#2b2b2b","stroke-width":1.4},g);
+  el("path",{d:"M "+(x-r*.55)+" "+(y-r*.5)+" Q "+(x-r*.1)+" "+y+" "+(x-r*.55)+" "+(y+r*.5),fill:"none",stroke:"#e8452c","stroke-width":1.1},g);
+  el("path",{d:"M "+(x+r*.55)+" "+(y-r*.5)+" Q "+(x+r*.1)+" "+y+" "+(x+r*.55)+" "+(y+r*.5),fill:"none",stroke:"#e8452c","stroke-width":1.1},g);
+}
+
+/* わかもの バッター（みぎバッター、キャッチャーから 見た よこ向き） */
+function drawBatterZ(parent,bx,pose){
+  const INK="#10243a", SKIN="#ffd6ae", JER="#ffffff", SLV="#1f4fbf", PANTS="#e9edf2", HELM="#1d4ed8", BAT="#c68a4a";
+  const g=el("g",{transform:"translate("+bx+",0)"},parent);
+  const swing=pose==="swing";
+  const S=(d,fill,w)=>el("path",{d,fill:fill||"none",stroke:INK,"stroke-width":w||2,"stroke-linejoin":"round","stroke-linecap":"round"},g);
+  // shadow
+  el("ellipse",{cx:0,cy:283,rx:31,ry:4.5,fill:"#0003"},g);
+
+  // ---- legs (pants) : back leg, front leg, bent knees ----
+  // back leg (left)
+  S("M -12,170 L -17,196 Q -24,212 -22,226 L -21,262 L -10,262 L -9,228 Q -7,212 -3,198 L 0,184 Z",PANTS);
+  // front leg (right)
+  S("M 0,184 L 4,198 Q 12,212 15,226 L 17,262 L 28,262 L 27,226 Q 25,210 18,196 L 13,170 Z",PANTS);
+  // stirrup socks
+  el("path",{d:"M -21,256 L -21,272 L -10,272 L -10,256 Z",fill:SLV,stroke:INK,"stroke-width":1.6},g);
+  el("path",{d:"M 17,256 L 17,272 L 28,272 L 28,256 Z",fill:SLV,stroke:INK,"stroke-width":1.6},g);
+  el("rect",{x:-21,y:259,width:11,height:3,fill:"#fff"},g);
+  el("rect",{x:17,y:259,width:11,height:3,fill:"#fff"},g);
+  // cleats
+  S("M -22,271 L -10,271 L -9,276 Q -9,280 -14,280 L -28,280 Q -30,277 -27,274 Z",INK,1.6);
+  S("M 17,271 L 28,271 L 33,275 Q 35,280 31,280 L 16,280 Q 15,276 17,273 Z",INK,1.6);
+  // knee hint lines
+  el("path",{d:"M -21,214 Q -16,217 -10,214",fill:"none",stroke:"#b9c3cf","stroke-width":1.4},g);
+  el("path",{d:"M 16,214 Q 21,217 26,214",fill:"none",stroke:"#b9c3cf","stroke-width":1.4},g);
+
+  // ---- torso : raglan jersey ----
+  S("M -13,100 Q 0,94 14,100 Q 20,104 19,114 L 16,170 L -15,170 L -18,114 Q -19,104 -13,100 Z",JER);
+  // raglan sleeves (drawn later over arms partially) -> shoulder color patches
+  el("path",{d:"M -13,100 Q -19,104 -18,114 L -12,116 Q -11,106 -5,101 Z",fill:SLV,stroke:INK,"stroke-width":1.4,"stroke-linejoin":"round"},g);
+  el("path",{d:"M 14,100 Q 20,104 19,114 L 13,116 Q 12,106 6,101 Z",fill:SLV,stroke:INK,"stroke-width":1.4,"stroke-linejoin":"round"},g);
+  // collar
+  el("path",{d:"M -5,98 L 0,105 L 6,98",fill:"none",stroke:SLV,"stroke-width":2.2,"stroke-linejoin":"round"},g);
+  // chest stripe hint
+  el("path",{d:"M -15,160 L 16,160",fill:"none",stroke:"#d6dde6","stroke-width":1.2},g);
+  // belt
+  el("rect",{x:-15.5,y:166,width:32,height:7,rx:1.5,fill:"#1b2b44",stroke:INK,"stroke-width":1.2},g);
+  el("rect",{x:-2.5,y:167,width:6,height:5,rx:1,fill:"#ffd23f",stroke:INK,"stroke-width":.8},g);
+
+  // ---- head & helmet ----
+  // neck
+  el("rect",{x:-4,y:88,width:9,height:12,fill:SKIN,stroke:INK,"stroke-width":1.6},g);
+  // head (profile facing right / plate)
+  S("M -12,72 Q -12,58 0,57 Q 13,57 13,70 L 13,76 Q 17,79 14,82 Q 13,88 8,90 Q 0,93 -6,89 Q -12,84 -12,72 Z",SKIN,1.8);
+  // ear
+  el("circle",{cx:1,cy:78,r:2.6,fill:"#f2bf95",stroke:INK,"stroke-width":1},g);
+  // eye
+  el("circle",{cx:9.5,cy:73,r:1.5,fill:INK},g);
+  // helmet shell
+  S("M -15,73 Q -15,52 1,51 Q 16,51 16,68 L 16,71 L -15,73 Z",HELM);
+  // brim toward plate
+  S("M 12,68 L 25,70 Q 27,72 24,73 L 13,73 Z",HELM,1.6);
+  // ear flap
+  S("M -8,71 Q -9,84 -2,86 Q 4,86 4,80 L 3,72 Z",HELM,1.6);
+  // helmet stripe
+  el("path",{d:"M 0,52 L 0,66",fill:"none",stroke:"#fff","stroke-width":2,opacity:".85"},g);
+
+  // ---- arms & bat ----
+  if(swing){
+    // arms extended toward plate, bat swung through
+    // arms reaching out toward the plate (follow-through)
+    el("line",{x1:10,y1:112,x2:36,y2:128,stroke:INK,"stroke-width":10,"stroke-linecap":"round"},g);
+    el("line",{x1:10,y1:112,x2:36,y2:128,stroke:SLV,"stroke-width":6.5,"stroke-linecap":"round"},g);
+    el("line",{x1:-8,y1:118,x2:34,y2:132,stroke:INK,"stroke-width":9,"stroke-linecap":"round"},g);
+    el("line",{x1:-8,y1:118,x2:34,y2:132,stroke:JER,"stroke-width":5.5,"stroke-linecap":"round"},g);
+    el("circle",{cx:37,cy:131,r:4.6,fill:SKIN,stroke:INK,"stroke-width":1.4},g);
+    // bat swung through, tip toward the plate
+    el("line",{x1:38,y1:132,x2:74,y2:146,stroke:INK,"stroke-width":8,"stroke-linecap":"round"},g);
+    el("line",{x1:38,y1:132,x2:74,y2:146,stroke:BAT,"stroke-width":5,"stroke-linecap":"round"},g);
+    el("line",{x1:60,y1:140.5,x2:73,y2:145.5,stroke:"#e0ad72","stroke-width":6.5,"stroke-linecap":"round"},g);
+    el("circle",{cx:37,cy:131.5,r:2.8,fill:"#8a5a2b",stroke:INK,"stroke-width":1},g);
+    // swing trail
+    el("path",{d:"M 30,84 Q 78,92 86,160",fill:"none",stroke:"#fff","stroke-width":2.2,"stroke-dasharray":"4 4",opacity:".85"},g);
+  } else {
+    // back arm up, hands near back shoulder holding bat upright-back
+    S("M -12,110 Q -16,124 -6,128 L 4,118 Q -2,112 -4,106 Z",JER,1.6);
+    S("M 13,108 Q 8,100 0,98 L -4,106 Q 4,110 8,118 Z",SLV,1.6);
+    // bat: from hands near (-2,104) up/back to (-20,52)
+    el("line",{x1:-3,y1:106,x2:-22,y2:50,stroke:INK,"stroke-width":8,"stroke-linecap":"round"},g);
+    el("line",{x1:-3,y1:106,x2:-22,y2:50,stroke:BAT,"stroke-width":5,"stroke-linecap":"round"},g);
+    el("line",{x1:-12,y1:80,x2:-20,y2:56,stroke:"#e0ad72","stroke-width":6.5,"stroke-linecap":"round"},g);
+    el("circle",{cx:-2,cy:107,r:2.8,fill:"#8a5a2b",stroke:INK,"stroke-width":1},g);
+    // hands
+    el("circle",{cx:-1,cy:103,r:4.4,fill:SKIN,stroke:INK,"stroke-width":1.4},g);
+    el("circle",{cx:-4,cy:108,r:4.2,fill:SKIN,stroke:INK,"stroke-width":1.4},g);
+  }
+  return g;
+}
+
+function drawZone(sit){
+  const svg=$("svg");
+  svg.setAttribute("viewBox","0 0 370 333");
+  svg.replaceChildren();
+  const defs=el("defs",{},svg);
+  const lg=el("linearGradient",{id:"grassZ",x1:0,y1:0,x2:0,y2:1},defs);
+  el("stop",{offset:"0","stop-color":"#3a8a4a"},lg);
+  el("stop",{offset:"1","stop-color":"#2b6d3a"},lg);
+  const zg=el("linearGradient",{id:"zoneFill",x1:0,y1:0,x2:0,y2:1},defs);
+  el("stop",{offset:"0","stop-color":"#ffffff","stop-opacity":".55"},zg);
+  el("stop",{offset:"1","stop-color":"#dff1ff","stop-opacity":".32"},zg);
+  const g=el("g",{},svg);
+  $("sitTag").textContent="ストライクゾーン";
+  el("rect",{x:0,y:0,width:370,height:333,fill:"url(#grassZ)"},g);
+  el("rect",{x:0,y:240,width:370,height:93,fill:"#b8844f"},g);
+  el("path",{d:"M 0,240 L 370,240",stroke:"#94683a","stroke-width":2},g);
+  // batter's boxes
+  el("rect",{x:56,y:248,width:74,height:76,rx:2,fill:"#c9975f","fill-opacity":".55",stroke:"#fff","stroke-width":2.2,opacity:".95"},g);
+  el("rect",{x:240,y:248,width:74,height:76,rx:2,fill:"#c9975f","fill-opacity":".55",stroke:"#fff","stroke-width":2.2,opacity:".95"},g);
+  // home plate
+  el("polygon",{points:"153,288 219,288 219,280 219,288",fill:"none"},g);
+  el("polygon",{points:"151,262 219,262 219,280 185,299 151,280",fill:"#0002",transform:"translate(1.5,2)"},g);
+  el("polygon",{points:"151,262 219,262 219,280 185,299 151,280",fill:"#fff",stroke:"#7d8794","stroke-width":1.6,"stroke-linejoin":"round"},g);
+
+  const kind=(sit&&sit.zone)||"height";
+  // batter first (behind zone overlay visually? zone is over plate, batter beside) -> draw batter, then zone on top is fine
+  const bx = kind==="hbp" ? 122 : 94;
+  drawBatterZ(g,bx,kind==="swing"?"swing":"stance");
+
+  // zone geometry aligned to batter landmarks
+  // shoulder top ~ y=100 (jersey top), belt top y=166 -> midpoint y=133 ; knee bottom ~ y=222
+  const zx1=151, zx2=219, ztop=133, zbot=222, cx=(zx1+zx2)/2;
+  // guide lines from plate corners up to zone bottom (left/right edges align to plate corners)
+  el("line",{x1:zx1,y1:262,x2:zx1,y2:zbot,stroke:"#fff","stroke-width":1.4,"stroke-dasharray":"3 4",opacity:".75"},g);
+  el("line",{x1:zx2,y1:262,x2:zx2,y2:zbot,stroke:"#fff","stroke-width":1.4,"stroke-dasharray":"3 4",opacity:".75"},g);
+  // zone body with subtle depth (back face offset)
+  el("rect",{x:zx1,y:ztop,width:zx2-zx1,height:zbot-ztop,rx:3,fill:"url(#zoneFill)",stroke:"#ffd23f","stroke-width":3.2,"stroke-linejoin":"round"},g);
+  // crisp top/bottom edges
+  el("line",{x1:zx1,y1:ztop,x2:zx2,y2:ztop,stroke:"#ffe27a","stroke-width":3.2,"stroke-linecap":"round"},g);
+  el("line",{x1:zx1,y1:zbot,x2:zx2,y2:zbot,stroke:"#ffe27a","stroke-width":3.2,"stroke-linecap":"round"},g);
+
+  if(kind==="height"){
+    // dashed guide lines from batter to the right, at zone top & bottom
+    el("line",{x1:112,y1:ztop,x2:zx1,y2:ztop,stroke:"#fff","stroke-width":1.6,"stroke-dasharray":"4 3",opacity:".9"},g);
+    el("line",{x1:122,y1:zbot,x2:zx1,y2:zbot,stroke:"#fff","stroke-width":1.6,"stroke-dasharray":"4 3",opacity:".9"},g);
+    el("line",{x1:zx2,y1:ztop,x2:262,y2:ztop,stroke:"#fff","stroke-width":1.6,"stroke-dasharray":"4 3",opacity:".9"},g);
+    el("line",{x1:zx2,y1:zbot,x2:262,y2:zbot,stroke:"#fff","stroke-width":1.6,"stroke-dasharray":"4 3",opacity:".9"},g);
+    // bracket
+    el("path",{d:"M 256,"+ztop+" L 264,"+ztop+" L 264,"+zbot+" L 256,"+zbot,fill:"none",stroke:"#fff","stroke-width":2.2,"stroke-linejoin":"round"},g);
+    zpill(g,312,ztop,"むね",{fs:14});
+    zpill(g,314,zbot,"ひざの した",{fs:12});
+    // ball inside zone
+    zball(g,cx,158,9);
+    // too high
+    zball(g,cx,40,8.5);
+    zpill(g,cx+44,40,"たかい",{fs:12});
+    // too low (between zone bottom and plate)
+    zball(g,cx-14,244,8);
+    zpill(g,cx+34,246,"ひくい",{fs:12});
+  } else if(kind==="corner"){
+    zball(g,zx2,176,9);
+    el("circle",{cx:zx2,cy:176,r:16,fill:"none",stroke:"#fff","stroke-width":2,"stroke-dasharray":"3 3"},g);
+    zpill(g,300,150,"はしっこ",{fs:13});
+    el("path",{d:"M 290,160 L "+(zx2+12)+",168",stroke:"#fff","stroke-width":1.6,fill:"none"},g);
+  } else if(kind==="bounce"){
+    el("path",{d:"M 336,36 Q 304,150 276,236",fill:"none",stroke:"#ffd23f","stroke-width":2.6,"stroke-dasharray":"5 4"},g);
+    el("path",{d:"M 276,236 Q 246,206 "+(cx+8)+",190",fill:"none",stroke:"#ffd23f","stroke-width":2.6,"stroke-dasharray":"5 4"},g);
+    el("ellipse",{cx:276,cy:239,rx:13,ry:4,fill:"none",stroke:"#fff","stroke-width":1.6},g);
+    zball(g,276,231,8);
+    zball(g,cx+6,186,9);
+    zpill(g,312,262,"ワンバウンド",{fs:12});
+  } else if(kind==="hbp"){
+    // ball touching batter's upper arm / side, outside the zone (left of plate edge)
+    zball(g,bx+19,146,9);
+    el("path",{d:"M 320,40 Q 240,80 "+(bx+30)+",140",fill:"none",stroke:"#ffd23f","stroke-width":2.6,"stroke-dasharray":"5 4"},g);
+    zpill(g,306,150,"あたった！",{fs:13,fill:"#fff3c4"});
+  } else if(kind==="swing"){
+    zball(g,zx2+40,176,9);
+    el("circle",{cx:zx2+40,cy:176,r:15,fill:"none",stroke:"#fff","stroke-width":1.8,"stroke-dasharray":"3 3"},g);
+    zpill(g,zx2+40,146,"ゾーンの そと",{fs:12});
+    zpill(g,318,214,"からぶり",{fs:13});
   }
 }
 
@@ -864,6 +1371,7 @@ function renderQ(){
     });
     if(needField){
       if(q.field==="count") drawCount(q.sit||{});
+      else if(q.field==="zone") drawZone(q.sit||{});
       else drawSituation(q.sit||{});
     }
   }
