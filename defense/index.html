@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 .posCard{min-height:92px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #b9c7d4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;position:relative}
 .posCard:active{transform:translateY(2px);box-shadow:none}
 .posCard .lb{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px;white-space:nowrap}
-.posCard .lb.wide{font-size:13px;letter-spacing:-0.07em}
+.posCard .lb.wide{font-size:16px}
 .posCard b{font-size:13px;line-height:1.2}
 .posCard small{font-size:11px;font-weight:700;color:#3d5167;line-height:1.2}
 .posCard .done{color:#c78c00}
@@ -124,7 +124,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #bMissed.on{display:block}
 #bToTitle.tertiary{background:transparent;box-shadow:none;min-height:52px;text-decoration:underline;text-underline-offset:3px;color:#3d5167;font-size:16px}
 .plabel{font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;font-size:14px;pointer-events:none}
-.plabel.wide{font-size:9px;letter-spacing:-0.5px}
+.plabel.wide{font-size:12px}
 #sc-score{text-align:center;padding-top:8px;overflow:auto}
 #scoreActions{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(#eef3f700,#eef3f7 18px,#eef3f7);padding:18px 10px calc(12px + env(safe-area-inset-bottom));}
 #scoreActions .inner,#scoreActions{max-width:520px;margin:0 auto}
@@ -134,7 +134,7 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 #board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 #board .cell{background:#fff;border-radius:14px;padding:8px 4px;box-shadow:0 2px 0 #b9c7d4}
 #board .lb{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin:0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-#board .lb.wide{font-size:11px;letter-spacing:-0.08em}
+#board .lb.wide{font-size:12px}
 #board .mark{font-size:26px;font-weight:800;line-height:1.1;margin:2px 0}
 #board .pts{font-size:12px;font-weight:700;color:#3d5167}
 #board .st{font-size:10px;color:#6b7c8e}
@@ -334,17 +334,17 @@ button{font:inherit;cursor:pointer;color:var(--ink)}
 
 const BASES = { "1B":[63.6,63.6], "2B":[0,127.3], "3B":[-63.6,63.6], H:[0,0] };
 const POS_ORDER = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
-const POS_INFO = { P:["ピ","ピッチャー"], C:["キ","キャッチャー"], "1B":["ファ","ファースト"], "2B":["セカ","セカンド"], "3B":["サ","サード"],
-                   SS:["シ","ショート"], LF:["レ","レフト"], CF:["セン","センター"], RF:["ライ","ライト"] };
+const POS_INFO = { P:["P","ピッチャー"], C:["C","キャッチャー"], "1B":["1B","ファースト"], "2B":["2B","セカンド"], "3B":["3B","サード"],
+                   SS:["SS","ショート"], LF:["LF","レフト"], CF:["CF","センター"], RF:["RF","ライト"] };
 function setMark(el,text){ const s=text||""; el.textContent=s; el.classList.toggle("wide",s.length===2); }
 const BASE_POS = { P:[0,60], C:[0,-14], "1B":[58,88], "2B":[28,112], "3B":[-60,90], SS:[-30,112], LF:[-125,230], CF:[0,265], RF:[125,230] };
 function actors(over, extra){
   const a={}; over=over||{};
   POS_ORDER.forEach(id=>{ a[id]={label:POS_INFO[id][0], name:POS_INFO[id][1], team:"d", pos:(over[id]||BASE_POS[id]).slice()}; });
-  a.R={label:"ラ",name:"バッターランナー",team:"r",pos:[-14,0]};
+  a.R={label:"R",name:"バッターランナー",team:"r",pos:[-14,0]};
   return Object.assign(a, extra||{});
 }
-const R1 = { R1:{label:"ラ",name:"ランナー",team:"r",pos:[68,60]} };
+const R1 = { R1:{label:"R",name:"ランナー",team:"r",pos:[68,60]} };
 const ONE = (id,label,tx,extra)=>Object.assign({id,label,targets:tx},extra||{});
 function actorsNR(over){ const a=actors(over); delete a.R; return a; }   // 打者走者なし（ていいち・フライ用）
 
