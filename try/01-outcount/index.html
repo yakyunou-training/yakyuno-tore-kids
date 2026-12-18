@@ -254,7 +254,7 @@ function drawSituation(sit){
   const rpos={ "1B":[70,58], "2B":[0,140], "3B":[-70,58] };
   (sit.runners||[]).forEach(b=>{
     const p=rpos[b]||BASES[b];
-    drawDot(g,p,"#e8452c","ラ",12);
+    drawDot(g,p,"#e8452c","R",12);
   });
   if(sit.batter) drawDot(g,[-16,2],"#e8452c","バ",12);
   if(sit.fly||sit.dropFly||sit.buntFly||sit.foulFly){
@@ -270,7 +270,7 @@ function drawSituation(sit){
     el("path",{d:"M 0,-2 L 28,-36",fill:"none",stroke:"#ffd23f","stroke-width":2,"stroke-dasharray":"4 4"},g);
   }
   if(sit.dropK||sit.bounceK){
-    drawDot(g,[0,-16],"#1d4ed8","キ",11);
+    drawDot(g,[0,-16],"#1d4ed8","C",11);
     drawBall(g,[14,-8],7);
   }
 }
